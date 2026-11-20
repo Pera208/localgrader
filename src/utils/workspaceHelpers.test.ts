@@ -6,6 +6,7 @@ import {
   findFirstFailedCase,
   getAdjacentProblemIds,
   getCursorLineCol,
+  getDifficultyLabel,
 } from './workspaceHelpers';
 import type { ProblemSummary, TestcaseResult } from '../types/grader';
 
@@ -17,6 +18,7 @@ const sampleProblems: ProblemSummary[] = [
     group: '11 Nov',
     groupIndex: 0,
     tag: '11 Nov · บ่าย',
+    difficulty: 2,
     archetype: 'STUDENT_HEADER',
     testcaseCount: 10,
     hasStatement: true,
@@ -38,6 +40,7 @@ const sampleProblems: ProblemSummary[] = [
     group: '12 Nov',
     groupIndex: 1,
     tag: '12 Nov · การบ้าน',
+    difficulty: 1,
     archetype: 'STUDENT_HEADER',
     testcaseCount: 10,
     hasStatement: true,
@@ -54,10 +57,15 @@ const sampleProblems: ProblemSummary[] = [
   },
 ];
 
-test('filterProblems filters by query and unsolved status', () => {
+test('filterProblems filters by query, unsolved status, and difficulty', () => {
   assert.equal(filterProblems(sampleProblems, 'unary', 'all').length, 1);
   assert.equal(filterProblems(sampleProblems, '', 'unsolved').length, 1);
   assert.equal(filterProblems(sampleProblems, 'replace', 'unsolved').length, 0);
+  assert.equal(filterProblems(sampleProblems, '', 'all', 2).length, 1);
+  assert.equal(filterProblems(sampleProblems, '', 'all', 5).length, 0);
+  assert.equal(filterProblems(sampleProblems, '2/5', 'all').length, 1);
+  assert.equal(filterProblems(sampleProblems, 'warmup', 'all').length, 1);
+  assert.equal(getDifficultyLabel(5), 'Boss');
 });
 
 test('findFirstFailedCase picks first non-AC executable failure', () => {

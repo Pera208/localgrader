@@ -1,19 +1,40 @@
-import type { ProblemSummary, TestcaseResult } from '../types/grader';
+import type { ProblemDifficulty, ProblemSummary, TestcaseResult } from '../types/grader';
+
+export function getDifficultyLabel(difficulty: ProblemDifficulty): string {
+  switch (difficulty) {
+    case 1:
+      return 'Warmup';
+    case 2:
+      return 'Easy';
+    case 3:
+      return 'Medium';
+    case 4:
+      return 'Hard';
+    case 5:
+      return 'Boss';
+  }
+}
 
 export function filterProblems(
   problems: ProblemSummary[],
   query: string,
-  filter: 'all' | 'unsolved' = 'all'
+  filter: 'all' | 'unsolved' = 'all',
+  difficultyFilter: 'all' | ProblemDifficulty = 'all'
 ): ProblemSummary[] {
   const q = query.trim().toLowerCase();
   return problems.filter((p) => {
     if (filter === 'unsolved' && p.status === 'solved') return false;
+    if (difficultyFilter !== 'all' && p.difficulty !== difficultyFilter) return false;
     if (!q) return true;
+    const diffStr = `${p.difficulty}/5`;
+    const diffLabel = getDifficultyLabel(p.difficulty).toLowerCase();
     return (
       p.code.toLowerCase().includes(q) ||
       p.title.toLowerCase().includes(q) ||
       p.group.toLowerCase().includes(q) ||
-      p.tag.toLowerCase().includes(q)
+      p.tag.toLowerCase().includes(q) ||
+      diffStr === q ||
+      diffLabel.includes(q)
     );
   });
 }

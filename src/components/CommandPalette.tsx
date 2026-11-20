@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import type { ProblemSummary } from '../types/grader';
 import { filterProblems } from '../utils/workspaceHelpers';
+import { DifficultyMeter } from './DifficultyMeter';
 
 interface QuickAction {
   id: string;
@@ -236,6 +237,12 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                               <span className="shrink-0 font-mono tabular-nums">
                                 {problem.testcaseCount} TCs
                               </span>
+                              <span aria-hidden="true">·</span>
+                              <DifficultyMeter
+                                difficulty={problem.difficulty}
+                                showNumber={true}
+                                size="sm"
+                              />
                             </div>
                           </div>
 

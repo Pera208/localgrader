@@ -67,4 +67,17 @@ test('ProblemRegistry discovers installed problems with correct groups and arche
   assert.equal(ds4.archetype, 'STUDENT_HEADER');
   assert.equal(ds4.group, 'Mock Exam (20 Nov)');
   assert.equal(ds4.testcaseCount, 20);
+  assert.equal(ds4.difficulty, 5);
+
+  assert.equal(dswarm.difficulty, 2);
+  assert.equal(ds1.difficulty, 3);
+  assert.equal(ds2.difficulty, 3);
+  assert.equal(ds3.difficulty, 4);
+
+  for (const item of all) {
+    assert.ok(
+      Number.isInteger(item.difficulty) && item.difficulty >= 1 && item.difficulty <= 5,
+      `Expected 1-5 difficulty for ${item.code}, got ${item.difficulty}`
+    );
+  }
 });

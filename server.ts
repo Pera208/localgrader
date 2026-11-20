@@ -33,6 +33,7 @@ export function createApp() {
         group: entry.group,
         groupIndex: entry.groupIndex,
         tag: entry.tag,
+        difficulty: entry.difficulty,
         archetype: entry.archetype,
         testcaseCount: entry.testcaseCount,
         hasStatement: entry.hasStatement,

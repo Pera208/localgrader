@@ -10,8 +10,9 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import type { ProblemSummary } from '../types/grader';
+import type { ProblemDifficulty, ProblemSummary } from '../types/grader';
 import { filterProblems } from '../utils/workspaceHelpers';
+import { DifficultyMeter } from './DifficultyMeter';
 
 interface ProblemSidebarProps {
   problems: ProblemSummary[];
@@ -29,6 +30,8 @@ interface ProblemSidebarProps {
 }
 
 type FilterTab = 'all' | 'unsolved';
+type DifficultyFilter = 'all' | ProblemDifficulty;
+const DIFFICULTY_OPTIONS: DifficultyFilter[] = ['all', 1, 2, 3, 4, 5];
 
 export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
   problems,
@@ -46,11 +49,12 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterTab>('all');
+  const [difficultyFilter, setDifficultyFilter] = useState<DifficultyFilter>('all');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
   const filtered = useMemo(
-    () => filterProblems(problems, query, filter),
-    [problems, query, filter]
+    () => filterProblems(problems, query, filter, difficultyFilter),
+    [problems, query, filter, difficultyFilter]
   );
 
   const grouped = useMemo(() => {
@@ -195,6 +199,34 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
               Unsolved ({totalCount - solvedCount})
             </button>
           </div>
+
+          {/* Compact 1-5 difficulty filter */}
+          <div
+            role="group"
+            aria-label="Filter problems by difficulty"
+            className="grid grid-cols-6 gap-1 rounded-lg bg-[#19191b] p-1"
+          >
+            {DIFFICULTY_OPTIONS.map((opt) => {
+              const active = difficultyFilter === opt;
+              const label = opt === 'all' ? 'All' : `${opt}`;
+              return (
+                <button
+                  key={String(opt)}
+                  type="button"
+                  aria-pressed={active}
+                  title={opt === 'all' ? 'All difficulties' : `Difficulty ${opt}/5`}
+                  onClick={() => setDifficultyFilter(opt)}
+                  className={`h-6 rounded-md font-mono text-[11px] tabular-nums transition-colors ${
+                    active
+                      ? 'bg-[#232325] font-medium text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                      : 'text-[#85858b] hover:text-[#ededed]'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -208,6 +240,7 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
               onClick={() => {
                 setQuery('');
                 setFilter('all');
+                setDifficultyFilter('all');
               }}
               className="mt-2 text-[12px] text-[#ededed] underline underline-offset-4 hover:text-[#4cc38a]"
             >
@@ -217,7 +250,8 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
         ) : (
           <div className="space-y-4">
             {grouped.map(([groupName, items]) => {
-              const isCollapsed = Boolean(collapsedGroups[groupName]) && !query.trim();
+              const isCollapsed =
+                Boolean(collapsedGroups[groupName]) && !query.trim() && difficultyFilter === 'all';
               const groupSolved = items.filter((i) => i.status === 'solved').length;
 
               return (
@@ -268,8 +302,13 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
                                 >
                                   {problem.code}
                                 </div>
-                                <div className="mt-0.5 truncate text-[12px] text-[#85858b] group-hover:text-[#a1a1a6]">
-                                  {problem.title}
+                                <div className="mt-0.5 flex items-center gap-2 text-[12px] text-[#85858b] group-hover:text-[#a1a1a6]">
+                                  <span className="truncate">{problem.title}</span>
+                                  <DifficultyMeter
+                                    difficulty={problem.difficulty}
+                                    showNumber={true}
+                                    size="sm"
+                                  />
                                 </div>
                               </div>
 

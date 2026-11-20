@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { ProblemArchetype, ProblemDetail } from '../src/types/grader';
+import type { ProblemArchetype, ProblemDetail, ProblemDifficulty } from '../src/types/grader';
 
 export interface CatalogEntry {
   id: string;
@@ -11,6 +11,7 @@ export interface CatalogEntry {
   groupIndex: number;
   orderIndex: number;
   tag: string;
+  difficulty: ProblemDifficulty;
   archetype: ProblemArchetype;
   testcaseCount: number;
   testcaseNumbers: string[];
@@ -46,6 +47,79 @@ const KNOWN_HEADER_ALIASES: Record<string, string[]> = {
   d58_q3_list_replace: ['replace.h', 'student.h'],
   d60_q3_same_tree: ['tree.h', 'student.h'],
 };
+
+/**
+ * Calibrated 1-5 difficulty ratings (CEDT Data Structures exam scale):
+ * 1 = Warmup, 2 = Easy, 3 = Medium, 4 = Hard, 5 = Boss
+ */
+export const PROBLEM_DIFFICULTIES: Record<string, ProblemDifficulty> = {
+  // 11 Nov (Linked Lists)
+  d58_q3_list_replace: 2,
+  d61_q2_splitlist: 3,
+  d57_q3_zuma: 3,
+  ds04_playlist: 3,
+  d57_q3_shift: 2,
+  d64_q4a_list_merge: 3,
+
+  // 12 Nov (Trees & BSTs)
+  d60_q3_same_tree: 1,
+  d63_q4a_leaves_count: 1,
+  d64_q4a_subtree: 3,
+  d58_q3_unary: 1,
+  d59_q3_bst_split: 4,
+  d61_q2_imbalance: 3,
+  ds04_best_bst: 4,
+
+  // DataAlgo (Midterms & Graphs)
+  da68_m2_interesting_events: 3,
+  da68_m2_ordered_heap_reconstruction: 4,
+  da68_m2_vector_range_aggregate: 3,
+  da68_m_compressed_vector: 3,
+  da68_m_heap_child_swap: 3,
+  da68_m_list_wrog_prev: 2,
+  da68_m_stack_of_stack: 3,
+  da68_m_count_value: 1,
+  da67_m_bst_lca: 2,
+  da67_m_chocolate_truffle: 3,
+  da67_m_count_distinct: 2,
+  da67_m_queue_block_insert: 3,
+  d57_q1_dense: 1,
+  d57_q1_sparse: 2,
+
+  // 18 Nov & 19 Nov
+  da66_m1_queue_remove_many: 2,
+  da66_m1_heap_before_node: 2,
+  da66_m1_tree_leaves_depth: 2,
+  da66_m1_line_monopoly: 3,
+  da66_m2_change_data: 3,
+  da66_m2_furthest_distance: 3,
+  da67_m2_dungeon: 2,
+  da67_m2_queue_insert_shuffle: 3,
+  da67_m2_list_zigzag: 3,
+  da67_m2_bst_parity_score: 2,
+
+  // Mock Exam (20 Nov)
+  '69_DSWARM': 2,
+  '69_DS1': 3,
+  '69_DS2': 3,
+  '69_DS3': 4,
+  '69_DS4': 5,
+};
+
+export function resolveProblemDifficulty(
+  code: string,
+  metaDifficulty?: unknown
+): ProblemDifficulty {
+  if (
+    typeof metaDifficulty === 'number' &&
+    Number.isInteger(metaDifficulty) &&
+    metaDifficulty >= 1 &&
+    metaDifficulty <= 5
+  ) {
+    return metaDifficulty as ProblemDifficulty;
+  }
+  return PROBLEM_DIFFICULTIES[code] ?? 3;
+}
 
 interface ReadmeEntry {
   code: string;
@@ -159,6 +233,7 @@ export function resolveProblemSpec(
     problem_id?: string;
     code?: string;
     title?: string;
+    difficulty?: number;
     attachment_files?: string[];
   } = {};
   if (fs.existsSync(metaPath)) {
@@ -240,6 +315,7 @@ export function resolveProblemSpec(
   const groupIndex = readmeEntry?.groupIndex ?? GROUP_ORDER.length;
   const orderIndex = readmeEntry?.orderIndex ?? 999;
   const tag = readmeEntry?.tag || group;
+  const difficulty = resolveProblemDifficulty(code, meta.difficulty);
 
   return {
     id: code,
@@ -250,6 +326,7 @@ export function resolveProblemSpec(
     groupIndex,
     orderIndex,
     tag,
+    difficulty,
     archetype,
     testcaseCount: testcaseNumbers.length,
     testcaseNumbers,
@@ -339,6 +416,7 @@ export class ProblemRegistry {
       group: entry.group,
       groupIndex: entry.groupIndex,
       tag: entry.tag,
+      difficulty: entry.difficulty,
       archetype: entry.archetype,
       testcaseCount: entry.testcaseCount,
       hasStatement: entry.hasStatement,

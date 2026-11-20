@@ -1,5 +1,7 @@
 export type ProblemArchetype = 'STUDENT_HEADER' | 'STANDALONE_CPP' | 'SINGLE_FILE';
 
+export type ProblemDifficulty = 1 | 2 | 3 | 4 | 5;
+
 export type VerdictCode = 'P' | '-' | 'T' | 'x' | 'C' | 'M';
 
 export type SolveStatus = 'solved' | 'attempted' | 'unsolved';
@@ -11,6 +13,7 @@ export interface ProblemSummary {
   group: string;
   groupIndex: number;
   tag: string;
+  difficulty: ProblemDifficulty;
   archetype: ProblemArchetype;
   testcaseCount: number;
   hasStatement: boolean;

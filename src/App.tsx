@@ -28,6 +28,7 @@ import {
 } from './api/client';
 import { CommandPalette } from './components/CommandPalette';
 import { CppCodeEditor, CppCodePreview } from './components/CppCodeView';
+import { DifficultyMeter } from './components/DifficultyMeter';
 import { ProblemSidebar } from './components/ProblemSidebar';
 import { StatementModal } from './components/StatementModal';
 import { TestcaseDiffModal } from './components/TestcaseDiffModal';
@@ -528,6 +529,13 @@ export function App() {
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>{formatArchetype(detail.archetype)}</span>
+                    <span aria-hidden="true">·</span>
+                    <DifficultyMeter
+                      difficulty={detail.difficulty}
+                      showNumber={true}
+                      showLabel={true}
+                      size="md"
+                    />
                   </div>
                 </>
               ) : (
