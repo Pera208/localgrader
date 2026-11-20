@@ -1,0 +1,15 @@
+{
+  "problem_id": "1635",
+  "code": "da67_m2_bst_parity_score",
+  "title": "BST Parity Score",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main.cpp",
+    "map_bst.h",
+    "student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

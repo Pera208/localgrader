@@ -1,0 +1,15 @@
+{
+  "problem_id": "1656",
+  "code": "da68_m_compressed_vector",
+  "title": "Compressed Vector",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "compressed_vector.h",
+    "main.cpp",
+    "student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

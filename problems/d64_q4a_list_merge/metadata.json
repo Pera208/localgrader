@@ -1,0 +1,67 @@
+{
+  "problem_id": "1471",
+  "code": "d64_q4a_list_merge",
+  "title": "List Merge",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "list.h",
+    "list_merge.cbp",
+    "main.cpp",
+    "student.h"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 71,
+      "output_len": 283
+    },
+    {
+      "num": "2",
+      "input_len": 500,
+      "output_len": 1296
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "4",
+      "input_len": 450,
+      "output_len": 1497
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 2048
+    }
+  ]
+}

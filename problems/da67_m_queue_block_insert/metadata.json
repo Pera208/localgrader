@@ -1,0 +1,17 @@
+{
+  "problem_id": "1588",
+  "code": "da67_m_queue_block_insert",
+  "title": "Queue Block Insert",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "da67_m_queue_block_insert/",
+    "da67_m_queue_block_insert/da67_m_queue_block_insert.cbp",
+    "da67_m_queue_block_insert/main.cpp",
+    "da67_m_queue_block_insert/queue.h",
+    "da67_m_queue_block_insert/student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

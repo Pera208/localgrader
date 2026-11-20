@@ -1,0 +1,77 @@
+{
+  "problem_id": "1466",
+  "code": "d57_q3_zuma",
+  "title": "Zuma",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 13,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 13,
+      "output_len": 10
+    },
+    {
+      "num": "2",
+      "input_len": 20,
+      "output_len": 1
+    },
+    {
+      "num": "3",
+      "input_len": 17,
+      "output_len": 13
+    },
+    {
+      "num": "4",
+      "input_len": 27,
+      "output_len": 11
+    },
+    {
+      "num": "5",
+      "input_len": 27,
+      "output_len": 23
+    },
+    {
+      "num": "6",
+      "input_len": 48,
+      "output_len": 43
+    },
+    {
+      "num": "7",
+      "input_len": 43,
+      "output_len": 21
+    },
+    {
+      "num": "8",
+      "input_len": 1067,
+      "output_len": 22
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 31
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 41
+    },
+    {
+      "num": "11",
+      "input_len": 2048,
+      "output_len": 40
+    },
+    {
+      "num": "12",
+      "input_len": 2048,
+      "output_len": 39
+    },
+    {
+      "num": "13",
+      "input_len": 2048,
+      "output_len": 40
+    }
+  ]
+}

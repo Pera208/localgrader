@@ -1,0 +1,18 @@
+{
+  "problem_id": "1632",
+  "code": "da67_m2_list_zigzag",
+  "title": "List Zigzag",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "list.h",
+    "__MACOSX/._list.h",
+    "main.cpp",
+    "__MACOSX/._main.cpp",
+    "student.h",
+    "__MACOSX/._student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

@@ -1,0 +1,17 @@
+{
+  "problem_id": "1591",
+  "code": "da67_m_bst_lca",
+  "title": "BST Lowest Common Ancestor",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "student/",
+    "student/main.cpp",
+    "student/map_bst.h",
+    "student/student.cbp",
+    "student/student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

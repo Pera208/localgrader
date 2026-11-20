@@ -1,0 +1,15 @@
+{
+  "problem_id": "1728",
+  "code": "da68_m2_ordered_heap_reconstruction",
+  "title": "Ordered Heap Reconstruction",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main.cpp",
+    "priority_queue.h",
+    "student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

@@ -1,0 +1,64 @@
+{
+  "problem_id": "1469",
+  "code": "ds04_playlist",
+  "title": "Playlist Management",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "reorder.cpp"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 10,
+      "output_len": 6
+    },
+    {
+      "num": "2",
+      "input_len": 12,
+      "output_len": 10
+    },
+    {
+      "num": "3",
+      "input_len": 12,
+      "output_len": 10
+    },
+    {
+      "num": "4",
+      "input_len": 16,
+      "output_len": 14
+    },
+    {
+      "num": "5",
+      "input_len": 18,
+      "output_len": 18
+    },
+    {
+      "num": "6",
+      "input_len": 22,
+      "output_len": 22
+    },
+    {
+      "num": "7",
+      "input_len": 24,
+      "output_len": 26
+    },
+    {
+      "num": "8",
+      "input_len": 28,
+      "output_len": 30
+    },
+    {
+      "num": "9",
+      "input_len": 28,
+      "output_len": 30
+    },
+    {
+      "num": "10",
+      "input_len": 30,
+      "output_len": 34
+    }
+  ]
+}

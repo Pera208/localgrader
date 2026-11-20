@@ -1,0 +1,112 @@
+{
+  "problem_id": "1484",
+  "code": "da66_m1_line_monopoly",
+  "title": "Line Monopoly",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 20,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 18,
+      "output_len": 2
+    },
+    {
+      "num": "2",
+      "input_len": 26,
+      "output_len": 2
+    },
+    {
+      "num": "3",
+      "input_len": 35,
+      "output_len": 2
+    },
+    {
+      "num": "4",
+      "input_len": 35,
+      "output_len": 2
+    },
+    {
+      "num": "5",
+      "input_len": 104,
+      "output_len": 2
+    },
+    {
+      "num": "6",
+      "input_len": 201,
+      "output_len": 2
+    },
+    {
+      "num": "7",
+      "input_len": 977,
+      "output_len": 3
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 4
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 4
+    },
+    {
+      "num": "11",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "12",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "13",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "14",
+      "input_len": 2048,
+      "output_len": 4
+    },
+    {
+      "num": "15",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "16",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "17",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "18",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "19",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "20",
+      "input_len": 2048,
+      "output_len": 2048
+    }
+  ]
+}

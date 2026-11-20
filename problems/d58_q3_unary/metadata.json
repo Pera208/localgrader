@@ -1,0 +1,68 @@
+{
+  "problem_id": "1475",
+  "code": "d58_q3_unary",
+  "title": "Count Unary",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main.cpp",
+    "map_bst.h",
+    "student.h",
+    "unary.cbp",
+    "unary.layout"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 52,
+      "output_len": 251
+    },
+    {
+      "num": "2",
+      "input_len": 53,
+      "output_len": 251
+    },
+    {
+      "num": "3",
+      "input_len": 103,
+      "output_len": 511
+    },
+    {
+      "num": "4",
+      "input_len": 150,
+      "output_len": 783
+    },
+    {
+      "num": "5",
+      "input_len": 494,
+      "output_len": 2048
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 2048
+    }
+  ]
+}

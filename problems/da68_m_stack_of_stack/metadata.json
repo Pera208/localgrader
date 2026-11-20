@@ -1,0 +1,20 @@
+{
+  "problem_id": "1655",
+  "code": "da68_m_stack_of_stack",
+  "title": "Stack Of Stack",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "student/",
+    "__MACOSX/._student",
+    "student/stack.h",
+    "__MACOSX/student/._stack.h",
+    "student/main.cpp",
+    "__MACOSX/student/._main.cpp",
+    "student/student.h",
+    "__MACOSX/student/._student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

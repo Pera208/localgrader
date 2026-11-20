@@ -1,0 +1,17 @@
+{
+  "problem_id": "1590",
+  "code": "da67_m_count_distinct",
+  "title": "Count Distinct",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "da67-m-count-distinct/",
+    "da67-m-count-distinct/da67-m-count-distinct.cbp",
+    "da67-m-count-distinct/main.cpp",
+    "da67-m-count-distinct/student.h",
+    "da67-m-count-distinct/vector.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

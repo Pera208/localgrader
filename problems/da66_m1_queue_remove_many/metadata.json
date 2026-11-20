@@ -1,0 +1,117 @@
+{
+  "problem_id": "1481",
+  "code": "da66_m1_queue_remove_many",
+  "title": "Queue Remove Many",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "student/",
+    "student/main.cpp",
+    "student/queue.h",
+    "student/student.h"
+  ],
+  "testcase_count": 20,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "2",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "11",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "12",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "13",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "14",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "15",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "16",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "17",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "18",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "19",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "20",
+      "input_len": 2048,
+      "output_len": 2048
+    }
+  ]
+}

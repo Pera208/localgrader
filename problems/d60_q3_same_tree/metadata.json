@@ -1,0 +1,66 @@
+{
+  "problem_id": "1472",
+  "code": "d60_q3_same_tree",
+  "title": "ต้นไม้เหมือน",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main.cpp",
+    "tree.cbp",
+    "tree.h"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 338,
+      "output_len": 39
+    },
+    {
+      "num": "2",
+      "input_len": 758,
+      "output_len": 40
+    },
+    {
+      "num": "3",
+      "input_len": 1598,
+      "output_len": 37
+    },
+    {
+      "num": "4",
+      "input_len": 2018,
+      "output_len": 39
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 41
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 39
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 40
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 40
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 39
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 38
+    }
+  ]
+}

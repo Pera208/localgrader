@@ -1,0 +1,66 @@
+{
+  "problem_id": "1480",
+  "code": "d57_q1_sparse",
+  "title": "Sparse Graph",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main_sparse.cpp",
+    "sparse.cbp",
+    "sparsegraph.h"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "2",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "3",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "4",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "5",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "6",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "7",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "8",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "9",
+      "input_len": 3,
+      "output_len": 29
+    },
+    {
+      "num": "10",
+      "input_len": 4,
+      "output_len": 29
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "problem_id": "1477",
+  "code": "d61_q2_imbalance",
+  "title": "Imbalance",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "imbalance.cbp",
+    "imbalance.pdf",
+    "main.cpp",
+    "map_bst.h",
+    "student.h"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 6,
+      "output_len": 3
+    },
+    {
+      "num": "2",
+      "input_len": 62,
+      "output_len": 5
+    },
+    {
+      "num": "3",
+      "input_len": 21,
+      "output_len": 6
+    },
+    {
+      "num": "4",
+      "input_len": 1130,
+      "output_len": 6
+    },
+    {
+      "num": "5",
+      "input_len": 31,
+      "output_len": 5
+    },
+    {
+      "num": "6",
+      "input_len": 36,
+      "output_len": 5
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 6
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 6
+    },
+    {
+      "num": "9",
+      "input_len": 569,
+      "output_len": 5
+    },
+    {
+      "num": "10",
+      "input_len": 15,
+      "output_len": 6
+    }
+  ]
+}

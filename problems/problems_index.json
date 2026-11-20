@@ -1,0 +1,1965 @@
+[
+  {
+    "problem_id": "1479",
+    "code": "d57_q1_dense",
+    "title": "Dense Graph",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "densegraph.h",
+      "main_dense.cpp"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "2",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "6",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "7",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "8",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "9",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "10",
+        "input_len": 4,
+        "output_len": 9
+      }
+    ]
+  },
+  {
+    "problem_id": "1480",
+    "code": "d57_q1_sparse",
+    "title": "Sparse Graph",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main_sparse.cpp",
+      "sparse.cbp",
+      "sparsegraph.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "2",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "6",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "7",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "8",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "9",
+        "input_len": 3,
+        "output_len": 29
+      },
+      {
+        "num": "10",
+        "input_len": 4,
+        "output_len": 29
+      }
+    ]
+  },
+  {
+    "problem_id": "1470",
+    "code": "d57_q3_shift",
+    "title": "Shift",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "list.h",
+      "main.cpp",
+      "shift.cbp",
+      "shift.h",
+      "shift.layout"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 9,
+        "output_len": 24
+      },
+      {
+        "num": "2",
+        "input_len": 15,
+        "output_len": 38
+      },
+      {
+        "num": "3",
+        "input_len": 24,
+        "output_len": 54
+      },
+      {
+        "num": "4",
+        "input_len": 397,
+        "output_len": 798
+      },
+      {
+        "num": "5",
+        "input_len": 397,
+        "output_len": 794
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1466",
+    "code": "d57_q3_zuma",
+    "title": "Zuma",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 13,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 13,
+        "output_len": 10
+      },
+      {
+        "num": "2",
+        "input_len": 20,
+        "output_len": 1
+      },
+      {
+        "num": "3",
+        "input_len": 17,
+        "output_len": 13
+      },
+      {
+        "num": "4",
+        "input_len": 27,
+        "output_len": 11
+      },
+      {
+        "num": "5",
+        "input_len": 27,
+        "output_len": 23
+      },
+      {
+        "num": "6",
+        "input_len": 48,
+        "output_len": 43
+      },
+      {
+        "num": "7",
+        "input_len": 43,
+        "output_len": 21
+      },
+      {
+        "num": "8",
+        "input_len": 1067,
+        "output_len": 22
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 31
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 41
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 40
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 39
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 40
+      }
+    ]
+  },
+  {
+    "problem_id": "1467",
+    "code": "d58_q3_list_replace",
+    "title": "List Replace",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "lreplace.cbp",
+      "lreplace.layout",
+      "main.cpp",
+      "replace.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 18,
+        "output_len": 32
+      },
+      {
+        "num": "2",
+        "input_len": 10,
+        "output_len": 8
+      },
+      {
+        "num": "3",
+        "input_len": 22,
+        "output_len": 44
+      },
+      {
+        "num": "4",
+        "input_len": 22,
+        "output_len": 44
+      },
+      {
+        "num": "5",
+        "input_len": 31,
+        "output_len": 65
+      },
+      {
+        "num": "6",
+        "input_len": 25,
+        "output_len": 123
+      },
+      {
+        "num": "7",
+        "input_len": 28,
+        "output_len": 32
+      },
+      {
+        "num": "8",
+        "input_len": 25,
+        "output_len": 63
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1475",
+    "code": "d58_q3_unary",
+    "title": "Count Unary",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "map_bst.h",
+      "student.h",
+      "unary.cbp",
+      "unary.layout"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 52,
+        "output_len": 251
+      },
+      {
+        "num": "2",
+        "input_len": 53,
+        "output_len": 251
+      },
+      {
+        "num": "3",
+        "input_len": 103,
+        "output_len": 511
+      },
+      {
+        "num": "4",
+        "input_len": 150,
+        "output_len": 783
+      },
+      {
+        "num": "5",
+        "input_len": 494,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1476",
+    "code": "d59_q3_bst_split",
+    "title": "BST Split",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "map_bst.h",
+      "student.h",
+      "main.cpp",
+      "bsplit.cbp"
+    ],
+    "testcase_count": 24,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 38,
+        "output_len": 74
+      },
+      {
+        "num": "2",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "3",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "4",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "5",
+        "input_len": 40,
+        "output_len": 74
+      },
+      {
+        "num": "6",
+        "input_len": 40,
+        "output_len": 74
+      },
+      {
+        "num": "7",
+        "input_len": 38,
+        "output_len": 74
+      },
+      {
+        "num": "8",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "9",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "10",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "11",
+        "input_len": 40,
+        "output_len": 74
+      },
+      {
+        "num": "12",
+        "input_len": 40,
+        "output_len": 74
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "21",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "22",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "23",
+        "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "24",
+        "input_len": 2048,
+        "output_len": 74
+      }
+    ]
+  },
+  {
+    "problem_id": "1472",
+    "code": "d60_q3_same_tree",
+    "title": "ต้นไม้เหมือน",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "tree.cbp",
+      "tree.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 338,
+        "output_len": 39
+      },
+      {
+        "num": "2",
+        "input_len": 758,
+        "output_len": 40
+      },
+      {
+        "num": "3",
+        "input_len": 1598,
+        "output_len": 37
+      },
+      {
+        "num": "4",
+        "input_len": 2018,
+        "output_len": 39
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 41
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 39
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 40
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 40
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 39
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 38
+      }
+    ]
+  },
+  {
+    "problem_id": "1477",
+    "code": "d61_q2_imbalance",
+    "title": "Imbalance",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "imbalance.cbp",
+      "imbalance.pdf",
+      "main.cpp",
+      "map_bst.h",
+      "student.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 6,
+        "output_len": 3
+      },
+      {
+        "num": "2",
+        "input_len": 62,
+        "output_len": 5
+      },
+      {
+        "num": "3",
+        "input_len": 21,
+        "output_len": 6
+      },
+      {
+        "num": "4",
+        "input_len": 1130,
+        "output_len": 6
+      },
+      {
+        "num": "5",
+        "input_len": 31,
+        "output_len": 5
+      },
+      {
+        "num": "6",
+        "input_len": 36,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "9",
+        "input_len": 569,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 15,
+        "output_len": 6
+      }
+    ]
+  },
+  {
+    "problem_id": "1468",
+    "code": "d61_q2_splitlist",
+    "title": "Split List",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "list.h",
+      "main.cpp",
+      "splitlist.cbp",
+      "splitlist.pdf",
+      "student.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 119,
+        "output_len": 162
+      },
+      {
+        "num": "2",
+        "input_len": 641,
+        "output_len": 682
+      },
+      {
+        "num": "3",
+        "input_len": 97,
+        "output_len": 140
+      },
+      {
+        "num": "4",
+        "input_len": 1721,
+        "output_len": 1761
+      },
+      {
+        "num": "5",
+        "input_len": 9,
+        "output_len": 53
+      },
+      {
+        "num": "6",
+        "input_len": 1148,
+        "output_len": 1179
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1473",
+    "code": "d63_q4a_leaves_count",
+    "title": "Leaves Count",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "leaves_count.cbp",
+      "leaves_count.layout",
+      "main",
+      "main.cpp",
+      "main.o",
+      "map_bst.h",
+      "student.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 23,
+        "output_len": 110
+      },
+      {
+        "num": "2",
+        "input_len": 143,
+        "output_len": 578
+      },
+      {
+        "num": "3",
+        "input_len": 294,
+        "output_len": 1170
+      },
+      {
+        "num": "4",
+        "input_len": 694,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 1094,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 1894,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1471",
+    "code": "d64_q4a_list_merge",
+    "title": "List Merge",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "list.h",
+      "list_merge.cbp",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 71,
+        "output_len": 283
+      },
+      {
+        "num": "2",
+        "input_len": 500,
+        "output_len": 1296
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "4",
+        "input_len": 450,
+        "output_len": 1497
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1474",
+    "code": "d64_q4a_subtree",
+    "title": "Subtree Extract",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "map_bst.h",
+      "student.h",
+      "subtree.cbp"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 6,
+        "output_len": 146
+      },
+      {
+        "num": "2",
+        "input_len": 9,
+        "output_len": 156
+      },
+      {
+        "num": "3",
+        "input_len": 28,
+        "output_len": 197
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1483",
+    "code": "da66_m1_heap_before_node",
+    "title": "Heap Before Node",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 3,
+        "output_len": 3
+      },
+      {
+        "num": "2",
+        "input_len": 3,
+        "output_len": 5
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 7
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "6",
+        "input_len": 3,
+        "output_len": 13
+      },
+      {
+        "num": "7",
+        "input_len": 3,
+        "output_len": 11
+      },
+      {
+        "num": "8",
+        "input_len": 3,
+        "output_len": 15
+      },
+      {
+        "num": "9",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 12,
+        "output_len": 2048
+      },
+      {
+        "num": "11",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "12",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "13",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "14",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "15",
+        "input_len": 11,
+        "output_len": 2048
+      },
+      {
+        "num": "16",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "17",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "18",
+        "input_len": 12,
+        "output_len": 2048
+      },
+      {
+        "num": "19",
+        "input_len": 12,
+        "output_len": 2048
+      },
+      {
+        "num": "20",
+        "input_len": 12,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1484",
+    "code": "da66_m1_line_monopoly",
+    "title": "Line Monopoly",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 18,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 26,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 35,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 35,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 104,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 201,
+        "output_len": 2
+      },
+      {
+        "num": "7",
+        "input_len": 977,
+        "output_len": 3
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1481",
+    "code": "da66_m1_queue_remove_many",
+    "title": "Queue Remove Many",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student/",
+      "student/main.cpp",
+      "student/queue.h",
+      "student/student.h"
+    ],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "2",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1482",
+    "code": "da66_m1_tree_leaves_depth",
+    "title": "Tree Leaves Depth",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "map_bst.h",
+      "student.h"
+    ],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 6,
+        "output_len": 24
+      },
+      {
+        "num": "2",
+        "input_len": 36,
+        "output_len": 24
+      },
+      {
+        "num": "3",
+        "input_len": 25,
+        "output_len": 24
+      },
+      {
+        "num": "4",
+        "input_len": 75,
+        "output_len": 24
+      },
+      {
+        "num": "5",
+        "input_len": 67,
+        "output_len": 24
+      },
+      {
+        "num": "6",
+        "input_len": 56,
+        "output_len": 24
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 29
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 29
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 29
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 29
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 33
+      }
+    ]
+  },
+  {
+    "problem_id": "1538",
+    "code": "da66_m2_change_data",
+    "title": "Change Data",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student/",
+      "student/main.cpp",
+      "student/student.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "2",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1539",
+    "code": "da66_m2_furthest_distance",
+    "title": "Furthest Distance",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "map_bst.h",
+      "student.h"
+    ],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 221,
+        "output_len": 63
+      },
+      {
+        "num": "2",
+        "input_len": 254,
+        "output_len": 63
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 81
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 81
+      }
+    ]
+  },
+  {
+    "problem_id": "1635",
+    "code": "da67_m2_bst_parity_score",
+    "title": "BST Parity Score",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "map_bst.h",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1628",
+    "code": "da67_m2_dungeon",
+    "title": "Welcome to the dungeon",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1632",
+    "code": "da67_m2_list_zigzag",
+    "title": "List Zigzag",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "list.h",
+      "__MACOSX/._list.h",
+      "main.cpp",
+      "__MACOSX/._main.cpp",
+      "student.h",
+      "__MACOSX/._student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1630",
+    "code": "da67_m2_queue_insert_shuffle",
+    "title": "Queue Insert Shuffle",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student.h",
+      "main.cpp",
+      "queue.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1591",
+    "code": "da67_m_bst_lca",
+    "title": "BST Lowest Common Ancestor",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student/",
+      "student/main.cpp",
+      "student/map_bst.h",
+      "student/student.cbp",
+      "student/student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1589",
+    "code": "da67_m_chocolate_truffle",
+    "title": "Chocolate Truffle",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1590",
+    "code": "da67_m_count_distinct",
+    "title": "Count Distinct",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "da67-m-count-distinct/",
+      "da67-m-count-distinct/da67-m-count-distinct.cbp",
+      "da67-m-count-distinct/main.cpp",
+      "da67-m-count-distinct/student.h",
+      "da67-m-count-distinct/vector.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1588",
+    "code": "da67_m_queue_block_insert",
+    "title": "Queue Block Insert",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "da67_m_queue_block_insert/",
+      "da67_m_queue_block_insert/da67_m_queue_block_insert.cbp",
+      "da67_m_queue_block_insert/main.cpp",
+      "da67_m_queue_block_insert/queue.h",
+      "da67_m_queue_block_insert/student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1729",
+    "code": "da68_m2_interesting_events",
+    "title": "Interesting Events",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1728",
+    "code": "da68_m2_ordered_heap_reconstruction",
+    "title": "Ordered Heap Reconstruction",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "priority_queue.h",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1730",
+    "code": "da68_m2_vector_range_aggregate",
+    "title": "Vector Range Aggregate",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student/",
+      "student/vector.h",
+      "student/main.cpp",
+      "student/student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1656",
+    "code": "da68_m_compressed_vector",
+    "title": "Compressed Vector",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "compressed_vector.h",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1654",
+    "code": "da68_m_count_value",
+    "title": "Count Value in Map",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1658",
+    "code": "da68_m_heap_child_swap",
+    "title": "Heap Child Swap",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "priority_queue.h",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1657",
+    "code": "da68_m_list_wrog_prev",
+    "title": "List Wrong Prev",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "list.h",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1655",
+    "code": "da68_m_stack_of_stack",
+    "title": "Stack Of Stack",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student/",
+      "__MACOSX/._student",
+      "student/stack.h",
+      "__MACOSX/student/._stack.h",
+      "student/main.cpp",
+      "__MACOSX/student/._main.cpp",
+      "student/student.h",
+      "__MACOSX/student/._student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": []
+  },
+  {
+    "problem_id": "1478",
+    "code": "ds04_best_bst",
+    "title": "Optimal Binary Search Tree",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "best_bst.cpp"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 2,
+        "output_len": 21
+      },
+      {
+        "num": "2",
+        "input_len": 2,
+        "output_len": 45
+      },
+      {
+        "num": "3",
+        "input_len": 2,
+        "output_len": 111
+      },
+      {
+        "num": "4",
+        "input_len": 2,
+        "output_len": 255
+      },
+      {
+        "num": "5",
+        "input_len": 2,
+        "output_len": 543
+      },
+      {
+        "num": "6",
+        "input_len": 2,
+        "output_len": 1203
+      },
+      {
+        "num": "7",
+        "input_len": 2,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 3,
+        "output_len": 2048
+      }
+    ]
+  },
+  {
+    "problem_id": "1469",
+    "code": "ds04_playlist",
+    "title": "Playlist Management",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "reorder.cpp"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 10,
+        "output_len": 6
+      },
+      {
+        "num": "2",
+        "input_len": 12,
+        "output_len": 10
+      },
+      {
+        "num": "3",
+        "input_len": 12,
+        "output_len": 10
+      },
+      {
+        "num": "4",
+        "input_len": 16,
+        "output_len": 14
+      },
+      {
+        "num": "5",
+        "input_len": 18,
+        "output_len": 18
+      },
+      {
+        "num": "6",
+        "input_len": 22,
+        "output_len": 22
+      },
+      {
+        "num": "7",
+        "input_len": 24,
+        "output_len": 26
+      },
+      {
+        "num": "8",
+        "input_len": 28,
+        "output_len": 30
+      },
+      {
+        "num": "9",
+        "input_len": 28,
+        "output_len": 30
+      },
+      {
+        "num": "10",
+        "input_len": 30,
+        "output_len": 34
+      }
+    ]
+  }
+]

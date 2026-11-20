@@ -1,0 +1,14 @@
+{
+  "problem_id": "1654",
+  "code": "da68_m_count_value",
+  "title": "Count Value in Map",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main.cpp",
+    "student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

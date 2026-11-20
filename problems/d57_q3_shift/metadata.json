@@ -1,0 +1,68 @@
+{
+  "problem_id": "1470",
+  "code": "d57_q3_shift",
+  "title": "Shift",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "list.h",
+    "main.cpp",
+    "shift.cbp",
+    "shift.h",
+    "shift.layout"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 9,
+      "output_len": 24
+    },
+    {
+      "num": "2",
+      "input_len": 15,
+      "output_len": 38
+    },
+    {
+      "num": "3",
+      "input_len": 24,
+      "output_len": 54
+    },
+    {
+      "num": "4",
+      "input_len": 397,
+      "output_len": 798
+    },
+    {
+      "num": "5",
+      "input_len": 397,
+      "output_len": 794
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 2048
+    }
+  ]
+}

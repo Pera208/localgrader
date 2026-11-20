@@ -1,0 +1,64 @@
+{
+  "problem_id": "1478",
+  "code": "ds04_best_bst",
+  "title": "Optimal Binary Search Tree",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "best_bst.cpp"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 2,
+      "output_len": 21
+    },
+    {
+      "num": "2",
+      "input_len": 2,
+      "output_len": 45
+    },
+    {
+      "num": "3",
+      "input_len": 2,
+      "output_len": 111
+    },
+    {
+      "num": "4",
+      "input_len": 2,
+      "output_len": 255
+    },
+    {
+      "num": "5",
+      "input_len": 2,
+      "output_len": 543
+    },
+    {
+      "num": "6",
+      "input_len": 2,
+      "output_len": 1203
+    },
+    {
+      "num": "7",
+      "input_len": 2,
+      "output_len": 2048
+    },
+    {
+      "num": "8",
+      "input_len": 2,
+      "output_len": 2048
+    },
+    {
+      "num": "9",
+      "input_len": 2,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 3,
+      "output_len": 2048
+    }
+  ]
+}

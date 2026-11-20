@@ -1,0 +1,15 @@
+{
+  "problem_id": "1657",
+  "code": "da68_m_list_wrog_prev",
+  "title": "List Wrong Prev",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "list.h",
+    "main.cpp",
+    "student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": true,
+  "testcase_details": []
+}

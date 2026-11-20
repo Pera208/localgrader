@@ -1,0 +1,67 @@
+{
+  "problem_id": "1474",
+  "code": "d64_q4a_subtree",
+  "title": "Subtree Extract",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main.cpp",
+    "map_bst.h",
+    "student.h",
+    "subtree.cbp"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 6,
+      "output_len": 146
+    },
+    {
+      "num": "2",
+      "input_len": 9,
+      "output_len": 156
+    },
+    {
+      "num": "3",
+      "input_len": 28,
+      "output_len": 197
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 2048
+    }
+  ]
+}

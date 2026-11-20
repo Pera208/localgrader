@@ -1,0 +1,67 @@
+{
+  "problem_id": "1467",
+  "code": "d58_q3_list_replace",
+  "title": "List Replace",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "lreplace.cbp",
+    "lreplace.layout",
+    "main.cpp",
+    "replace.h"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 18,
+      "output_len": 32
+    },
+    {
+      "num": "2",
+      "input_len": 10,
+      "output_len": 8
+    },
+    {
+      "num": "3",
+      "input_len": 22,
+      "output_len": 44
+    },
+    {
+      "num": "4",
+      "input_len": 22,
+      "output_len": 44
+    },
+    {
+      "num": "5",
+      "input_len": 31,
+      "output_len": 65
+    },
+    {
+      "num": "6",
+      "input_len": 25,
+      "output_len": 123
+    },
+    {
+      "num": "7",
+      "input_len": 28,
+      "output_len": 32
+    },
+    {
+      "num": "8",
+      "input_len": 25,
+      "output_len": 63
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 2048
+    }
+  ]
+}

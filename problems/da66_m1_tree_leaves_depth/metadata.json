@@ -1,0 +1,116 @@
+{
+  "problem_id": "1482",
+  "code": "da66_m1_tree_leaves_depth",
+  "title": "Tree Leaves Depth",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main.cpp",
+    "map_bst.h",
+    "student.h"
+  ],
+  "testcase_count": 20,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 6,
+      "output_len": 24
+    },
+    {
+      "num": "2",
+      "input_len": 36,
+      "output_len": 24
+    },
+    {
+      "num": "3",
+      "input_len": 25,
+      "output_len": 24
+    },
+    {
+      "num": "4",
+      "input_len": 75,
+      "output_len": 24
+    },
+    {
+      "num": "5",
+      "input_len": 67,
+      "output_len": 24
+    },
+    {
+      "num": "6",
+      "input_len": 56,
+      "output_len": 24
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 29
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 29
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 29
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 29
+    },
+    {
+      "num": "11",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "12",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "13",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "14",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "15",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "16",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "17",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "18",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "19",
+      "input_len": 2048,
+      "output_len": 33
+    },
+    {
+      "num": "20",
+      "input_len": 2048,
+      "output_len": 33
+    }
+  ]
+}
