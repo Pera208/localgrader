@@ -1,6 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Copy,
   Download,
@@ -12,6 +14,7 @@ import {
   RefreshCw,
   RotateCcw,
   Save,
+  Search,
   Upload,
 } from 'lucide-react';
 import {
@@ -23,6 +26,7 @@ import {
   saveSolution,
   streamGrade,
 } from './api/client';
+import { CommandPalette } from './components/CommandPalette';
 import { CppCodeEditor, CppCodePreview } from './components/CppCodeView';
 import { ProblemSidebar } from './components/ProblemSidebar';
 import { StatementModal } from './components/StatementModal';
@@ -35,8 +39,29 @@ import type {
   SolutionResponse,
 } from './types/grader';
 import { formatArchetype } from './utils/format';
+import { playCaseTick, playFailureTone, playPerfectAcChime } from './utils/sound';
+import { getAdjacentProblemIds } from './utils/workspaceHelpers';
 
 type SubmissionMode = 'local' | 'web';
+
+const SIDEBAR_STORAGE_KEY = 'cedt_sidebar_collapsed';
+const SOUND_STORAGE_KEY = 'cedt_sound_enabled';
+
+function readStoredBool(key: string): boolean {
+  try {
+    return window.localStorage.getItem(key) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function writeStoredBool(key: string, value: boolean): void {
+  try {
+    window.localStorage.setItem(key, value ? 'true' : 'false');
+  } catch {
+    // ignore storage errors in restricted contexts
+  }
+}
 
 function getInitialProblemFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
@@ -68,7 +93,9 @@ export function App() {
   const [saving, setSaving] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
   const [copiedPath, setCopiedPath] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [cursorPos, setCursorPos] = useState<{ line: number; col: number }>({ line: 1, col: 1 });
 
   const [gradeResult, setGradeResult] = useState<GradeResult | null>(null);
   const [liveState, setLiveState] = useState<LiveGradingState | null>(null);
@@ -77,9 +104,42 @@ export function App() {
   const [inspectCaseNum, setInspectCaseNum] = useState<string | null>(null);
   const [statementOpen, setStatementOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() =>
+    readStoredBool(SIDEBAR_STORAGE_KEY)
+  );
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() =>
+    readStoredBool(SOUND_STORAGE_KEY)
+  );
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const soundEnabledRef = useRef<boolean>(soundEnabled);
+
+  useEffect(() => {
+    soundEnabledRef.current = soundEnabled;
+  }, [soundEnabled]);
+
+  const toggleSidebarCollapsed = useCallback(() => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      writeStoredBool(SIDEBAR_STORAGE_KEY, next);
+      return next;
+    });
+  }, []);
+
+  const toggleSoundEnabled = useCallback(() => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      writeStoredBool(SOUND_STORAGE_KEY, next);
+      return next;
+    });
+  }, []);
+
+  const { prevId: prevProblemId, nextId: nextProblemId } = useMemo(
+    () => getAdjacentProblemIds(problems, selectedId),
+    [problems, selectedId]
+  );
 
   const loadCatalog = useCallback(async () => {
     try {
@@ -208,7 +268,19 @@ export function App() {
     }
   };
 
-  const handleSaveEditor = async () => {
+  const handleCopyCode = async () => {
+    const text = mode === 'local' ? (solution?.content ?? '') : editorCode;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedCode(true);
+      window.setTimeout(() => setCopiedCode(false), 1800);
+    } catch {
+      // clipboard fallback ignored in non-secure contexts
+    }
+  };
+
+  const handleSaveEditor = useCallback(async () => {
     if (!selectedId || !solution) return;
     setSaving(true);
     try {
@@ -222,7 +294,7 @@ export function App() {
     } finally {
       setSaving(false);
     }
-  };
+  }, [selectedId, solution, editorCode]);
 
   const handleResetStarter = async () => {
     if (!selectedId) return;
@@ -296,13 +368,28 @@ export function App() {
               completedCases: prev?.completedCases ?? [],
             }));
           } else if (evt.type === 'case') {
+            if (soundEnabledRef.current) {
+              playCaseTick(evt.result.verdict === 'P');
+            }
             setLiveState((prev) => ({
               phase: 'running',
               totalCases: evt.totalCases,
               compileTimeMs: prev?.compileTimeMs ?? null,
               completedCases: [...(prev?.completedCases ?? []), evt.result],
             }));
-          } else if (evt.type === 'compile_error' || evt.type === 'done') {
+          } else if (evt.type === 'compile_error') {
+            if (soundEnabledRef.current) {
+              playFailureTone();
+            }
+            setGradeResult(evt.result);
+          } else if (evt.type === 'done') {
+            if (soundEnabledRef.current) {
+              if (evt.result.score === 100) {
+                playPerfectAcChime();
+              } else {
+                playFailureTone();
+              }
+            }
             setGradeResult(evt.result);
           }
         },
@@ -334,22 +421,63 @@ export function App() {
     }
   }, [selectedId, detail, liveState, mode, editorCode, solution?.filename]);
 
-  // Global Cmd/Ctrl + Enter shortcut for grading
+  // Global keyboard shortcuts (Cmd/Ctrl+K, Cmd/Ctrl+B, Alt+[/], Cmd/Ctrl+Enter)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !inspectCaseNum && !statementOpen) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        toggleSidebarCollapsed();
+        return;
+      }
+
+      if (paletteOpen || inspectCaseNum || statementOpen) return;
+
+      if (e.altKey && !e.metaKey && !e.ctrlKey && e.key === '[') {
+        if (prevProblemId) {
+          e.preventDefault();
+          setSelectedId(prevProblemId);
+        }
+        return;
+      }
+
+      if (e.altKey && !e.metaKey && !e.ctrlKey && e.key === ']') {
+        if (nextProblemId) {
+          e.preventDefault();
+          setSelectedId(nextProblemId);
+        }
+        return;
+      }
+
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
         e.preventDefault();
         handleGrade();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleGrade, inspectCaseNum, statementOpen]);
+  }, [
+    handleGrade,
+    inspectCaseNum,
+    statementOpen,
+    paletteOpen,
+    toggleSidebarCollapsed,
+    prevProblemId,
+    nextProblemId,
+  ]);
 
   const errorLineHighlight =
     gradeResult && !gradeResult.compiled && gradeResult.compileError?.line
       ? gradeResult.compileError.line
       : null;
+
+  const displayedCode = mode === 'local' ? (solution?.content ?? '') : editorCode;
+  const displayedLineCount = displayedCode ? displayedCode.split('\n').length : 0;
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[#141415] text-[#ededed]">
@@ -359,6 +487,11 @@ export function App() {
         onSelect={handleSelectProblem}
         solvedCount={solvedCount}
         totalCount={problems.length}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={toggleSidebarCollapsed}
+        onOpenPalette={() => setPaletteOpen(true)}
+        prevProblemId={prevProblemId}
+        nextProblemId={nextProblemId}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
@@ -406,9 +539,48 @@ export function App() {
             </div>
           </div>
 
-          {/* Problem resource actions */}
+          {/* Problem resource actions + quick navigation */}
           {detail && (
             <div className="flex shrink-0 items-center gap-2">
+              {sidebarCollapsed && (
+                <button
+                  type="button"
+                  onClick={() => setPaletteOpen(true)}
+                  aria-label="Jump to problem"
+                  className="hidden h-9 items-center gap-2 rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] px-3 text-[12px] text-[#a1a1a6] transition-colors hover:bg-[#232325] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 whitespace-nowrap shrink-0 lg:inline-flex"
+                >
+                  <Search className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <span>Jump</span>
+                  <kbd className="rounded border border-[#ededed]/10 bg-[#141415] px-1 py-0.5 font-mono text-[10px] text-[#85858b]">
+                    ⌘K
+                  </kbd>
+                </button>
+              )}
+
+              <div className="hidden items-center overflow-hidden rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] sm:inline-flex">
+                <button
+                  type="button"
+                  disabled={!prevProblemId}
+                  onClick={() => prevProblemId && handleSelectProblem(prevProblemId)}
+                  title="Previous problem (Alt+[)"
+                  aria-label="Previous problem"
+                  className="flex h-9 w-8 items-center justify-center text-[#a1a1a6] transition-colors hover:bg-[#232325] hover:text-[#ededed] disabled:opacity-30"
+                >
+                  <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+                </button>
+                <span aria-hidden="true" className="h-4 w-px bg-[#ededed]/[0.08]" />
+                <button
+                  type="button"
+                  disabled={!nextProblemId}
+                  onClick={() => nextProblemId && handleSelectProblem(nextProblemId)}
+                  title="Next problem (Alt+])"
+                  aria-label="Next problem"
+                  className="flex h-9 w-8 items-center justify-center text-[#a1a1a6] transition-colors hover:bg-[#232325] hover:text-[#ededed] disabled:opacity-30"
+                >
+                  <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+                </button>
+              </div>
+
               {detail.hasStatement && (
                 <>
                   <button
@@ -461,9 +633,12 @@ export function App() {
               {/* Cafe Grader Verdict Bar */}
               <VerdictBar
                 testcaseNumbers={detail.testcaseNumbers}
+                timeLimitSec={detail.timeLimitSec}
                 result={gradeResult}
                 liveState={liveState}
                 errorMessage={gradeError}
+                soundEnabled={soundEnabled}
+                onToggleSound={toggleSoundEnabled}
                 onSelectCase={(caseNum) => setInspectCaseNum(caseNum)}
               />
 
@@ -696,15 +871,77 @@ export function App() {
                       setDirty(true);
                     }}
                     onSubmitShortcut={handleGrade}
+                    onSaveShortcut={handleSaveEditor}
+                    onCursorChange={setCursorPos}
                     highlightLine={errorLineHighlight}
                     ariaLabel={`C++ code editor for ${detail.code}`}
                   />
                 )}
+
+                {/* Quiet Editor Status Footer */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ededed]/[0.06] bg-[#141415] px-4 py-1.5 font-mono text-[11px] tabular-nums text-[#76767d]">
+                  <div className="flex items-center gap-3">
+                    <span>
+                      {mode === 'web'
+                        ? `Ln ${cursorPos.line}, Col ${cursorPos.col}`
+                        : 'Read-only live preview'}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{displayedLineCount} lines</span>
+                    <span aria-hidden="true">·</span>
+                    <button
+                      type="button"
+                      onClick={handleCopyCode}
+                      className="inline-flex items-center gap-1 text-[#85858b] transition-colors hover:text-[#ededed]"
+                    >
+                      {copiedCode ? (
+                        <>
+                          <Check className="h-3 w-3 text-[#4cc38a]" strokeWidth={2} />
+                          <span className="text-[#4cc38a]">Copied code</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" strokeWidth={1.5} />
+                          <span>Copy code</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="hidden items-center gap-2.5 sm:flex">
+                    <span>⌘K Jump</span>
+                    <span aria-hidden="true">·</span>
+                    <span>⌘B Sidebar</span>
+                    {mode === 'web' && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>⌘S Save</span>
+                      </>
+                    )}
+                    <span aria-hidden="true">·</span>
+                    <span>⌘↵ Grade</span>
+                  </div>
+                </div>
               </section>
             </>
           )}
         </div>
       </main>
+
+      {/* Command Palette (⌘K) */}
+      <CommandPalette
+        open={paletteOpen}
+        problems={problems}
+        selectedId={selectedId}
+        onSelectProblem={handleSelectProblem}
+        onGrade={handleGrade}
+        onToggleSidebar={toggleSidebarCollapsed}
+        onToggleMode={() => setMode((m) => (m === 'local' ? 'web' : 'local'))}
+        onOpenStatement={() => {
+          if (detail?.hasStatement) setStatementOpen(true);
+        }}
+        onClose={() => setPaletteOpen(false)}
+      />
 
       {/* Modals */}
       {detail && (

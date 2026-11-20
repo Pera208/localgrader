@@ -1,0 +1,53 @@
+import type { ProblemSummary, TestcaseResult } from '../types/grader';
+
+export function filterProblems(
+  problems: ProblemSummary[],
+  query: string,
+  filter: 'all' | 'unsolved' = 'all'
+): ProblemSummary[] {
+  const q = query.trim().toLowerCase();
+  return problems.filter((p) => {
+    if (filter === 'unsolved' && p.status === 'solved') return false;
+    if (!q) return true;
+    return (
+      p.code.toLowerCase().includes(q) ||
+      p.title.toLowerCase().includes(q) ||
+      p.group.toLowerCase().includes(q) ||
+      p.tag.toLowerCase().includes(q)
+    );
+  });
+}
+
+export function findFirstFailedCase(cases: TestcaseResult[]): TestcaseResult | null {
+  return cases.find((c) => c.verdict !== 'P' && c.verdict !== 'C') ?? null;
+}
+
+export function getAdjacentProblemIds(
+  problems: ProblemSummary[],
+  currentId: string | null
+): { prevId: string | null; nextId: string | null } {
+  if (!currentId || problems.length === 0) return { prevId: null, nextId: null };
+  const idx = problems.findIndex((p) => p.id === currentId);
+  if (idx < 0) return { prevId: null, nextId: null };
+  return {
+    prevId: idx > 0 ? problems[idx - 1].id : null,
+    nextId: idx < problems.length - 1 ? problems[idx + 1].id : null,
+  };
+}
+
+export function getCursorLineCol(text: string, selectionStart: number): { line: number; col: number } {
+  const clamped = Math.max(0, Math.min(selectionStart, text.length));
+  const prefix = text.slice(0, clamped);
+  const lines = prefix.split('\n');
+  return {
+    line: lines.length,
+    col: lines[lines.length - 1].length + 1,
+  };
+}
+
+export function computeRuntimeBarHeightPct(timeMs: number, timeLimitSec: number): number {
+  const limitMs = Math.max(100, timeLimitSec * 1000);
+  const ratio = Math.min(1, Math.max(0, timeMs / limitMs));
+  // Ensure even fast 5ms runs remain clearly visible (min 18%)
+  return Math.round(18 + ratio * 82);
+}

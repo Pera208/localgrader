@@ -47,6 +47,39 @@
   background: rgba(237, 237, 237, 0.22);
 }
 
+@keyframes verdict-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ac-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  40% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+.animate-verdict-pop {
+  animation: verdict-pop 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ac-sweep {
+  animation: ac-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

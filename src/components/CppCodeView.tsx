@@ -72,6 +72,8 @@ interface CppCodeEditorProps {
   value: string;
   onChange: (next: string) => void;
   onSubmitShortcut?: () => void;
+  onSaveShortcut?: () => void;
+  onCursorChange?: (pos: { line: number; col: number }) => void;
   highlightLine?: number | null;
   ariaLabel?: string;
 }
@@ -80,6 +82,8 @@ export const CppCodeEditor: React.FC<CppCodeEditorProps> = ({
   value,
   onChange,
   onSubmitShortcut,
+  onSaveShortcut,
+  onCursorChange,
   highlightLine,
   ariaLabel = 'C++ source code editor',
 }) => {
@@ -88,6 +92,16 @@ export const CppCodeEditor: React.FC<CppCodeEditorProps> = ({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const lines = useMemo(() => value.split('\n'), [value]);
+
+  const reportCursor = (ta: HTMLTextAreaElement) => {
+    if (!onCursorChange) return;
+    const prefix = ta.value.slice(0, ta.selectionStart);
+    const parts = prefix.split('\n');
+    onCursorChange({
+      line: parts.length,
+      col: parts[parts.length - 1].length + 1,
+    });
+  };
 
   const syncScroll = () => {
     const ta = textareaRef.current;
@@ -108,6 +122,12 @@ export const CppCodeEditor: React.FC<CppCodeEditorProps> = ({
       return;
     }
 
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      onSaveShortcut?.();
+      return;
+    }
+
     if (e.key === 'Tab') {
       e.preventDefault();
       const ta = e.currentTarget;
@@ -117,6 +137,7 @@ export const CppCodeEditor: React.FC<CppCodeEditorProps> = ({
       onChange(next);
       requestAnimationFrame(() => {
         ta.selectionStart = ta.selectionEnd = start + 2;
+        reportCursor(ta);
       });
     }
   };
@@ -176,7 +197,13 @@ export const CppCodeEditor: React.FC<CppCodeEditorProps> = ({
           ref={textareaRef}
           aria-label={ariaLabel}
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => {
+            onChange(e.target.value);
+            reportCursor(e.currentTarget);
+          }}
+          onSelect={(e) => reportCursor(e.currentTarget)}
+          onKeyUp={(e) => reportCursor(e.currentTarget)}
+          onClick={(e) => reportCursor(e.currentTarget)}
           onScroll={syncScroll}
           onKeyDown={handleKeyDown}
           spellCheck={false}

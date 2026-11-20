@@ -6,6 +6,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     hmr: false,
+    ws: false,
   },
   build: {
     outDir: 'dist',

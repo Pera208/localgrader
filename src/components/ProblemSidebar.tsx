@@ -1,6 +1,17 @@
 import React, { useMemo, useState } from 'react';
-import { Check, ChevronDown, ChevronRight, CircleDashed, Search, X } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  CircleDashed,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search,
+  X,
+} from 'lucide-react';
 import type { ProblemSummary } from '../types/grader';
+import { filterProblems } from '../utils/workspaceHelpers';
 
 interface ProblemSidebarProps {
   problems: ProblemSummary[];
@@ -8,6 +19,11 @@ interface ProblemSidebarProps {
   onSelect: (id: string) => void;
   solvedCount: number;
   totalCount: number;
+  collapsed: boolean;
+  onToggleCollapse: () => void;
+  onOpenPalette: () => void;
+  prevProblemId: string | null;
+  nextProblemId: string | null;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
@@ -20,6 +36,11 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
   onSelect,
   solvedCount,
   totalCount,
+  collapsed,
+  onToggleCollapse,
+  onOpenPalette,
+  prevProblemId,
+  nextProblemId,
   mobileOpen,
   onCloseMobile,
 }) => {
@@ -27,19 +48,10 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
   const [filter, setFilter] = useState<FilterTab>('all');
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return problems.filter((p) => {
-      if (filter === 'unsolved' && p.status === 'solved') return false;
-      if (!q) return true;
-      return (
-        p.code.toLowerCase().includes(q) ||
-        p.title.toLowerCase().includes(q) ||
-        p.group.toLowerCase().includes(q) ||
-        p.tag.toLowerCase().includes(q)
-      );
-    });
-  }, [problems, query, filter]);
+  const filtered = useMemo(
+    () => filterProblems(problems, query, filter),
+    [problems, query, filter]
+  );
 
   const grouped = useMemo(() => {
     const map = new Map<string, ProblemSummary[]>();
@@ -62,28 +74,40 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
       aria-label="Problem catalog"
       className="flex h-full w-[280px] shrink-0 flex-col border-r border-[#ededed]/[0.08] bg-[#0f0f10]"
     >
-      {/* Brand + readiness */}
+      {/* Brand + collapse + readiness */}
       <div className="border-b border-[#ededed]/[0.08] px-4 py-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 min-w-0">
             <span
               aria-hidden="true"
-              className="flex h-6 w-6 items-center justify-center rounded-md bg-[#232325] font-mono text-[12px] font-semibold text-[#4cc38a] ring-1 ring-inset ring-[#ededed]/[0.08]"
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#232325] font-mono text-[12px] font-semibold text-[#4cc38a] ring-1 ring-inset ring-[#ededed]/[0.08]"
             >
               P
             </span>
-            <span className="text-[15px] font-semibold tracking-[-0.01em] text-[#ededed] whitespace-nowrap">
+            <span className="truncate text-[15px] font-semibold tracking-[-0.01em] text-[#ededed] whitespace-nowrap">
               CEDT Local Grader
             </span>
           </div>
-          <button
-            type="button"
-            onClick={onCloseMobile}
-            aria-label="Close problem sidebar"
-            className="flex h-8 w-8 items-center justify-center rounded-md text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 lg:hidden"
-          >
-            <X className="h-4 w-4" strokeWidth={1.5} />
-          </button>
+
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              onClick={onToggleCollapse}
+              title="Collapse sidebar (⌘B)"
+              aria-label="Collapse sidebar"
+              className="hidden h-7 w-7 items-center justify-center rounded-md text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 lg:flex"
+            >
+              <PanelLeftClose className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+            <button
+              type="button"
+              onClick={onCloseMobile}
+              aria-label="Close problem sidebar"
+              className="flex h-8 w-8 items-center justify-center rounded-md text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 lg:hidden"
+            >
+              <X className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+          </div>
         </div>
 
         {/* Readiness progress */}
@@ -124,8 +148,19 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search problems"
               aria-label="Search problems"
-              className="h-9 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] pl-8 pr-3 text-[13px] text-[#ededed] placeholder-[#85858b] transition-colors focus:border-[#ededed]/25 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] pl-8 pr-11 text-[13px] text-[#ededed] placeholder-[#85858b] transition-colors focus:border-[#ededed]/25 focus:outline-none"
             />
+            {!query && (
+              <button
+                type="button"
+                onClick={onOpenPalette}
+                aria-label="Open quick switcher"
+                title="Quick switcher (⌘K)"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded border border-[#ededed]/10 bg-[#232325] px-1.5 py-0.5 font-mono text-[10px] text-[#85858b] transition-colors hover:text-[#ededed]"
+              >
+                ⌘K
+              </button>
+            )}
           </div>
 
           <div
@@ -286,10 +321,81 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
     </aside>
   );
 
+  // Collapsed desktop icon rail (52px)
+  const collapsedRail = (
+    <aside
+      aria-label="Collapsed problem sidebar"
+      className="flex h-full w-[52px] shrink-0 flex-col items-center justify-between border-r border-[#ededed]/[0.08] bg-[#0f0f10] py-4"
+    >
+      <div className="flex flex-col items-center gap-2">
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          title="Expand sidebar (⌘B)"
+          aria-label="Expand sidebar"
+          className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#19191b] text-[#d4d4d8] ring-1 ring-inset ring-[#ededed]/[0.08] transition-colors hover:bg-[#232325] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40"
+        >
+          <PanelLeftOpen className="h-4 w-4" strokeWidth={1.5} />
+        </button>
+
+        <button
+          type="button"
+          onClick={onOpenPalette}
+          title="Quick jump (⌘K)"
+          aria-label="Open quick switcher"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#85858b] transition-colors hover:bg-[#19191b] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40"
+        >
+          <Search className="h-4 w-4" strokeWidth={1.5} />
+        </button>
+
+        <div className="my-1 h-px w-5 bg-[#ededed]/[0.08]" />
+
+        <button
+          type="button"
+          disabled={!prevProblemId}
+          onClick={() => prevProblemId && onSelect(prevProblemId)}
+          title="Previous problem (Alt+[)"
+          aria-label="Previous problem"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#85858b] transition-colors hover:bg-[#19191b] hover:text-[#ededed] disabled:opacity-30"
+        >
+          <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+        </button>
+        <button
+          type="button"
+          disabled={!nextProblemId}
+          onClick={() => nextProblemId && onSelect(nextProblemId)}
+          title="Next problem (Alt+])"
+          aria-label="Next problem"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-[#85858b] transition-colors hover:bg-[#19191b] hover:text-[#ededed] disabled:opacity-30"
+        >
+          <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+        </button>
+      </div>
+
+      {/* Compact readiness readout at bottom of rail */}
+      <div
+        title={`Solved ${solvedCount} of ${totalCount} problems (${progressPct}%)`}
+        className="flex flex-col items-center gap-1.5"
+      >
+        <div className="h-12 w-1 overflow-hidden rounded-full bg-[#232325] flex flex-col justify-end">
+          <div
+            className="w-full rounded-full bg-[#4cc38a] transition-[height] duration-300"
+            style={{ height: `${progressPct}%` }}
+          />
+        </div>
+        <span className="font-mono text-[10px] tabular-nums text-[#85858b]">
+          {solvedCount}/{totalCount}
+        </span>
+      </div>
+    </aside>
+  );
+
   return (
     <>
-      {/* Desktop persistent sidebar */}
-      <div className="hidden h-full lg:block">{sidebarContent}</div>
+      {/* Desktop sidebar or slim rail */}
+      <div className="hidden h-full lg:block">
+        {collapsed ? collapsedRail : sidebarContent}
+      </div>
 
       {/* Mobile slide-over drawer */}
       {mobileOpen && (
