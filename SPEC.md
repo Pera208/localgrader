@@ -1,105 +1,200 @@
-# SPEC.md: CEDT Local Grader Specification
+# SPEC.md: CEDT Local Grader Web App Specification
 
-## 1. Objective
+## 1. Objective & Vision
+Provide an offline, single-page full-stack local judge and grading web application built for Chulalongkorn University's CEDT Data Structures course (`dataalgo`). 
 
-Provide a robust, zero-friction, terminal-based local grader for Chulalongkorn University's CEDT Data Structures course (`dataalgo`). The tool allows students to code, compile, run, test, and debug their solutions locally against official test cases, with instant feedback matching the online Cafe Grader system before submission.
-
----
-
-## 2. Core Functional Requirements
-
-### 2.1 Problem Registry & Discovery
-- Automatically index all 37 problems located in the `problems/` directory.
-- Parse `metadata.json` and problem directory layout (`statement.pdf`, `attachment/`, `managers/`, `testcases/`).
-- Classify each problem into one of 3 archetypes:
-  1. `STUDENT_HEADER`: The student implements a data structure header (`student.h`, or aliased e.g. `replace.h`, `shift.h`, `densegraph.h`, `sparsegraph.h`). A driver `main.cpp` (from `managers/` or `attachment/`) compiles against it.
-  2. `STANDALONE_CPP`: The student writes a full standalone C++ program (`<problem_name>.cpp` or `solution.cpp`) containing `int main()`.
-  3. `SINGLE_FILE_MOD`: The student modifies an existing complete C++ file (`reorder.cpp`, `best_bst.cpp`).
-
-### 2.2 Student Workspace & Code Isolation
-- Maintain clean separation between original problem assets (`problems/`) and student code:
-  - Working directory option A: `workspace/<problem_code>/`
-  - Working directory option B: In-place editing inside `problems/<problem_code>/solution/` or direct file editing.
-  - Recommended default: `solutions/<problem_code>/` or in-place template scaffolding with `grader init <problem_code>`.
-- Compilation must occur in an isolated build cache or temporary directory (e.g. `.build/<problem_code>/`) to prevent object files and binaries from polluting the source tree.
-
-### 2.3 Compilation Engine
-- **Compiler**: `g++` (minimum C++17 support).
-- **Default Flags**:
-  - Optimization: `-O3` (matches grader production evaluation) or `-O2`.
-  - Standard: `-std=c++17`.
-  - Diagnostics: `-Wall -Wextra -Wno-unused-result`.
-  - Include search path: `-I.` pointing to the directory containing collection headers (`list.h`, `vector.h`, `map_bst.h`, etc.).
-- **Manager File Overlay**:
-  - If a problem contains `managers/`, manager files take precedence over `attachment/` files during compilation.
-  - Specifically, if `managers/main_grader.cpp` or `managers/main.cpp` exists, it replaces `attachment/main.cpp`.
-  - If `managers/map_bst.h` exists, it replaces `attachment/map_bst.h`.
-- **Header Aliasing**:
-  - Handle problems where the attachment references `replace.h` or `densegraph.h` while the manager driver references `student.h`. The compiler engine must ensure both names resolve to the student's implementation (e.g. symlink or duplicate copy).
-- **Compilation Timeout**: Hard limit of 10.0 seconds. Failure produces `CE` (Compile Error) with compiler diagnostics.
-
-### 2.4 Execution & Sandbox Engine
-- Execute the compiled binary for each testcase (`<n>.in`) via standard input piping.
-- **Limits**:
-  - Time Limit: Default 1.0 second per test case (configurable via problem metadata or CLI flag `--timeout`).
-  - Memory Limit: Default 256MB / 512MB (enforced via `resource.setrlimit(resource.RLIMIT_AS, ...)` on Linux where supported).
-- **Process Supervision**:
-  - High-precision monotonic timer (`time.perf_counter_ns()`).
-  - Immediate `SIGKILL` on timeout to prevent lingering background loops.
-  - Catch crash signals (SIGSEGV, SIGABRT, SIGFPE, SIGBUS).
-
-### 2.5 Verdict & Evaluation Matrix
-
-Matches Cafe Grader verdict notation:
-
-| Verdict | Symbol | Full Name | Description |
-|:---:|:---:|---|---|
-| **AC** | `P` | Accepted | Output strictly matches expected output (whitespace-normalized). |
-| **WA** | `-` | Wrong Answer | Output differs from expected solution. |
-| **TLE** | `T` | Time Limit Exceeded | Execution exceeded time limit (e.g. > 1.0s). |
-| **RTE** | `x` | Runtime Error | Non-zero exit status, segmentation fault, or uncaught exception. |
-| **MLE** | `M` | Memory Limit Exceeded | Memory consumption exceeded limit. |
-| **CE** | `C` | Compile Error | Compilation failed. |
-
-#### Output Diffing Rules:
-- Strip trailing whitespace on each line.
-- Strip trailing empty lines.
-- Normalize Windows CRLF (`\r\n`) to Unix LF (`\n`).
-- Floating point comparison option (if applicable, with epsilon $10^{-6}$).
-
-### 2.6 CLI Commands & UX
-
-Commands provided by `grader` (or `python3 grader.py`):
-
-1. **`grader list`**:
-   - Display a colorful table of all 37 problems, their category (11 Nov, 12 Nov, Midterm, 18/19 Nov), submission type, testcase count, and local solve status.
-2. **`grader init <problem_code>`**:
-   - Initialize the starter template for the student to start coding.
-   - For `STUDENT_HEADER`: creates starter `student.h`.
-   - For `STANDALONE_CPP`: creates starter template `solution.cpp` with standard I/O boilerplate.
-   - For `SINGLE_FILE`: copies `reorder.cpp` / `best_bst.cpp` ready to edit.
-3. **`grader test <problem_code> [options]`**:
-   - Compile and evaluate against all test cases.
-   - Display Cafe-Grader style verdict row: `[ P P P P - P P P T P ] 80/100 (0.42s)`.
-   - Options:
-     - `--case <num>`: Run only a single testcase.
-     - `--debug`: Print stdout/stderr and detailed side-by-side diff on failure.
-     - `--timeout <float>`: Override default timeout.
-     - `-O0` / `-O3`: Toggle compiler optimization.
-4. **`grader run <problem_code>`**:
-   - Compile and run interactively with manual terminal input (`stdin`).
-5. **`grader view <problem_code>`**:
-   - Display problem title, constraints, time limit, and path to `statement.pdf`.
-6. **`grader diff <problem_code> <case_num>`**:
-   - Show side-by-side character/token diff between actual output and expected `.sol`.
-7. **`grader add-case <problem_code>`**:
-   - Interactively add or paste a custom test case.
+The application reproduces the Nattee Cafe Grader experience locally for 37 curated exam problems. It eliminates grading queues, works completely offline, supports local IDE editing, and delivers real-time grading verdicts (`[ P P P P - P T P ]`) alongside instant testcase performance popups and side-by-side diffs.
 
 ---
 
-## 3. Non-Functional Requirements
+## 2. System Architecture
 
-- **Zero Heavy Dependencies**: Pure Python 3 (3.8+) standard library + `rich` for UI. No Docker or heavy VMs required.
-- **Speed**: Running 20 testcases should complete in < 2 seconds for passing solutions.
-- **Cross-Problem Consistency**: Must work transparently across all 37 problems without requiring custom bash scripts per problem.
-- **Portability**: Native Linux environment (matching student laptop and Ubuntu grader runtime).
+```
+[ Next.js Frontend ]  <--->  HTTP / REST (or SSE)  <--->  [ FastAPI Backend ]
+(Port 3000)                                              (Port 8000)
+                                                               │
+                                               ┌───────────────┴───────────────┐
+                                               ▼                               ▼
+                                       problems/ (Read-only)           solutions/ & .build/
+                                  (Statements, Tests, Managers)        (Student Code & Sandbox)
+```
+
+* **Frontend**: Next.js (React, Tailwind CSS) running on `http://localhost:3000`.
+* **Backend**: Python 3.10+ (FastAPI, Uvicorn) running on `http://localhost:8000`.
+* **Compiler & Sandbox**: `g++ -std=c++17 -O3` running in an ephemeral `.build/` workspace on Linux.
+
+---
+
+## 3. Directory Layout & Storage
+
+```
+localgrader/
+├── AGENTS.md                 # Agent instructions and rules of engagement
+├── SPEC.md                   # This specification
+├── backend/                  # FastAPI backend server
+│   ├── app/
+│   │   ├── main.py           # API routes and server bootstrap
+│   │   ├── grader/           # Compiler, runner, and evaluator engine
+│   │   ├── registry.py       # Problem catalog loader
+│   │   └── models.py         # Request/response schemas & data models
+│   └── requirements.txt
+├── frontend/                 # Next.js web application
+│   ├── app/                  # App Router pages and components
+│   └── package.json
+├── problems/                 # Master dataset (37 problems, strictly read-only)
+│   ├── <code_name>/
+│   │   ├── statement.pdf     # Problem PDF
+│   │   ├── attachment/       # Starter package from grader
+│   │   ├── managers/         # Grader drivers and test harnesses
+│   │   ├── testcases/        # Verified .in and .sol files
+│   │   └── metadata.json
+│   └── problems_index.json   # Machine-readable catalog
+└── solutions/                # Student working directory (auto-scaffolded)
+    └── <code_name>/          # e.g., student.h, main.cpp, or reorder.cpp
+```
+
+### Zero-Friction Auto-Scaffolding `solutions/`
+When a student selects a problem in the sidebar or submits code:
+1. The backend automatically checks if `solutions/<code_name>/` exists.
+2. If missing, it immediately creates the folder and populates it with starter code:
+   - For `STUDENT_HEADER`: Scaffolds starter `student.h` (copied from attachment templates).
+   - For `STANDALONE_CPP`: Scaffolds starter `.cpp` template with standard C++ I/O.
+   - For `SINGLE_FILE`: Copies the starter file (`reorder.cpp` or `best_bst.cpp`).
+3. The student can instantly open `solutions/<code_name>/` in VS Code and start typing without manual file extraction or copy-pasting.
+
+---
+
+## 4. Problem Archetypes & Overlay Rules
+
+The backend inspects problem structure to assign one of three archetypes:
+
+1. **`STUDENT_HEADER`** (28 problems):
+   - Student writes a class/method implementation inside a header file (`student.h`).
+   - The test harness is a driver program (`main_grader.cpp` or `main.cpp`).
+2. **`STANDALONE_CPP`** (7 problems):
+   - Student writes a complete standalone C++ program with `int main()` (e.g. `d57_q3_zuma`, `da68_m2_interesting_events`).
+3. **`SINGLE_FILE`** (2 problems):
+   - Student modifies an existing complete starter program (`ds04_playlist` $\rightarrow$ `reorder.cpp`, `ds04_best_bst` $\rightarrow$ `best_bst.cpp`).
+
+### Build Overlay Rules (Critical):
+* **Manager Overlay Priority**: Files in `problems/<id>/managers/` take precedence over files in `problems/<id>/attachment/`. For example, `managers/main_grader.cpp` must override `attachment/main.cpp`.
+* **Header Aliasing**: Several drivers include `"student.h"` while the attachment originally called it `replace.h`, `shift.h`, `densegraph.h`, or `sparsegraph.h`. The build workspace MUST alias or link the student file to both `student.h` and the original header name.
+* **Mac Artifact Hygiene**: Always exclude `__MACOSX` and `.DS_Store` files when staging includes.
+
+---
+
+## 5. Backend API Endpoints
+
+### 5.1 Problem Management
+* **`GET /api/problems`**:
+  Returns all 37 problems with metadata, topic groupings (11 Nov, 12 Nov, Midterms, 18-19 Nov), archetype, testcase count, and current local solve status.
+* **`GET /api/problems/{id}`**:
+  Returns full metadata for problem `{id}`, including time/memory limits and attachment file listings.
+* **`GET /api/problems/{id}/statement`**:
+  Streams `statement.pdf` directly to open in a new browser tab.
+
+### 5.2 Solutions & Scaffolding
+* **`GET /api/solutions/{id}`**:
+  Checks if `solutions/{id}/` exists. If not, auto-scaffolds it from attachment starter templates. Returns file paths and current file contents.
+* **`POST /api/solutions/{id}`**:
+  Saves code submitted via the web editor into `solutions/{id}/`.
+
+### 5.3 Grading & Case Details
+* **`POST /api/grade/{id}`**:
+  Grades a submission. Accepts JSON:
+  ```json
+  {
+    "source": "local",          // "local" to read solutions/<id>/, or "web"
+    "code": "...",               // optional source string if source == "web"
+    "filename": "student.h"      // target filename
+  }
+  ```
+  Returns full test results:
+  - Overall verdict: score (e.g. `100/100`), total time, Cafe Grader string (`[ P P P P - P T P ]`).
+  - Per-case breakdown: case number, verdict (`P`, `-`, `T`, `x`, `C`, `M`), execution time, memory used.
+* **`GET /api/diff/{id}/{case_num}`**:
+  Returns testcase input, expected output, and actual student output for testcase `{case_num}` to render side-by-side comparison.
+
+---
+
+## 6. Frontend UI / UX Specifications
+
+### 6.1 Layout: Persistent Sidebar + Main Workspace
+To avoid navigating in and out of different pages, the web app uses a **single-page layout with a persistent problem sidebar**:
+
+* **Theme**:
+  - Use dark mode.
+* **Left Sidebar (Persistent Problem Catalog)**:
+  - Displays all 37 problems grouped into 4 collapsible sections:
+    1. **11 Nov** (Lists, SplitList, Zuma, Playlist, Shift, List Merge)
+    2. **12 Nov** (Same Tree, Leaves Count, Subtree, Unary, BST Split, Imbalance, Best BST)
+    3. **DataAlgo (Midterms & Graphs)** (Interesting Events, Ordered Heap, Vector Range, Compressed Vector, Heap Child Swap, List Wrong Prev, Stack of Stack, Count Value, LCA, Truffle, Count Distinct, Queue Block Insert, Dense/Sparse Graph)
+    4. **18 Nov & 19 Nov** (Queue Remove Many, Heap Before Node, Tree Leaves Depth, Line Monopoly, Change Data, Furthest Distance, Dungeon, Queue Insert Shuffle, List Zigzag, BST Parity Score)
+  - Overall progress / readiness indicator (e.g. solve count and completion metrics).
+  - Quick search input and filter tabs: `[All]` / `[Unsolved]`.
+  - Each problem item displays:
+    - Code name and short description.
+    - Solve status badge: 🟢 `100/100`, 🟡 `Attempted`, or ⚪ `Unsolved`.
+  - Clicking any problem loads it immediately into the main workspace without a full page reload.
+
+* **Main Workspace**:
+  - **URL & State Persistence**:
+    - The active problem is tracked via URL route/parameter (e.g., `?problem=<code_name>`) and remembered across page reloads.
+    - All student code and submissions are persisted to disk in `solutions/<code_name>/` and in state.
+  - **Header Bar**:
+    - Problem title, code name, time limit (e.g. 1.0s), and archetype tag.
+    - **"Open Statement (PDF)" Button**: Opens `statement.pdf` in a clean new browser tab (Cafe Grader style, allowing native browser zooming, searching, and readability).
+    - **"Download Starter (.zip)" Button**: Quick link to original attachment if needed.
+  - **Submission Area (Option C)**:
+    - **Local Mode (Default)**:
+      - Shows synced local path: `solutions/<code_name>/student.h` alongside a **"Copy Path" button** (copies relative path to clipboard with a brief `Copied!` tooltip).
+      - Live preview with automatic disk refresh.
+      - Action: **"Grade Local Solution"** button.
+    - **Web Editor Mode**:
+      - Code editor with C++ syntax highlighting and direct file upload option.
+      - Action: **"Submit from Browser"** button.
+
+### 6.2 Verdict Bar & Interactive Testcase Popups
+* Real-time Cafe Grader verdict visualization:
+  ```
+  [ P P P P - P P P T P ]   80/100   Total Time: 0.28s
+  ```
+* **Clickable Testcase Popups**:
+  - Clicking on any case in the verdict string opens a modal/popup showing:
+    - Testcase Number.
+    - Verdict: `Accepted`, `Wrong Answer`, `Time Limit Exceeded`, `Runtime Error`, or `Compile Error`.
+    - Exact Execution Time (e.g., `0.02s` vs `0.94s`).
+    - Memory usage.
+    - If `WA` (`-`): Side-by-side diff comparing **Expected Output** (`.sol`) vs. **Your Output** with highlighted line/character discrepancies and collapsible testcase input (`.in`).
+* **Compile Error (`CE`) Callout**:
+  - If compilation fails, highlight the specific file, line number, and primary error message in a clean callout box instead of dumping raw, verbose C++ template diagnostics.
+
+---
+
+## 7. Execution Sandbox & Evaluation Engine
+
+### 7.1 Compiler Flags
+* Command: `g++ -std=c++17 -O3 -Wall -Wextra -Wno-unused-result -I.`
+* Timeout: 10.0 seconds. Failure returns `C` (Compile Error) with compiler diagnostics.
+
+### 7.2 Execution Safeguards
+* Time limit: **1.0 second** per testcase.
+* On timeout: Send `SIGKILL` immediately.
+* Memory limit: Enforced via `resource.RLIMIT_AS` (512MB default).
+
+### 7.3 Output Normalization Rules
+Before comparing student output against `.sol`:
+1. Normalize line endings: `\r\n` $\rightarrow$ `\n`.
+2. Strip trailing whitespace from each line.
+3. Strip trailing empty lines.
+4. If normalized strings match $\rightarrow$ `P` (Accepted). Otherwise $\rightarrow$ `WA` (`-`).
+
+---
+
+## 8. Definition of Done
+The project is complete when:
+1. Running `npm run dev` in `frontend` and `uvicorn app.main:app` in `backend` serves the single-page web app.
+2. The persistent sidebar lets the user switch between all 37 problems instantly.
+3. Selecting a problem auto-scaffolds `solutions/<problem_id>/` with starter files and provides an "Open Statement (PDF)" button.
+4. Clicking "Grade" evaluates all testcases and displays the color-coded verdict bar.
+5. Clicking any testcase opens the popup with runtime metrics and diff comparison for failed cases.
