@@ -1,180 +1,118 @@
 [
   {
-    "problem_id": "1479",
-    "code": "d57_q1_dense",
-    "title": "Dense Graph",
+    "problem_id": "1467",
+    "code": "d58_q3_list_replace",
+    "title": "List Replace",
     "statement_downloaded": true,
     "attachment_downloaded": true,
     "attachment_files": [
-      "densegraph.h",
-      "main_dense.cpp"
+      "lreplace.cbp",
+      "lreplace.layout",
+      "main.cpp",
+      "replace.h"
     ],
     "testcase_count": 10,
     "testcases_restricted": false,
     "testcase_details": [
       {
         "num": "1",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 18,
+        "output_len": 32
       },
       {
         "num": "2",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 10,
+        "output_len": 8
       },
       {
         "num": "3",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 22,
+        "output_len": 44
       },
       {
         "num": "4",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 22,
+        "output_len": 44
       },
       {
         "num": "5",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 31,
+        "output_len": 65
       },
       {
         "num": "6",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 25,
+        "output_len": 123
       },
       {
         "num": "7",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 28,
+        "output_len": 32
       },
       {
         "num": "8",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 25,
+        "output_len": 63
       },
       {
         "num": "9",
-        "input_len": 3,
-        "output_len": 9
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "10",
-        "input_len": 4,
-        "output_len": 9
+        "input_len": 2048,
+        "output_len": 2048
       }
-    ]
-  },
-  {
-    "problem_id": "1480",
-    "code": "d57_q1_sparse",
-    "title": "Sparse Graph",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "main_sparse.cpp",
-      "sparse.cbp",
-      "sparsegraph.h"
     ],
-    "testcase_count": 10,
-    "testcases_restricted": false,
-    "testcase_details": [
-      {
-        "num": "1",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "2",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "3",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "4",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "5",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "6",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "7",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "8",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "9",
-        "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "10",
-        "input_len": 4,
-        "output_len": 29
-      }
-    ]
+    "category_section": "11 Nov",
+    "category_tag": "11 Nov · บ่าย"
   },
   {
-    "problem_id": "1470",
-    "code": "d57_q3_shift",
-    "title": "Shift",
+    "problem_id": "1468",
+    "code": "d61_q2_splitlist",
+    "title": "Split List",
     "statement_downloaded": true,
     "attachment_downloaded": true,
     "attachment_files": [
       "list.h",
       "main.cpp",
-      "shift.cbp",
-      "shift.h",
-      "shift.layout"
+      "splitlist.cbp",
+      "splitlist.pdf",
+      "student.h"
     ],
     "testcase_count": 10,
     "testcases_restricted": false,
     "testcase_details": [
       {
         "num": "1",
-        "input_len": 9,
-        "output_len": 24
+        "input_len": 119,
+        "output_len": 162
       },
       {
         "num": "2",
-        "input_len": 15,
-        "output_len": 38
+        "input_len": 641,
+        "output_len": 682
       },
       {
         "num": "3",
-        "input_len": 24,
-        "output_len": 54
+        "input_len": 97,
+        "output_len": 140
       },
       {
         "num": "4",
-        "input_len": 397,
-        "output_len": 798
+        "input_len": 1721,
+        "output_len": 1761
       },
       {
         "num": "5",
-        "input_len": 397,
-        "output_len": 794
+        "input_len": 9,
+        "output_len": 53
       },
       {
         "num": "6",
-        "input_len": 2048,
-        "output_len": 2048
+        "input_len": 1148,
+        "output_len": 1179
       },
       {
         "num": "7",
@@ -196,7 +134,9 @@
         "input_len": 2048,
         "output_len": 2048
       }
-    ]
+    ],
+    "category_section": "11 Nov",
+    "category_tag": "11 Nov · บ่าย"
   },
   {
     "problem_id": "1466",
@@ -273,62 +213,131 @@
         "input_len": 2048,
         "output_len": 40
       }
-    ]
+    ],
+    "category_section": "11 Nov",
+    "category_tag": "11 Nov · บ่าย"
   },
   {
-    "problem_id": "1467",
-    "code": "d58_q3_list_replace",
-    "title": "List Replace",
+    "problem_id": "1469",
+    "code": "ds04_playlist",
+    "title": "Playlist Management",
     "statement_downloaded": true,
     "attachment_downloaded": true,
     "attachment_files": [
-      "lreplace.cbp",
-      "lreplace.layout",
-      "main.cpp",
-      "replace.h"
+      "reorder.cpp"
     ],
     "testcase_count": 10,
     "testcases_restricted": false,
     "testcase_details": [
       {
         "num": "1",
-        "input_len": 18,
-        "output_len": 32
+        "input_len": 10,
+        "output_len": 6
       },
       {
         "num": "2",
-        "input_len": 10,
-        "output_len": 8
+        "input_len": 12,
+        "output_len": 10
       },
       {
         "num": "3",
-        "input_len": 22,
-        "output_len": 44
+        "input_len": 12,
+        "output_len": 10
       },
       {
         "num": "4",
-        "input_len": 22,
-        "output_len": 44
+        "input_len": 16,
+        "output_len": 14
       },
       {
         "num": "5",
-        "input_len": 31,
-        "output_len": 65
+        "input_len": 18,
+        "output_len": 18
       },
       {
         "num": "6",
-        "input_len": 25,
-        "output_len": 123
+        "input_len": 22,
+        "output_len": 22
       },
       {
         "num": "7",
-        "input_len": 28,
-        "output_len": 32
+        "input_len": 24,
+        "output_len": 26
       },
       {
         "num": "8",
-        "input_len": 25,
-        "output_len": 63
+        "input_len": 28,
+        "output_len": 30
+      },
+      {
+        "num": "9",
+        "input_len": 28,
+        "output_len": 30
+      },
+      {
+        "num": "10",
+        "input_len": 30,
+        "output_len": 34
+      }
+    ],
+    "category_section": "11 Nov",
+    "category_tag": "11 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1470",
+    "code": "d57_q3_shift",
+    "title": "Shift",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "list.h",
+      "main.cpp",
+      "shift.cbp",
+      "shift.h",
+      "shift.layout"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 9,
+        "output_len": 24
+      },
+      {
+        "num": "2",
+        "input_len": 15,
+        "output_len": 38
+      },
+      {
+        "num": "3",
+        "input_len": 24,
+        "output_len": 54
+      },
+      {
+        "num": "4",
+        "input_len": 397,
+        "output_len": 798
+      },
+      {
+        "num": "5",
+        "input_len": 397,
+        "output_len": 794
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "9",
@@ -340,7 +349,287 @@
         "input_len": 2048,
         "output_len": 2048
       }
-    ]
+    ],
+    "category_section": "11 Nov",
+    "category_tag": "11 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1471",
+    "code": "d64_q4a_list_merge",
+    "title": "List Merge",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "list.h",
+      "list_merge.cbp",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 71,
+        "output_len": 283
+      },
+      {
+        "num": "2",
+        "input_len": 500,
+        "output_len": 1296
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "4",
+        "input_len": 450,
+        "output_len": 1497
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "11 Nov",
+    "category_tag": "11 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1472",
+    "code": "d60_q3_same_tree",
+    "title": "ต้นไม้เหมือน",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "tree.cbp",
+      "tree.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 338,
+        "output_len": 39
+      },
+      {
+        "num": "2",
+        "input_len": 758,
+        "output_len": 40
+      },
+      {
+        "num": "3",
+        "input_len": 1598,
+        "output_len": 37
+      },
+      {
+        "num": "4",
+        "input_len": 2018,
+        "output_len": 39
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 41
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 39
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 40
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 40
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 39
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 38
+      }
+    ],
+    "category_section": "12 Nov",
+    "category_tag": "12 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1473",
+    "code": "d63_q4a_leaves_count",
+    "title": "Leaves Count",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "leaves_count.cbp",
+      "leaves_count.layout",
+      "main",
+      "main.cpp",
+      "main.o",
+      "map_bst.h",
+      "student.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 23,
+        "output_len": 110
+      },
+      {
+        "num": "2",
+        "input_len": 143,
+        "output_len": 578
+      },
+      {
+        "num": "3",
+        "input_len": 294,
+        "output_len": 1170
+      },
+      {
+        "num": "4",
+        "input_len": 694,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 1094,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 1894,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "12 Nov",
+    "category_tag": "12 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1474",
+    "code": "d64_q4a_subtree",
+    "title": "Subtree Extract",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "map_bst.h",
+      "student.h",
+      "subtree.cbp"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 6,
+        "output_len": 146
+      },
+      {
+        "num": "2",
+        "input_len": 9,
+        "output_len": 156
+      },
+      {
+        "num": "3",
+        "input_len": 28,
+        "output_len": 197
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "12 Nov",
+    "category_tag": "12 Nov · บ่าย"
   },
   {
     "problem_id": "1475",
@@ -408,7 +697,9 @@
         "input_len": 2048,
         "output_len": 2048
       }
-    ]
+    ],
+    "category_section": "12 Nov",
+    "category_tag": "12 Nov · การบ้าน"
   },
   {
     "problem_id": "1476",
@@ -545,73 +836,9 @@
         "input_len": 2048,
         "output_len": 74
       }
-    ]
-  },
-  {
-    "problem_id": "1472",
-    "code": "d60_q3_same_tree",
-    "title": "ต้นไม้เหมือน",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "main.cpp",
-      "tree.cbp",
-      "tree.h"
     ],
-    "testcase_count": 10,
-    "testcases_restricted": false,
-    "testcase_details": [
-      {
-        "num": "1",
-        "input_len": 338,
-        "output_len": 39
-      },
-      {
-        "num": "2",
-        "input_len": 758,
-        "output_len": 40
-      },
-      {
-        "num": "3",
-        "input_len": 1598,
-        "output_len": 37
-      },
-      {
-        "num": "4",
-        "input_len": 2018,
-        "output_len": 39
-      },
-      {
-        "num": "5",
-        "input_len": 2048,
-        "output_len": 41
-      },
-      {
-        "num": "6",
-        "input_len": 2048,
-        "output_len": 39
-      },
-      {
-        "num": "7",
-        "input_len": 2048,
-        "output_len": 40
-      },
-      {
-        "num": "8",
-        "input_len": 2048,
-        "output_len": 40
-      },
-      {
-        "num": "9",
-        "input_len": 2048,
-        "output_len": 39
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 38
-      }
-    ]
+    "category_section": "12 Nov",
+    "category_tag": "12 Nov · การบ้าน"
   },
   {
     "problem_id": "1477",
@@ -679,309 +906,315 @@
         "input_len": 15,
         "output_len": 6
       }
-    ]
+    ],
+    "category_section": "12 Nov",
+    "category_tag": "12 Nov · Optional (AVL — ไม่จำเป็นต้องทำ)"
   },
   {
-    "problem_id": "1468",
-    "code": "d61_q2_splitlist",
-    "title": "Split List",
+    "problem_id": "1478",
+    "code": "ds04_best_bst",
+    "title": "Optimal Binary Search Tree",
     "statement_downloaded": true,
     "attachment_downloaded": true,
     "attachment_files": [
-      "list.h",
-      "main.cpp",
-      "splitlist.cbp",
-      "splitlist.pdf",
-      "student.h"
+      "best_bst.cpp"
     ],
     "testcase_count": 10,
     "testcases_restricted": false,
     "testcase_details": [
       {
         "num": "1",
-        "input_len": 119,
-        "output_len": 162
+        "input_len": 2,
+        "output_len": 21
       },
       {
         "num": "2",
-        "input_len": 641,
-        "output_len": 682
+        "input_len": 2,
+        "output_len": 45
       },
       {
         "num": "3",
-        "input_len": 97,
-        "output_len": 140
+        "input_len": 2,
+        "output_len": 111
       },
       {
         "num": "4",
-        "input_len": 1721,
-        "output_len": 1761
+        "input_len": 2,
+        "output_len": 255
       },
       {
         "num": "5",
-        "input_len": 9,
-        "output_len": 53
+        "input_len": 2,
+        "output_len": 543
       },
       {
         "num": "6",
-        "input_len": 1148,
-        "output_len": 1179
+        "input_len": 2,
+        "output_len": 1203
       },
       {
         "num": "7",
-        "input_len": 2048,
+        "input_len": 2,
         "output_len": 2048
       },
       {
         "num": "8",
-        "input_len": 2048,
+        "input_len": 2,
         "output_len": 2048
       },
       {
         "num": "9",
-        "input_len": 2048,
+        "input_len": 2,
         "output_len": 2048
       },
       {
         "num": "10",
-        "input_len": 2048,
+        "input_len": 3,
         "output_len": 2048
       }
-    ]
-  },
-  {
-    "problem_id": "1473",
-    "code": "d63_q4a_leaves_count",
-    "title": "Leaves Count",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "leaves_count.cbp",
-      "leaves_count.layout",
-      "main",
-      "main.cpp",
-      "main.o",
-      "map_bst.h",
-      "student.h"
     ],
-    "testcase_count": 10,
-    "testcases_restricted": false,
-    "testcase_details": [
-      {
-        "num": "1",
-        "input_len": 23,
-        "output_len": 110
-      },
-      {
-        "num": "2",
-        "input_len": 143,
-        "output_len": 578
-      },
-      {
-        "num": "3",
-        "input_len": 294,
-        "output_len": 1170
-      },
-      {
-        "num": "4",
-        "input_len": 694,
-        "output_len": 2048
-      },
-      {
-        "num": "5",
-        "input_len": 1094,
-        "output_len": 2048
-      },
-      {
-        "num": "6",
-        "input_len": 1894,
-        "output_len": 2048
-      },
-      {
-        "num": "7",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "8",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "9",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
-      }
-    ]
+    "category_section": "12 Nov",
+    "category_tag": "12 Nov · Optional (AVL — ไม่จำเป็นต้องทำ)"
   },
   {
-    "problem_id": "1471",
-    "code": "d64_q4a_list_merge",
-    "title": "List Merge",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "list.h",
-      "list_merge.cbp",
-      "main.cpp",
-      "student.h"
-    ],
-    "testcase_count": 10,
-    "testcases_restricted": false,
-    "testcase_details": [
-      {
-        "num": "1",
-        "input_len": 71,
-        "output_len": 283
-      },
-      {
-        "num": "2",
-        "input_len": 500,
-        "output_len": 1296
-      },
-      {
-        "num": "3",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "4",
-        "input_len": 450,
-        "output_len": 1497
-      },
-      {
-        "num": "5",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "6",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "7",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "8",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "9",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
-      }
-    ]
-  },
-  {
-    "problem_id": "1474",
-    "code": "d64_q4a_subtree",
-    "title": "Subtree Extract",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "main.cpp",
-      "map_bst.h",
-      "student.h",
-      "subtree.cbp"
-    ],
-    "testcase_count": 10,
-    "testcases_restricted": false,
-    "testcase_details": [
-      {
-        "num": "1",
-        "input_len": 6,
-        "output_len": 146
-      },
-      {
-        "num": "2",
-        "input_len": 9,
-        "output_len": 156
-      },
-      {
-        "num": "3",
-        "input_len": 28,
-        "output_len": 197
-      },
-      {
-        "num": "4",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "5",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "6",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "7",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "8",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "9",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
-      }
-    ]
-  },
-  {
-    "problem_id": "1483",
-    "code": "da66_m1_heap_before_node",
-    "title": "Heap Before Node",
+    "problem_id": "1729",
+    "code": "da68_m2_interesting_events",
+    "title": "Interesting Events",
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
-    "testcase_count": 20,
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Interesting Events · DataAlgo"
+  },
+  {
+    "problem_id": "1728",
+    "code": "da68_m2_ordered_heap_reconstruction",
+    "title": "Ordered Heap Reconstruction",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "priority_queue.h",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Ordered Heap Reconstruction · DataAlgo"
+  },
+  {
+    "problem_id": "1730",
+    "code": "da68_m2_vector_range_aggregate",
+    "title": "Vector Range Aggregate",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student/",
+      "student/vector.h",
+      "student/main.cpp",
+      "student/student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Vector Range Aggregate · DataAlgo"
+  },
+  {
+    "problem_id": "1656",
+    "code": "da68_m_compressed_vector",
+    "title": "Compressed Vector",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "compressed_vector.h",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Compressed Vector · vector, DataAlgo"
+  },
+  {
+    "problem_id": "1658",
+    "code": "da68_m_heap_child_swap",
+    "title": "Heap Child Swap",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "priority_queue.h",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Heap Child Swap · heap, DataAlgo"
+  },
+  {
+    "problem_id": "1657",
+    "code": "da68_m_list_wrog_prev",
+    "title": "List Wrong Prev",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "list.h",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "List Wrong Prev · list, DataAlgo"
+  },
+  {
+    "problem_id": "1655",
+    "code": "da68_m_stack_of_stack",
+    "title": "Stack Of Stack",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student/",
+      "__MACOSX/._student",
+      "student/stack.h",
+      "__MACOSX/student/._stack.h",
+      "student/main.cpp",
+      "__MACOSX/student/._main.cpp",
+      "student/student.h",
+      "__MACOSX/student/._student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Stack Of Stack · stack, DataAlgo"
+  },
+  {
+    "problem_id": "1654",
+    "code": "da68_m_count_value",
+    "title": "Count Value in Map",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Count Value in Map · stl, DataAlgo"
+  },
+  {
+    "problem_id": "1591",
+    "code": "da67_m_bst_lca",
+    "title": "BST Lowest Common Ancestor",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student/",
+      "student/main.cpp",
+      "student/map_bst.h",
+      "student/student.cbp",
+      "student/student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "BST Lowest Common Ancestor · DataAlgo"
+  },
+  {
+    "problem_id": "1589",
+    "code": "da67_m_chocolate_truffle",
+    "title": "Chocolate Truffle",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Chocolate Truffle · DataAlgo"
+  },
+  {
+    "problem_id": "1590",
+    "code": "da67_m_count_distinct",
+    "title": "Count Distinct",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "da67-m-count-distinct/",
+      "da67-m-count-distinct/da67-m-count-distinct.cbp",
+      "da67-m-count-distinct/main.cpp",
+      "da67-m-count-distinct/student.h",
+      "da67-m-count-distinct/vector.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Count Distinct · DataAlgo"
+  },
+  {
+    "problem_id": "1588",
+    "code": "da67_m_queue_block_insert",
+    "title": "Queue Block Insert",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "da67_m_queue_block_insert/",
+      "da67_m_queue_block_insert/da67_m_queue_block_insert.cbp",
+      "da67_m_queue_block_insert/main.cpp",
+      "da67_m_queue_block_insert/queue.h",
+      "da67_m_queue_block_insert/student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Queue Block Insert · DataAlgo"
+  },
+  {
+    "problem_id": "1479",
+    "code": "d57_q1_dense",
+    "title": "Dense Graph",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "densegraph.h",
+      "main_dense.cpp"
+    ],
+    "testcase_count": 10,
     "testcases_restricted": false,
     "testcase_details": [
       {
         "num": "1",
         "input_len": 3,
-        "output_len": 3
+        "output_len": 9
       },
       {
         "num": "2",
         "input_len": 3,
-        "output_len": 5
+        "output_len": 9
       },
       {
         "num": "3",
         "input_len": 3,
-        "output_len": 3
+        "output_len": 9
       },
       {
         "num": "4",
         "input_len": 3,
-        "output_len": 7
+        "output_len": 9
       },
       {
         "num": "5",
@@ -991,191 +1224,99 @@
       {
         "num": "6",
         "input_len": 3,
-        "output_len": 13
+        "output_len": 9
       },
       {
         "num": "7",
         "input_len": 3,
-        "output_len": 11
+        "output_len": 9
       },
       {
         "num": "8",
         "input_len": 3,
-        "output_len": 15
+        "output_len": 9
       },
       {
         "num": "9",
-        "input_len": 13,
-        "output_len": 2048
+        "input_len": 3,
+        "output_len": 9
       },
       {
         "num": "10",
-        "input_len": 12,
-        "output_len": 2048
-      },
-      {
-        "num": "11",
-        "input_len": 13,
-        "output_len": 2048
-      },
-      {
-        "num": "12",
-        "input_len": 13,
-        "output_len": 2048
-      },
-      {
-        "num": "13",
-        "input_len": 13,
-        "output_len": 2048
-      },
-      {
-        "num": "14",
-        "input_len": 13,
-        "output_len": 2048
-      },
-      {
-        "num": "15",
-        "input_len": 11,
-        "output_len": 2048
-      },
-      {
-        "num": "16",
-        "input_len": 13,
-        "output_len": 2048
-      },
-      {
-        "num": "17",
-        "input_len": 13,
-        "output_len": 2048
-      },
-      {
-        "num": "18",
-        "input_len": 12,
-        "output_len": 2048
-      },
-      {
-        "num": "19",
-        "input_len": 12,
-        "output_len": 2048
-      },
-      {
-        "num": "20",
-        "input_len": 12,
-        "output_len": 2048
+        "input_len": 4,
+        "output_len": 9
       }
-    ]
+    ],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Dense Graph · .h, DataAlgo"
   },
   {
-    "problem_id": "1484",
-    "code": "da66_m1_line_monopoly",
-    "title": "Line Monopoly",
+    "problem_id": "1480",
+    "code": "d57_q1_sparse",
+    "title": "Sparse Graph",
     "statement_downloaded": true,
-    "attachment_downloaded": false,
-    "attachment_files": [],
-    "testcase_count": 20,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main_sparse.cpp",
+      "sparse.cbp",
+      "sparsegraph.h"
+    ],
+    "testcase_count": 10,
     "testcases_restricted": false,
     "testcase_details": [
       {
         "num": "1",
-        "input_len": 18,
-        "output_len": 2
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "2",
-        "input_len": 26,
-        "output_len": 2
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "3",
-        "input_len": 35,
-        "output_len": 2
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "4",
-        "input_len": 35,
-        "output_len": 2
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "5",
-        "input_len": 104,
-        "output_len": 2
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "6",
-        "input_len": 201,
-        "output_len": 2
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "7",
-        "input_len": 977,
-        "output_len": 3
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "8",
-        "input_len": 2048,
-        "output_len": 4
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "9",
-        "input_len": 2048,
-        "output_len": 5
+        "input_len": 3,
+        "output_len": 29
       },
       {
         "num": "10",
-        "input_len": 2048,
-        "output_len": 4
-      },
-      {
-        "num": "11",
-        "input_len": 2048,
-        "output_len": 5
-      },
-      {
-        "num": "12",
-        "input_len": 2048,
-        "output_len": 5
-      },
-      {
-        "num": "13",
-        "input_len": 2048,
-        "output_len": 3
-      },
-      {
-        "num": "14",
-        "input_len": 2048,
-        "output_len": 4
-      },
-      {
-        "num": "15",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "16",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "17",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "18",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "19",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "20",
-        "input_len": 2048,
-        "output_len": 2048
+        "input_len": 4,
+        "output_len": 29
       }
-    ]
+    ],
+    "category_section": "DataAlgo (Midterms & Graphs)",
+    "category_tag": "Sparse Graph · .h, DataAlgo"
   },
   {
     "problem_id": "1481",
@@ -1292,7 +1433,123 @@
         "input_len": 2048,
         "output_len": 2048
       }
-    ]
+    ],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "18 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1483",
+    "code": "da66_m1_heap_before_node",
+    "title": "Heap Before Node",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 3,
+        "output_len": 3
+      },
+      {
+        "num": "2",
+        "input_len": 3,
+        "output_len": 5
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 7
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "6",
+        "input_len": 3,
+        "output_len": 13
+      },
+      {
+        "num": "7",
+        "input_len": 3,
+        "output_len": 11
+      },
+      {
+        "num": "8",
+        "input_len": 3,
+        "output_len": 15
+      },
+      {
+        "num": "9",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 12,
+        "output_len": 2048
+      },
+      {
+        "num": "11",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "12",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "13",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "14",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "15",
+        "input_len": 11,
+        "output_len": 2048
+      },
+      {
+        "num": "16",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "17",
+        "input_len": 13,
+        "output_len": 2048
+      },
+      {
+        "num": "18",
+        "input_len": 12,
+        "output_len": 2048
+      },
+      {
+        "num": "19",
+        "input_len": 12,
+        "output_len": 2048
+      },
+      {
+        "num": "20",
+        "input_len": 12,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "18 Nov · บ่าย"
   },
   {
     "problem_id": "1482",
@@ -1408,7 +1665,123 @@
         "input_len": 2048,
         "output_len": 33
       }
-    ]
+    ],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "18 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1484",
+    "code": "da66_m1_line_monopoly",
+    "title": "Line Monopoly",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 18,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 26,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 35,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 35,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 104,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 201,
+        "output_len": 2
+      },
+      {
+        "num": "7",
+        "input_len": 977,
+        "output_len": 3
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "19 Nov · บ่าย"
   },
   {
     "problem_id": "1538",
@@ -1474,7 +1847,9 @@
         "input_len": 2048,
         "output_len": 2048
       }
-    ]
+    ],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "19 Nov · บ่าย"
   },
   {
     "problem_id": "1539",
@@ -1590,22 +1965,9 @@
         "input_len": 2048,
         "output_len": 81
       }
-    ]
-  },
-  {
-    "problem_id": "1635",
-    "code": "da67_m2_bst_parity_score",
-    "title": "BST Parity Score",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "main.cpp",
-      "map_bst.h",
-      "student.h"
     ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "19 Nov · บ่าย"
   },
   {
     "problem_id": "1628",
@@ -1616,7 +1978,26 @@
     "attachment_files": [],
     "testcase_count": 0,
     "testcases_restricted": true,
-    "testcase_details": []
+    "testcase_details": [],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "19 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1630",
+    "code": "da67_m2_queue_insert_shuffle",
+    "title": "Queue Insert Shuffle",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "student.h",
+      "main.cpp",
+      "queue.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": true,
+    "testcase_details": [],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "19 Nov · การบ้าน"
   },
   {
     "problem_id": "1632",
@@ -1634,332 +2015,25 @@
     ],
     "testcase_count": 0,
     "testcases_restricted": true,
-    "testcase_details": []
+    "testcase_details": [],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "19 Nov · การบ้าน"
   },
   {
-    "problem_id": "1630",
-    "code": "da67_m2_queue_insert_shuffle",
-    "title": "Queue Insert Shuffle",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "student.h",
-      "main.cpp",
-      "queue.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1591",
-    "code": "da67_m_bst_lca",
-    "title": "BST Lowest Common Ancestor",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "student/",
-      "student/main.cpp",
-      "student/map_bst.h",
-      "student/student.cbp",
-      "student/student.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1589",
-    "code": "da67_m_chocolate_truffle",
-    "title": "Chocolate Truffle",
-    "statement_downloaded": true,
-    "attachment_downloaded": false,
-    "attachment_files": [],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1590",
-    "code": "da67_m_count_distinct",
-    "title": "Count Distinct",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "da67-m-count-distinct/",
-      "da67-m-count-distinct/da67-m-count-distinct.cbp",
-      "da67-m-count-distinct/main.cpp",
-      "da67-m-count-distinct/student.h",
-      "da67-m-count-distinct/vector.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1588",
-    "code": "da67_m_queue_block_insert",
-    "title": "Queue Block Insert",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "da67_m_queue_block_insert/",
-      "da67_m_queue_block_insert/da67_m_queue_block_insert.cbp",
-      "da67_m_queue_block_insert/main.cpp",
-      "da67_m_queue_block_insert/queue.h",
-      "da67_m_queue_block_insert/student.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1729",
-    "code": "da68_m2_interesting_events",
-    "title": "Interesting Events",
-    "statement_downloaded": true,
-    "attachment_downloaded": false,
-    "attachment_files": [],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1728",
-    "code": "da68_m2_ordered_heap_reconstruction",
-    "title": "Ordered Heap Reconstruction",
+    "problem_id": "1635",
+    "code": "da67_m2_bst_parity_score",
+    "title": "BST Parity Score",
     "statement_downloaded": true,
     "attachment_downloaded": true,
     "attachment_files": [
       "main.cpp",
-      "priority_queue.h",
+      "map_bst.h",
       "student.h"
     ],
     "testcase_count": 0,
     "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1730",
-    "code": "da68_m2_vector_range_aggregate",
-    "title": "Vector Range Aggregate",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "student/",
-      "student/vector.h",
-      "student/main.cpp",
-      "student/student.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1656",
-    "code": "da68_m_compressed_vector",
-    "title": "Compressed Vector",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "compressed_vector.h",
-      "main.cpp",
-      "student.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1654",
-    "code": "da68_m_count_value",
-    "title": "Count Value in Map",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "main.cpp",
-      "student.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1658",
-    "code": "da68_m_heap_child_swap",
-    "title": "Heap Child Swap",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "main.cpp",
-      "priority_queue.h",
-      "student.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1657",
-    "code": "da68_m_list_wrog_prev",
-    "title": "List Wrong Prev",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "list.h",
-      "main.cpp",
-      "student.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1655",
-    "code": "da68_m_stack_of_stack",
-    "title": "Stack Of Stack",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "student/",
-      "__MACOSX/._student",
-      "student/stack.h",
-      "__MACOSX/student/._stack.h",
-      "student/main.cpp",
-      "__MACOSX/student/._main.cpp",
-      "student/student.h",
-      "__MACOSX/student/._student.h"
-    ],
-    "testcase_count": 0,
-    "testcases_restricted": true,
-    "testcase_details": []
-  },
-  {
-    "problem_id": "1478",
-    "code": "ds04_best_bst",
-    "title": "Optimal Binary Search Tree",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "best_bst.cpp"
-    ],
-    "testcase_count": 10,
-    "testcases_restricted": false,
-    "testcase_details": [
-      {
-        "num": "1",
-        "input_len": 2,
-        "output_len": 21
-      },
-      {
-        "num": "2",
-        "input_len": 2,
-        "output_len": 45
-      },
-      {
-        "num": "3",
-        "input_len": 2,
-        "output_len": 111
-      },
-      {
-        "num": "4",
-        "input_len": 2,
-        "output_len": 255
-      },
-      {
-        "num": "5",
-        "input_len": 2,
-        "output_len": 543
-      },
-      {
-        "num": "6",
-        "input_len": 2,
-        "output_len": 1203
-      },
-      {
-        "num": "7",
-        "input_len": 2,
-        "output_len": 2048
-      },
-      {
-        "num": "8",
-        "input_len": 2,
-        "output_len": 2048
-      },
-      {
-        "num": "9",
-        "input_len": 2,
-        "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 3,
-        "output_len": 2048
-      }
-    ]
-  },
-  {
-    "problem_id": "1469",
-    "code": "ds04_playlist",
-    "title": "Playlist Management",
-    "statement_downloaded": true,
-    "attachment_downloaded": true,
-    "attachment_files": [
-      "reorder.cpp"
-    ],
-    "testcase_count": 10,
-    "testcases_restricted": false,
-    "testcase_details": [
-      {
-        "num": "1",
-        "input_len": 10,
-        "output_len": 6
-      },
-      {
-        "num": "2",
-        "input_len": 12,
-        "output_len": 10
-      },
-      {
-        "num": "3",
-        "input_len": 12,
-        "output_len": 10
-      },
-      {
-        "num": "4",
-        "input_len": 16,
-        "output_len": 14
-      },
-      {
-        "num": "5",
-        "input_len": 18,
-        "output_len": 18
-      },
-      {
-        "num": "6",
-        "input_len": 22,
-        "output_len": 22
-      },
-      {
-        "num": "7",
-        "input_len": 24,
-        "output_len": 26
-      },
-      {
-        "num": "8",
-        "input_len": 28,
-        "output_len": 30
-      },
-      {
-        "num": "9",
-        "input_len": 28,
-        "output_len": 30
-      },
-      {
-        "num": "10",
-        "input_len": 30,
-        "output_len": 34
-      }
-    ]
+    "testcase_details": [],
+    "category_section": "18 Nov & 19 Nov",
+    "category_tag": "19 Nov · การบ้าน"
   }
 ]
