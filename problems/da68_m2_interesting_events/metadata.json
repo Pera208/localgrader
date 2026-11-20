@@ -5,7 +5,58 @@
   "statement_downloaded": true,
   "attachment_downloaded": false,
   "attachment_files": [],
-  "testcase_count": 0,
+  "testcase_count": 10,
   "testcases_restricted": true,
-  "testcase_details": []
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 28,
+      "output_len": 19
+    },
+    {
+      "num": "10",
+      "input_len": 48,
+      "output_len": 21
+    },
+    {
+      "num": "2",
+      "input_len": 28,
+      "output_len": 17
+    },
+    {
+      "num": "3",
+      "input_len": 26,
+      "output_len": 18
+    },
+    {
+      "num": "4",
+      "input_len": 170,
+      "output_len": 56
+    },
+    {
+      "num": "5",
+      "input_len": 326,
+      "output_len": 65
+    },
+    {
+      "num": "6",
+      "input_len": 389,
+      "output_len": 90
+    },
+    {
+      "num": "7",
+      "input_len": 953,
+      "output_len": 36
+    },
+    {
+      "num": "8",
+      "input_len": 1015842,
+      "output_len": 195886
+    },
+    {
+      "num": "9",
+      "input_len": 168,
+      "output_len": 20
+    }
+  ]
 }

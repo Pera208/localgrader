@@ -14,7 +14,58 @@
     "student/student.h",
     "__MACOSX/student/._student.h"
   ],
-  "testcase_count": 0,
+  "testcase_count": 10,
   "testcases_restricted": true,
-  "testcase_details": []
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 40,
+      "output_len": 27
+    },
+    {
+      "num": "10",
+      "input_len": 11914,
+      "output_len": 3074
+    },
+    {
+      "num": "2",
+      "input_len": 54,
+      "output_len": 88
+    },
+    {
+      "num": "3",
+      "input_len": 19,
+      "output_len": 26
+    },
+    {
+      "num": "4",
+      "input_len": 31,
+      "output_len": 44
+    },
+    {
+      "num": "5",
+      "input_len": 34,
+      "output_len": 11
+    },
+    {
+      "num": "6",
+      "input_len": 38,
+      "output_len": 51
+    },
+    {
+      "num": "7",
+      "input_len": 36,
+      "output_len": 16
+    },
+    {
+      "num": "8",
+      "input_len": 42,
+      "output_len": 53
+    },
+    {
+      "num": "9",
+      "input_len": 6900,
+      "output_len": 4082
+    }
+  ]
 }

@@ -30,18 +30,18 @@ Scraped from [CEDT Grader](https://cedt-grader.nattee.net).
 
 | # | Code | Title | Category / Tag | Statement | Attachment | Testcases |
 |---|---|---|---|:---:|:---:|:---:|
-| 14 | [`da68_m2_interesting_events`](da68_m2_interesting_events/) | Interesting Events | Interesting Events · DataAlgo | [PDF](da68_m2_interesting_events/statement.pdf) | - | Restricted on Grader |
-| 15 | [`da68_m2_ordered_heap_reconstruction`](da68_m2_ordered_heap_reconstruction/) | Ordered Heap Reconstruction | Ordered Heap Reconstruction · DataAlgo | [PDF](da68_m2_ordered_heap_reconstruction/statement.pdf) | 3 files | Restricted on Grader |
-| 16 | [`da68_m2_vector_range_aggregate`](da68_m2_vector_range_aggregate/) | Vector Range Aggregate | Vector Range Aggregate · DataAlgo | [PDF](da68_m2_vector_range_aggregate/statement.pdf) | 4 files | Restricted on Grader |
-| 17 | [`da68_m_compressed_vector`](da68_m_compressed_vector/) | Compressed Vector | Compressed Vector · vector, DataAlgo | [PDF](da68_m_compressed_vector/statement.pdf) | 3 files | Restricted on Grader |
-| 18 | [`da68_m_heap_child_swap`](da68_m_heap_child_swap/) | Heap Child Swap | Heap Child Swap · heap, DataAlgo | [PDF](da68_m_heap_child_swap/statement.pdf) | 3 files | Restricted on Grader |
-| 19 | [`da68_m_list_wrog_prev`](da68_m_list_wrog_prev/) | List Wrong Prev | List Wrong Prev · list, DataAlgo | [PDF](da68_m_list_wrog_prev/statement.pdf) | 3 files | Restricted on Grader |
-| 20 | [`da68_m_stack_of_stack`](da68_m_stack_of_stack/) | Stack Of Stack | Stack Of Stack · stack, DataAlgo | [PDF](da68_m_stack_of_stack/statement.pdf) | 8 files | Restricted on Grader |
-| 21 | [`da68_m_count_value`](da68_m_count_value/) | Count Value in Map | Count Value in Map · stl, DataAlgo | [PDF](da68_m_count_value/statement.pdf) | 2 files | Restricted on Grader |
-| 22 | [`da67_m_bst_lca`](da67_m_bst_lca/) | BST Lowest Common Ancestor | BST Lowest Common Ancestor · DataAlgo | [PDF](da67_m_bst_lca/statement.pdf) | 5 files | Restricted on Grader |
-| 23 | [`da67_m_chocolate_truffle`](da67_m_chocolate_truffle/) | Chocolate Truffle | Chocolate Truffle · DataAlgo | [PDF](da67_m_chocolate_truffle/statement.pdf) | - | Restricted on Grader |
-| 24 | [`da67_m_count_distinct`](da67_m_count_distinct/) | Count Distinct | Count Distinct · DataAlgo | [PDF](da67_m_count_distinct/statement.pdf) | 5 files | Restricted on Grader |
-| 25 | [`da67_m_queue_block_insert`](da67_m_queue_block_insert/) | Queue Block Insert | Queue Block Insert · DataAlgo | [PDF](da67_m_queue_block_insert/statement.pdf) | 5 files | Restricted on Grader |
+| 14 | [`da68_m2_interesting_events`](da68_m2_interesting_events/) | Interesting Events | Interesting Events · DataAlgo | [PDF](da68_m2_interesting_events/statement.pdf) | - | 10 TCs |
+| 15 | [`da68_m2_ordered_heap_reconstruction`](da68_m2_ordered_heap_reconstruction/) | Ordered Heap Reconstruction | Ordered Heap Reconstruction · DataAlgo | [PDF](da68_m2_ordered_heap_reconstruction/statement.pdf) | 3 files | 12 TCs |
+| 16 | [`da68_m2_vector_range_aggregate`](da68_m2_vector_range_aggregate/) | Vector Range Aggregate | Vector Range Aggregate · DataAlgo | [PDF](da68_m2_vector_range_aggregate/statement.pdf) | 4 files | 11 TCs |
+| 17 | [`da68_m_compressed_vector`](da68_m_compressed_vector/) | Compressed Vector | Compressed Vector · vector, DataAlgo | [PDF](da68_m_compressed_vector/statement.pdf) | 3 files | 10 TCs |
+| 18 | [`da68_m_heap_child_swap`](da68_m_heap_child_swap/) | Heap Child Swap | Heap Child Swap · heap, DataAlgo | [PDF](da68_m_heap_child_swap/statement.pdf) | 3 files | 11 TCs |
+| 19 | [`da68_m_list_wrog_prev`](da68_m_list_wrog_prev/) | List Wrong Prev | List Wrong Prev · list, DataAlgo | [PDF](da68_m_list_wrog_prev/statement.pdf) | 3 files | 10 TCs |
+| 20 | [`da68_m_stack_of_stack`](da68_m_stack_of_stack/) | Stack Of Stack | Stack Of Stack · stack, DataAlgo | [PDF](da68_m_stack_of_stack/statement.pdf) | 8 files | 10 TCs |
+| 21 | [`da68_m_count_value`](da68_m_count_value/) | Count Value in Map | Count Value in Map · stl, DataAlgo | [PDF](da68_m_count_value/statement.pdf) | 2 files | 10 TCs |
+| 22 | [`da67_m_bst_lca`](da67_m_bst_lca/) | BST Lowest Common Ancestor | BST Lowest Common Ancestor · DataAlgo | [PDF](da67_m_bst_lca/statement.pdf) | 5 files | 12 TCs |
+| 23 | [`da67_m_chocolate_truffle`](da67_m_chocolate_truffle/) | Chocolate Truffle | Chocolate Truffle · DataAlgo | [PDF](da67_m_chocolate_truffle/statement.pdf) | - | 10 TCs |
+| 24 | [`da67_m_count_distinct`](da67_m_count_distinct/) | Count Distinct | Count Distinct · DataAlgo | [PDF](da67_m_count_distinct/statement.pdf) | 5 files | 10 TCs |
+| 25 | [`da67_m_queue_block_insert`](da67_m_queue_block_insert/) | Queue Block Insert | Queue Block Insert · DataAlgo | [PDF](da67_m_queue_block_insert/statement.pdf) | 5 files | 10 TCs |
 | 26 | [`d57_q1_dense`](d57_q1_dense/) | Dense Graph | Dense Graph · .h, DataAlgo | [PDF](d57_q1_dense/statement.pdf) | 2 files | 10 TCs |
 | 27 | [`d57_q1_sparse`](d57_q1_sparse/) | Sparse Graph | Sparse Graph · .h, DataAlgo | [PDF](d57_q1_sparse/statement.pdf) | 3 files | 10 TCs |
 
@@ -55,7 +55,7 @@ Scraped from [CEDT Grader](https://cedt-grader.nattee.net).
 | 31 | [`da66_m1_line_monopoly`](da66_m1_line_monopoly/) | Line Monopoly | 19 Nov · บ่าย | [PDF](da66_m1_line_monopoly/statement.pdf) | - | 20 TCs |
 | 32 | [`da66_m2_change_data`](da66_m2_change_data/) | Change Data | 19 Nov · บ่าย | [PDF](da66_m2_change_data/statement.pdf) | 3 files | 10 TCs |
 | 33 | [`da66_m2_furthest_distance`](da66_m2_furthest_distance/) | Furthest Distance | 19 Nov · บ่าย | [PDF](da66_m2_furthest_distance/statement.pdf) | 3 files | 20 TCs |
-| 34 | [`da67_m2_dungeon`](da67_m2_dungeon/) | Welcome to the dungeon | 19 Nov · การบ้าน | [PDF](da67_m2_dungeon/statement.pdf) | - | Restricted on Grader |
-| 35 | [`da67_m2_queue_insert_shuffle`](da67_m2_queue_insert_shuffle/) | Queue Insert Shuffle | 19 Nov · การบ้าน | [PDF](da67_m2_queue_insert_shuffle/statement.pdf) | 3 files | Restricted on Grader |
-| 36 | [`da67_m2_list_zigzag`](da67_m2_list_zigzag/) | List Zigzag | 19 Nov · การบ้าน | [PDF](da67_m2_list_zigzag/statement.pdf) | 6 files | Restricted on Grader |
-| 37 | [`da67_m2_bst_parity_score`](da67_m2_bst_parity_score/) | BST Parity Score | 19 Nov · การบ้าน | [PDF](da67_m2_bst_parity_score/statement.pdf) | 3 files | Restricted on Grader |
+| 34 | [`da67_m2_dungeon`](da67_m2_dungeon/) | Welcome to the dungeon | 19 Nov · การบ้าน | [PDF](da67_m2_dungeon/statement.pdf) | - | 10 TCs |
+| 35 | [`da67_m2_queue_insert_shuffle`](da67_m2_queue_insert_shuffle/) | Queue Insert Shuffle | 19 Nov · การบ้าน | [PDF](da67_m2_queue_insert_shuffle/statement.pdf) | 3 files | 10 TCs |
+| 36 | [`da67_m2_list_zigzag`](da67_m2_list_zigzag/) | List Zigzag | 19 Nov · การบ้าน | [PDF](da67_m2_list_zigzag/statement.pdf) | 6 files | 10 TCs |
+| 37 | [`da67_m2_bst_parity_score`](da67_m2_bst_parity_score/) | BST Parity Score | 19 Nov · การบ้าน | [PDF](da67_m2_bst_parity_score/statement.pdf) | 3 files | 11 TCs |

@@ -20,6 +20,11 @@
       "output_len": 251
     },
     {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
       "num": "2",
       "input_len": 53,
       "output_len": 251
@@ -56,11 +61,6 @@
     },
     {
       "num": "9",
-      "input_len": 2048,
-      "output_len": 2048
-    },
-    {
-      "num": "10",
       "input_len": 2048,
       "output_len": 2048
     }

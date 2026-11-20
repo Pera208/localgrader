@@ -11,7 +11,58 @@
     "da67-m-count-distinct/student.h",
     "da67-m-count-distinct/vector.h"
   ],
-  "testcase_count": 0,
+  "testcase_count": 10,
   "testcases_restricted": true,
-  "testcase_details": []
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 32,
+      "output_len": 2
+    },
+    {
+      "num": "10",
+      "input_len": 3396,
+      "output_len": 292
+    },
+    {
+      "num": "2",
+      "input_len": 32,
+      "output_len": 2
+    },
+    {
+      "num": "3",
+      "input_len": 50,
+      "output_len": 4
+    },
+    {
+      "num": "4",
+      "input_len": 50,
+      "output_len": 6
+    },
+    {
+      "num": "5",
+      "input_len": 41,
+      "output_len": 6
+    },
+    {
+      "num": "6",
+      "input_len": 48,
+      "output_len": 6
+    },
+    {
+      "num": "7",
+      "input_len": 50,
+      "output_len": 6
+    },
+    {
+      "num": "8",
+      "input_len": 426,
+      "output_len": 22
+    },
+    {
+      "num": "9",
+      "input_len": 38,
+      "output_len": 2
+    }
+  ]
 }

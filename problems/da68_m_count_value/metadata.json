@@ -8,7 +8,58 @@
     "main.cpp",
     "student.h"
   ],
-  "testcase_count": 0,
+  "testcase_count": 10,
   "testcases_restricted": true,
-  "testcase_details": []
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 42,
+      "output_len": 7
+    },
+    {
+      "num": "10",
+      "input_len": 101,
+      "output_len": 9
+    },
+    {
+      "num": "2",
+      "input_len": 132,
+      "output_len": 41
+    },
+    {
+      "num": "3",
+      "input_len": 63,
+      "output_len": 3
+    },
+    {
+      "num": "4",
+      "input_len": 446,
+      "output_len": 151
+    },
+    {
+      "num": "5",
+      "input_len": 419,
+      "output_len": 61
+    },
+    {
+      "num": "6",
+      "input_len": 71,
+      "output_len": 9
+    },
+    {
+      "num": "7",
+      "input_len": 47,
+      "output_len": 7
+    },
+    {
+      "num": "8",
+      "input_len": 546,
+      "output_len": 33
+    },
+    {
+      "num": "9",
+      "input_len": 1030782,
+      "output_len": 227386
+    }
+  ]
 }

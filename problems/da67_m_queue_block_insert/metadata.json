@@ -11,7 +11,58 @@
     "da67_m_queue_block_insert/queue.h",
     "da67_m_queue_block_insert/student.h"
   ],
-  "testcase_count": 0,
+  "testcase_count": 10,
   "testcases_restricted": true,
-  "testcase_details": []
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 31,
+      "output_len": 11
+    },
+    {
+      "num": "10",
+      "input_len": 576,
+      "output_len": 18
+    },
+    {
+      "num": "2",
+      "input_len": 61,
+      "output_len": 16
+    },
+    {
+      "num": "3",
+      "input_len": 30,
+      "output_len": 8
+    },
+    {
+      "num": "4",
+      "input_len": 38,
+      "output_len": 8
+    },
+    {
+      "num": "5",
+      "input_len": 31,
+      "output_len": 7
+    },
+    {
+      "num": "6",
+      "input_len": 33,
+      "output_len": 9
+    },
+    {
+      "num": "7",
+      "input_len": 45,
+      "output_len": 6
+    },
+    {
+      "num": "8",
+      "input_len": 26,
+      "output_len": 8
+    },
+    {
+      "num": "9",
+      "input_len": 43,
+      "output_len": 8
+    }
+  ]
 }

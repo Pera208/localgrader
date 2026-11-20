@@ -18,46 +18,6 @@
       "output_len": 63
     },
     {
-      "num": "2",
-      "input_len": 254,
-      "output_len": 63
-    },
-    {
-      "num": "3",
-      "input_len": 2048,
-      "output_len": 93
-    },
-    {
-      "num": "4",
-      "input_len": 2048,
-      "output_len": 93
-    },
-    {
-      "num": "5",
-      "input_len": 2048,
-      "output_len": 93
-    },
-    {
-      "num": "6",
-      "input_len": 2048,
-      "output_len": 93
-    },
-    {
-      "num": "7",
-      "input_len": 2048,
-      "output_len": 93
-    },
-    {
-      "num": "8",
-      "input_len": 2048,
-      "output_len": 93
-    },
-    {
-      "num": "9",
-      "input_len": 2048,
-      "output_len": 93
-    },
-    {
       "num": "10",
       "input_len": 2048,
       "output_len": 81
@@ -108,9 +68,49 @@
       "output_len": 81
     },
     {
+      "num": "2",
+      "input_len": 254,
+      "output_len": 63
+    },
+    {
       "num": "20",
       "input_len": 2048,
       "output_len": 81
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 93
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 93
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 93
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 93
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 93
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 93
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 93
     }
   ]
 }

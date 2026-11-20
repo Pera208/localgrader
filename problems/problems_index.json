@@ -20,6 +20,11 @@
         "output_len": 32
       },
       {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
         "num": "2",
         "input_len": 10,
         "output_len": 8
@@ -58,11 +63,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
       }
     ],
     "category_section": "11 Nov",
@@ -88,6 +88,11 @@
         "num": "1",
         "input_len": 119,
         "output_len": 162
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "2",
@@ -128,11 +133,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
       }
     ],
     "category_section": "11 Nov",
@@ -152,6 +152,26 @@
         "num": "1",
         "input_len": 13,
         "output_len": 10
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 41
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 40
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 39
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 40
       },
       {
         "num": "2",
@@ -192,26 +212,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 31
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 41
-      },
-      {
-        "num": "11",
-        "input_len": 2048,
-        "output_len": 40
-      },
-      {
-        "num": "12",
-        "input_len": 2048,
-        "output_len": 39
-      },
-      {
-        "num": "13",
-        "input_len": 2048,
-        "output_len": 40
       }
     ],
     "category_section": "11 Nov",
@@ -233,6 +233,11 @@
         "num": "1",
         "input_len": 10,
         "output_len": 6
+      },
+      {
+        "num": "10",
+        "input_len": 30,
+        "output_len": 34
       },
       {
         "num": "2",
@@ -273,11 +278,6 @@
         "num": "9",
         "input_len": 28,
         "output_len": 30
-      },
-      {
-        "num": "10",
-        "input_len": 30,
-        "output_len": 34
       }
     ],
     "category_section": "11 Nov",
@@ -303,6 +303,11 @@
         "num": "1",
         "input_len": 9,
         "output_len": 24
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "2",
@@ -343,11 +348,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
       }
     ],
     "category_section": "11 Nov",
@@ -372,6 +372,11 @@
         "num": "1",
         "input_len": 71,
         "output_len": 283
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "2",
@@ -412,11 +417,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
       }
     ],
     "category_section": "11 Nov",
@@ -440,6 +440,11 @@
         "num": "1",
         "input_len": 338,
         "output_len": 39
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 38
       },
       {
         "num": "2",
@@ -480,11 +485,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 39
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 38
       }
     ],
     "category_section": "12 Nov",
@@ -512,6 +512,11 @@
         "num": "1",
         "input_len": 23,
         "output_len": 110
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "2",
@@ -552,11 +557,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
       }
     ],
     "category_section": "12 Nov",
@@ -581,6 +581,11 @@
         "num": "1",
         "input_len": 6,
         "output_len": 146
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "2",
@@ -621,11 +626,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
       }
     ],
     "category_section": "12 Nov",
@@ -651,6 +651,11 @@
         "num": "1",
         "input_len": 52,
         "output_len": 251
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "2",
@@ -691,11 +696,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 2048
       }
     ],
     "category_section": "12 Nov",
@@ -719,46 +719,6 @@
       {
         "num": "1",
         "input_len": 38,
-        "output_len": 74
-      },
-      {
-        "num": "2",
-        "input_len": 39,
-        "output_len": 74
-      },
-      {
-        "num": "3",
-        "input_len": 39,
-        "output_len": 74
-      },
-      {
-        "num": "4",
-        "input_len": 39,
-        "output_len": 74
-      },
-      {
-        "num": "5",
-        "input_len": 40,
-        "output_len": 74
-      },
-      {
-        "num": "6",
-        "input_len": 40,
-        "output_len": 74
-      },
-      {
-        "num": "7",
-        "input_len": 38,
-        "output_len": 74
-      },
-      {
-        "num": "8",
-        "input_len": 39,
-        "output_len": 74
-      },
-      {
-        "num": "9",
-        "input_len": 39,
         "output_len": 74
       },
       {
@@ -812,6 +772,11 @@
         "output_len": 74
       },
       {
+        "num": "2",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
         "num": "20",
         "input_len": 2048,
         "output_len": 74
@@ -834,6 +799,41 @@
       {
         "num": "24",
         "input_len": 2048,
+        "output_len": 74
+      },
+      {
+        "num": "3",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "4",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "5",
+        "input_len": 40,
+        "output_len": 74
+      },
+      {
+        "num": "6",
+        "input_len": 40,
+        "output_len": 74
+      },
+      {
+        "num": "7",
+        "input_len": 38,
+        "output_len": 74
+      },
+      {
+        "num": "8",
+        "input_len": 39,
+        "output_len": 74
+      },
+      {
+        "num": "9",
+        "input_len": 39,
         "output_len": 74
       }
     ],
@@ -860,6 +860,11 @@
         "num": "1",
         "input_len": 6,
         "output_len": 3
+      },
+      {
+        "num": "10",
+        "input_len": 15,
+        "output_len": 6
       },
       {
         "num": "2",
@@ -900,11 +905,6 @@
         "num": "9",
         "input_len": 569,
         "output_len": 5
-      },
-      {
-        "num": "10",
-        "input_len": 15,
-        "output_len": 6
       }
     ],
     "category_section": "12 Nov",
@@ -926,6 +926,11 @@
         "num": "1",
         "input_len": 2,
         "output_len": 21
+      },
+      {
+        "num": "10",
+        "input_len": 3,
+        "output_len": 2048
       },
       {
         "num": "2",
@@ -966,11 +971,6 @@
         "num": "9",
         "input_len": 2,
         "output_len": 2048
-      },
-      {
-        "num": "10",
-        "input_len": 3,
-        "output_len": 2048
       }
     ],
     "category_section": "12 Nov",
@@ -983,9 +983,60 @@
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 28,
+        "output_len": 19
+      },
+      {
+        "num": "10",
+        "input_len": 48,
+        "output_len": 21
+      },
+      {
+        "num": "2",
+        "input_len": 28,
+        "output_len": 17
+      },
+      {
+        "num": "3",
+        "input_len": 26,
+        "output_len": 18
+      },
+      {
+        "num": "4",
+        "input_len": 170,
+        "output_len": 56
+      },
+      {
+        "num": "5",
+        "input_len": 326,
+        "output_len": 65
+      },
+      {
+        "num": "6",
+        "input_len": 389,
+        "output_len": 90
+      },
+      {
+        "num": "7",
+        "input_len": 953,
+        "output_len": 36
+      },
+      {
+        "num": "8",
+        "input_len": 1015842,
+        "output_len": 195886
+      },
+      {
+        "num": "9",
+        "input_len": 168,
+        "output_len": 20
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Interesting Events · DataAlgo"
   },
@@ -1000,9 +1051,70 @@
       "priority_queue.h",
       "student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 12,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 16,
+        "output_len": 3
+      },
+      {
+        "num": "10",
+        "input_len": 916,
+        "output_len": 123
+      },
+      {
+        "num": "11",
+        "input_len": 4013,
+        "output_len": 428
+      },
+      {
+        "num": "12",
+        "input_len": 382110,
+        "output_len": 27587
+      },
+      {
+        "num": "2",
+        "input_len": 21,
+        "output_len": 3
+      },
+      {
+        "num": "3",
+        "input_len": 23,
+        "output_len": 5
+      },
+      {
+        "num": "4",
+        "input_len": 39,
+        "output_len": 5
+      },
+      {
+        "num": "5",
+        "input_len": 9,
+        "output_len": 3
+      },
+      {
+        "num": "6",
+        "input_len": 9,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 87,
+        "output_len": 25
+      },
+      {
+        "num": "8",
+        "input_len": 183,
+        "output_len": 3
+      },
+      {
+        "num": "9",
+        "input_len": 404,
+        "output_len": 84
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Ordered Heap Reconstruction · DataAlgo"
   },
@@ -1018,9 +1130,65 @@
       "student/main.cpp",
       "student/student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 11,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 20,
+        "output_len": 6
+      },
+      {
+        "num": "10",
+        "input_len": 31923,
+        "output_len": 15328
+      },
+      {
+        "num": "11",
+        "input_len": 738600,
+        "output_len": 369416
+      },
+      {
+        "num": "2",
+        "input_len": 20,
+        "output_len": 8
+      },
+      {
+        "num": "3",
+        "input_len": 37,
+        "output_len": 15
+      },
+      {
+        "num": "4",
+        "input_len": 33,
+        "output_len": 15
+      },
+      {
+        "num": "5",
+        "input_len": 36,
+        "output_len": 14
+      },
+      {
+        "num": "6",
+        "input_len": 16,
+        "output_len": 10
+      },
+      {
+        "num": "7",
+        "input_len": 20,
+        "output_len": 2
+      },
+      {
+        "num": "8",
+        "input_len": 31,
+        "output_len": 12
+      },
+      {
+        "num": "9",
+        "input_len": 27,
+        "output_len": 9
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Vector Range Aggregate · DataAlgo"
   },
@@ -1035,9 +1203,60 @@
       "main.cpp",
       "student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 44,
+        "output_len": 58
+      },
+      {
+        "num": "10",
+        "input_len": 79,
+        "output_len": 73
+      },
+      {
+        "num": "2",
+        "input_len": 62,
+        "output_len": 61
+      },
+      {
+        "num": "3",
+        "input_len": 49,
+        "output_len": 69
+      },
+      {
+        "num": "4",
+        "input_len": 46,
+        "output_len": 65
+      },
+      {
+        "num": "5",
+        "input_len": 137,
+        "output_len": 110
+      },
+      {
+        "num": "6",
+        "input_len": 67,
+        "output_len": 69
+      },
+      {
+        "num": "7",
+        "input_len": 5099,
+        "output_len": 951
+      },
+      {
+        "num": "8",
+        "input_len": 437,
+        "output_len": 192
+      },
+      {
+        "num": "9",
+        "input_len": 49,
+        "output_len": 55
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Compressed Vector · vector, DataAlgo"
   },
@@ -1052,9 +1271,65 @@
       "priority_queue.h",
       "student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 11,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 21,
+        "output_len": 74
+      },
+      {
+        "num": "10",
+        "input_len": 68,
+        "output_len": 240
+      },
+      {
+        "num": "11",
+        "input_len": 1945,
+        "output_len": 3916
+      },
+      {
+        "num": "2",
+        "input_len": 21,
+        "output_len": 74
+      },
+      {
+        "num": "3",
+        "input_len": 21,
+        "output_len": 74
+      },
+      {
+        "num": "4",
+        "input_len": 21,
+        "output_len": 74
+      },
+      {
+        "num": "5",
+        "input_len": 21,
+        "output_len": 74
+      },
+      {
+        "num": "6",
+        "input_len": 43,
+        "output_len": 116
+      },
+      {
+        "num": "7",
+        "input_len": 43,
+        "output_len": 116
+      },
+      {
+        "num": "8",
+        "input_len": 91,
+        "output_len": 212
+      },
+      {
+        "num": "9",
+        "input_len": 187,
+        "output_len": 404
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Heap Child Swap · heap, DataAlgo"
   },
@@ -1069,9 +1344,60 @@
       "main.cpp",
       "student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 22,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 3569,
+        "output_len": 4
+      },
+      {
+        "num": "2",
+        "input_len": 12,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 18,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 6,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 10,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 12,
+        "output_len": 2
+      },
+      {
+        "num": "7",
+        "input_len": 24,
+        "output_len": 2
+      },
+      {
+        "num": "8",
+        "input_len": 40,
+        "output_len": 2
+      },
+      {
+        "num": "9",
+        "input_len": 30,
+        "output_len": 2
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "List Wrong Prev · list, DataAlgo"
   },
@@ -1091,9 +1417,60 @@
       "student/student.h",
       "__MACOSX/student/._student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 40,
+        "output_len": 27
+      },
+      {
+        "num": "10",
+        "input_len": 11914,
+        "output_len": 3074
+      },
+      {
+        "num": "2",
+        "input_len": 54,
+        "output_len": 88
+      },
+      {
+        "num": "3",
+        "input_len": 19,
+        "output_len": 26
+      },
+      {
+        "num": "4",
+        "input_len": 31,
+        "output_len": 44
+      },
+      {
+        "num": "5",
+        "input_len": 34,
+        "output_len": 11
+      },
+      {
+        "num": "6",
+        "input_len": 38,
+        "output_len": 51
+      },
+      {
+        "num": "7",
+        "input_len": 36,
+        "output_len": 16
+      },
+      {
+        "num": "8",
+        "input_len": 42,
+        "output_len": 53
+      },
+      {
+        "num": "9",
+        "input_len": 6900,
+        "output_len": 4082
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Stack Of Stack · stack, DataAlgo"
   },
@@ -1107,9 +1484,60 @@
       "main.cpp",
       "student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 42,
+        "output_len": 7
+      },
+      {
+        "num": "10",
+        "input_len": 101,
+        "output_len": 9
+      },
+      {
+        "num": "2",
+        "input_len": 132,
+        "output_len": 41
+      },
+      {
+        "num": "3",
+        "input_len": 63,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 446,
+        "output_len": 151
+      },
+      {
+        "num": "5",
+        "input_len": 419,
+        "output_len": 61
+      },
+      {
+        "num": "6",
+        "input_len": 71,
+        "output_len": 9
+      },
+      {
+        "num": "7",
+        "input_len": 47,
+        "output_len": 7
+      },
+      {
+        "num": "8",
+        "input_len": 546,
+        "output_len": 33
+      },
+      {
+        "num": "9",
+        "input_len": 1030782,
+        "output_len": 227386
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Count Value in Map · stl, DataAlgo"
   },
@@ -1126,9 +1554,70 @@
       "student/student.cbp",
       "student/student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 12,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 12,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 29,
+        "output_len": 3
+      },
+      {
+        "num": "11",
+        "input_len": 29,
+        "output_len": 3
+      },
+      {
+        "num": "12",
+        "input_len": 23908,
+        "output_len": 5
+      },
+      {
+        "num": "2",
+        "input_len": 14,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 18,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 18,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 17,
+        "output_len": 3
+      },
+      {
+        "num": "6",
+        "input_len": 17,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 29,
+        "output_len": 3
+      },
+      {
+        "num": "8",
+        "input_len": 29,
+        "output_len": 3
+      },
+      {
+        "num": "9",
+        "input_len": 29,
+        "output_len": 3
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "BST Lowest Common Ancestor · DataAlgo"
   },
@@ -1139,9 +1628,60 @@
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 16,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 977611,
+        "output_len": 227673
+      },
+      {
+        "num": "2",
+        "input_len": 20,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 24,
+        "output_len": 4
+      },
+      {
+        "num": "4",
+        "input_len": 28,
+        "output_len": 4
+      },
+      {
+        "num": "5",
+        "input_len": 20,
+        "output_len": 4
+      },
+      {
+        "num": "6",
+        "input_len": 16,
+        "output_len": 2
+      },
+      {
+        "num": "7",
+        "input_len": 34,
+        "output_len": 9
+      },
+      {
+        "num": "8",
+        "input_len": 24,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 82,
+        "output_len": 24
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Chocolate Truffle · DataAlgo"
   },
@@ -1158,9 +1698,60 @@
       "da67-m-count-distinct/student.h",
       "da67-m-count-distinct/vector.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 32,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 3396,
+        "output_len": 292
+      },
+      {
+        "num": "2",
+        "input_len": 32,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 50,
+        "output_len": 4
+      },
+      {
+        "num": "4",
+        "input_len": 50,
+        "output_len": 6
+      },
+      {
+        "num": "5",
+        "input_len": 41,
+        "output_len": 6
+      },
+      {
+        "num": "6",
+        "input_len": 48,
+        "output_len": 6
+      },
+      {
+        "num": "7",
+        "input_len": 50,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 426,
+        "output_len": 22
+      },
+      {
+        "num": "9",
+        "input_len": 38,
+        "output_len": 2
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Count Distinct · DataAlgo"
   },
@@ -1177,9 +1768,60 @@
       "da67_m_queue_block_insert/queue.h",
       "da67_m_queue_block_insert/student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 31,
+        "output_len": 11
+      },
+      {
+        "num": "10",
+        "input_len": 576,
+        "output_len": 18
+      },
+      {
+        "num": "2",
+        "input_len": 61,
+        "output_len": 16
+      },
+      {
+        "num": "3",
+        "input_len": 30,
+        "output_len": 8
+      },
+      {
+        "num": "4",
+        "input_len": 38,
+        "output_len": 8
+      },
+      {
+        "num": "5",
+        "input_len": 31,
+        "output_len": 7
+      },
+      {
+        "num": "6",
+        "input_len": 33,
+        "output_len": 9
+      },
+      {
+        "num": "7",
+        "input_len": 45,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 26,
+        "output_len": 8
+      },
+      {
+        "num": "9",
+        "input_len": 43,
+        "output_len": 8
+      }
+    ],
     "category_section": "DataAlgo (Midterms & Graphs)",
     "category_tag": "Queue Block Insert · DataAlgo"
   },
@@ -1199,6 +1841,11 @@
       {
         "num": "1",
         "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "10",
+        "input_len": 4,
         "output_len": 9
       },
       {
@@ -1239,11 +1886,6 @@
       {
         "num": "9",
         "input_len": 3,
-        "output_len": 9
-      },
-      {
-        "num": "10",
-        "input_len": 4,
         "output_len": 9
       }
     ],
@@ -1270,6 +1912,11 @@
         "output_len": 29
       },
       {
+        "num": "10",
+        "input_len": 4,
+        "output_len": 29
+      },
+      {
         "num": "2",
         "input_len": 3,
         "output_len": 29
@@ -1307,11 +1954,6 @@
       {
         "num": "9",
         "input_len": 3,
-        "output_len": 29
-      },
-      {
-        "num": "10",
-        "input_len": 4,
         "output_len": 29
       }
     ],
@@ -1335,46 +1977,6 @@
     "testcase_details": [
       {
         "num": "1",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "2",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "3",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "4",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "5",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "6",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "7",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "8",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "9",
         "input_len": 2048,
         "output_len": 2048
       },
@@ -1429,7 +2031,47 @@
         "output_len": 2048
       },
       {
+        "num": "2",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
         "num": "20",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
         "input_len": 2048,
         "output_len": 2048
       }
@@ -1451,46 +2093,6 @@
         "num": "1",
         "input_len": 3,
         "output_len": 3
-      },
-      {
-        "num": "2",
-        "input_len": 3,
-        "output_len": 5
-      },
-      {
-        "num": "3",
-        "input_len": 3,
-        "output_len": 3
-      },
-      {
-        "num": "4",
-        "input_len": 3,
-        "output_len": 7
-      },
-      {
-        "num": "5",
-        "input_len": 3,
-        "output_len": 9
-      },
-      {
-        "num": "6",
-        "input_len": 3,
-        "output_len": 13
-      },
-      {
-        "num": "7",
-        "input_len": 3,
-        "output_len": 11
-      },
-      {
-        "num": "8",
-        "input_len": 3,
-        "output_len": 15
-      },
-      {
-        "num": "9",
-        "input_len": 13,
-        "output_len": 2048
       },
       {
         "num": "10",
@@ -1543,8 +2145,48 @@
         "output_len": 2048
       },
       {
+        "num": "2",
+        "input_len": 3,
+        "output_len": 5
+      },
+      {
         "num": "20",
         "input_len": 12,
+        "output_len": 2048
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 7
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "6",
+        "input_len": 3,
+        "output_len": 13
+      },
+      {
+        "num": "7",
+        "input_len": 3,
+        "output_len": 11
+      },
+      {
+        "num": "8",
+        "input_len": 3,
+        "output_len": 15
+      },
+      {
+        "num": "9",
+        "input_len": 13,
         "output_len": 2048
       }
     ],
@@ -1571,9 +2213,64 @@
         "output_len": 24
       },
       {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 29
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 33
+      },
+      {
         "num": "2",
         "input_len": 36,
         "output_len": 24
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 33
       },
       {
         "num": "3",
@@ -1609,61 +2306,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 29
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 29
-      },
-      {
-        "num": "11",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "12",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "13",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "14",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "15",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "16",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "17",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "18",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "19",
-        "input_len": 2048,
-        "output_len": 33
-      },
-      {
-        "num": "20",
-        "input_len": 2048,
-        "output_len": 33
       }
     ],
     "category_section": "18 Nov & 19 Nov",
@@ -1685,9 +2327,64 @@
         "output_len": 2
       },
       {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
         "num": "2",
         "input_len": 26,
         "output_len": 2
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 2048
       },
       {
         "num": "3",
@@ -1723,61 +2420,6 @@
         "num": "9",
         "input_len": 2048,
         "output_len": 5
-      },
-      {
-        "num": "10",
-        "input_len": 2048,
-        "output_len": 4
-      },
-      {
-        "num": "11",
-        "input_len": 2048,
-        "output_len": 5
-      },
-      {
-        "num": "12",
-        "input_len": 2048,
-        "output_len": 5
-      },
-      {
-        "num": "13",
-        "input_len": 2048,
-        "output_len": 3
-      },
-      {
-        "num": "14",
-        "input_len": 2048,
-        "output_len": 4
-      },
-      {
-        "num": "15",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "16",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "17",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "18",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "19",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "20",
-        "input_len": 2048,
-        "output_len": 2048
       }
     ],
     "category_section": "18 Nov & 19 Nov",
@@ -1799,6 +2441,11 @@
     "testcase_details": [
       {
         "num": "1",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
         "input_len": 2048,
         "output_len": 2048
       },
@@ -1839,11 +2486,6 @@
       },
       {
         "num": "9",
-        "input_len": 2048,
-        "output_len": 2048
-      },
-      {
-        "num": "10",
         "input_len": 2048,
         "output_len": 2048
       }
@@ -1871,46 +2513,6 @@
         "output_len": 63
       },
       {
-        "num": "2",
-        "input_len": 254,
-        "output_len": 63
-      },
-      {
-        "num": "3",
-        "input_len": 2048,
-        "output_len": 93
-      },
-      {
-        "num": "4",
-        "input_len": 2048,
-        "output_len": 93
-      },
-      {
-        "num": "5",
-        "input_len": 2048,
-        "output_len": 93
-      },
-      {
-        "num": "6",
-        "input_len": 2048,
-        "output_len": 93
-      },
-      {
-        "num": "7",
-        "input_len": 2048,
-        "output_len": 93
-      },
-      {
-        "num": "8",
-        "input_len": 2048,
-        "output_len": 93
-      },
-      {
-        "num": "9",
-        "input_len": 2048,
-        "output_len": 93
-      },
-      {
         "num": "10",
         "input_len": 2048,
         "output_len": 81
@@ -1961,9 +2563,49 @@
         "output_len": 81
       },
       {
+        "num": "2",
+        "input_len": 254,
+        "output_len": 63
+      },
+      {
         "num": "20",
         "input_len": 2048,
         "output_len": 81
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 93
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 93
       }
     ],
     "category_section": "18 Nov & 19 Nov",
@@ -1976,9 +2618,60 @@
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 17,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 107259,
+        "output_len": 5
+      },
+      {
+        "num": "2",
+        "input_len": 17,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 49,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 49,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 27,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 23,
+        "output_len": 2
+      },
+      {
+        "num": "7",
+        "input_len": 27,
+        "output_len": 2
+      },
+      {
+        "num": "8",
+        "input_len": 32,
+        "output_len": 2
+      },
+      {
+        "num": "9",
+        "input_len": 167,
+        "output_len": 3
+      }
+    ],
     "category_section": "18 Nov & 19 Nov",
     "category_tag": "19 Nov · การบ้าน"
   },
@@ -1993,9 +2686,60 @@
       "main.cpp",
       "queue.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 28,
+        "output_len": 23
+      },
+      {
+        "num": "10",
+        "input_len": 588908,
+        "output_len": 588891
+      },
+      {
+        "num": "2",
+        "input_len": 31,
+        "output_len": 26
+      },
+      {
+        "num": "3",
+        "input_len": 38,
+        "output_len": 31
+      },
+      {
+        "num": "4",
+        "input_len": 21,
+        "output_len": 16
+      },
+      {
+        "num": "5",
+        "input_len": 24,
+        "output_len": 19
+      },
+      {
+        "num": "6",
+        "input_len": 18,
+        "output_len": 13
+      },
+      {
+        "num": "7",
+        "input_len": 26,
+        "output_len": 21
+      },
+      {
+        "num": "8",
+        "input_len": 108,
+        "output_len": 101
+      },
+      {
+        "num": "9",
+        "input_len": 44493,
+        "output_len": 44479
+      }
+    ],
     "category_section": "18 Nov & 19 Nov",
     "category_tag": "19 Nov · การบ้าน"
   },
@@ -2013,9 +2757,60 @@
       "student.h",
       "__MACOSX/._student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 10,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 16,
+        "output_len": 13
+      },
+      {
+        "num": "10",
+        "input_len": 48904,
+        "output_len": 48895
+      },
+      {
+        "num": "2",
+        "input_len": 20,
+        "output_len": 17
+      },
+      {
+        "num": "3",
+        "input_len": 35,
+        "output_len": 32
+      },
+      {
+        "num": "4",
+        "input_len": 16,
+        "output_len": 13
+      },
+      {
+        "num": "5",
+        "input_len": 25,
+        "output_len": 22
+      },
+      {
+        "num": "6",
+        "input_len": 33,
+        "output_len": 29
+      },
+      {
+        "num": "7",
+        "input_len": 26,
+        "output_len": 23
+      },
+      {
+        "num": "8",
+        "input_len": 10,
+        "output_len": 7
+      },
+      {
+        "num": "9",
+        "input_len": 298,
+        "output_len": 293
+      }
+    ],
     "category_section": "18 Nov & 19 Nov",
     "category_tag": "19 Nov · การบ้าน"
   },
@@ -2030,9 +2825,65 @@
       "map_bst.h",
       "student.h"
     ],
-    "testcase_count": 0,
+    "testcase_count": 11,
     "testcases_restricted": true,
-    "testcase_details": [],
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 30,
+        "output_len": 3
+      },
+      {
+        "num": "10",
+        "input_len": 21,
+        "output_len": 2
+      },
+      {
+        "num": "11",
+        "input_len": 48903,
+        "output_len": 4
+      },
+      {
+        "num": "2",
+        "input_len": 30,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 26,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 25,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 10,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 23,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 22,
+        "output_len": 2
+      },
+      {
+        "num": "8",
+        "input_len": 31,
+        "output_len": 2
+      },
+      {
+        "num": "9",
+        "input_len": 21,
+        "output_len": 3
+      }
+    ],
     "category_section": "18 Nov & 19 Nov",
     "category_tag": "19 Nov · การบ้าน"
   }

@@ -9,7 +9,68 @@
     "priority_queue.h",
     "student.h"
   ],
-  "testcase_count": 0,
+  "testcase_count": 12,
   "testcases_restricted": true,
-  "testcase_details": []
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 16,
+      "output_len": 3
+    },
+    {
+      "num": "10",
+      "input_len": 916,
+      "output_len": 123
+    },
+    {
+      "num": "11",
+      "input_len": 4013,
+      "output_len": 428
+    },
+    {
+      "num": "12",
+      "input_len": 382110,
+      "output_len": 27587
+    },
+    {
+      "num": "2",
+      "input_len": 21,
+      "output_len": 3
+    },
+    {
+      "num": "3",
+      "input_len": 23,
+      "output_len": 5
+    },
+    {
+      "num": "4",
+      "input_len": 39,
+      "output_len": 5
+    },
+    {
+      "num": "5",
+      "input_len": 9,
+      "output_len": 3
+    },
+    {
+      "num": "6",
+      "input_len": 9,
+      "output_len": 5
+    },
+    {
+      "num": "7",
+      "input_len": 87,
+      "output_len": 25
+    },
+    {
+      "num": "8",
+      "input_len": 183,
+      "output_len": 3
+    },
+    {
+      "num": "9",
+      "input_len": 404,
+      "output_len": 84
+    }
+  ]
 }

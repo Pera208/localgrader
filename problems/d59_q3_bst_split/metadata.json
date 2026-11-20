@@ -19,46 +19,6 @@
       "output_len": 74
     },
     {
-      "num": "2",
-      "input_len": 39,
-      "output_len": 74
-    },
-    {
-      "num": "3",
-      "input_len": 39,
-      "output_len": 74
-    },
-    {
-      "num": "4",
-      "input_len": 39,
-      "output_len": 74
-    },
-    {
-      "num": "5",
-      "input_len": 40,
-      "output_len": 74
-    },
-    {
-      "num": "6",
-      "input_len": 40,
-      "output_len": 74
-    },
-    {
-      "num": "7",
-      "input_len": 38,
-      "output_len": 74
-    },
-    {
-      "num": "8",
-      "input_len": 39,
-      "output_len": 74
-    },
-    {
-      "num": "9",
-      "input_len": 39,
-      "output_len": 74
-    },
-    {
       "num": "10",
       "input_len": 39,
       "output_len": 74
@@ -109,6 +69,11 @@
       "output_len": 74
     },
     {
+      "num": "2",
+      "input_len": 39,
+      "output_len": 74
+    },
+    {
       "num": "20",
       "input_len": 2048,
       "output_len": 74
@@ -131,6 +96,41 @@
     {
       "num": "24",
       "input_len": 2048,
+      "output_len": 74
+    },
+    {
+      "num": "3",
+      "input_len": 39,
+      "output_len": 74
+    },
+    {
+      "num": "4",
+      "input_len": 39,
+      "output_len": 74
+    },
+    {
+      "num": "5",
+      "input_len": 40,
+      "output_len": 74
+    },
+    {
+      "num": "6",
+      "input_len": 40,
+      "output_len": 74
+    },
+    {
+      "num": "7",
+      "input_len": 38,
+      "output_len": 74
+    },
+    {
+      "num": "8",
+      "input_len": 39,
+      "output_len": 74
+    },
+    {
+      "num": "9",
+      "input_len": 39,
       "output_len": 74
     }
   ]
