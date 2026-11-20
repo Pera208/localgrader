@@ -1,0 +1,5 @@
+{
+  "name": "CEDT Local Grader",
+  "description": "Offline full-stack C++ local judge and grading workbench for CEDT Data Structures exam preparation, featuring real-time Cafe Grader verdicts, local IDE sync, and side-by-side testcase diffs.",
+  "requestFramePermissions": []
+}

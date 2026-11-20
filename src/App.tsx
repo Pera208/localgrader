@@ -1,0 +1,732 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Check,
+  Code2,
+  Copy,
+  Download,
+  ExternalLink,
+  FileText,
+  FolderSync,
+  Menu,
+  Play,
+  RefreshCw,
+  RotateCcw,
+  Save,
+  Upload,
+} from 'lucide-react';
+import {
+  fetchLastResult,
+  fetchProblemDetail,
+  fetchProblems,
+  fetchSolution,
+  resetSolution,
+  saveSolution,
+  streamGrade,
+} from './api/client';
+import { CppCodeEditor, CppCodePreview } from './components/CppCodeView';
+import { ProblemSidebar } from './components/ProblemSidebar';
+import { StatementModal } from './components/StatementModal';
+import { TestcaseDiffModal } from './components/TestcaseDiffModal';
+import { VerdictBar, type LiveGradingState } from './components/VerdictBar';
+import type {
+  GradeResult,
+  ProblemDetail,
+  ProblemSummary,
+  SolutionResponse,
+} from './types/grader';
+import { formatArchetype } from './utils/format';
+
+type SubmissionMode = 'local' | 'web';
+
+function getInitialProblemFromUrl(): string | null {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('problem');
+}
+
+function updateUrlProblem(id: string): void {
+  const url = new URL(window.location.href);
+  if (url.searchParams.get('problem') !== id) {
+    url.searchParams.set('problem', id);
+    window.history.replaceState({}, '', url.toString());
+  }
+}
+
+export function App() {
+  const [problems, setProblems] = useState<ProblemSummary[]>([]);
+  const [solvedCount, setSolvedCount] = useState(0);
+  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogError, setCatalogError] = useState<string | null>(null);
+
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [detail, setDetail] = useState<ProblemDetail | null>(null);
+  const [solution, setSolution] = useState<SolutionResponse | null>(null);
+  const [workspaceLoading, setWorkspaceLoading] = useState(false);
+
+  const [mode, setMode] = useState<SubmissionMode>('local');
+  const [editorCode, setEditorCode] = useState('');
+  const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [savedToast, setSavedToast] = useState(false);
+  const [copiedPath, setCopiedPath] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  const [gradeResult, setGradeResult] = useState<GradeResult | null>(null);
+  const [liveState, setLiveState] = useState<LiveGradingState | null>(null);
+  const [gradeError, setGradeError] = useState<string | null>(null);
+
+  const [inspectCaseNum, setInspectCaseNum] = useState<string | null>(null);
+  const [statementOpen, setStatementOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  const loadCatalog = useCallback(async () => {
+    try {
+      const data = await fetchProblems();
+      setProblems(data.problems);
+      setSolvedCount(data.solvedCount);
+      setCatalogError(null);
+      return data.problems;
+    } catch (err) {
+      setCatalogError(err instanceof Error ? err.message : 'Failed to load problem catalog');
+      return [];
+    } finally {
+      setCatalogLoading(false);
+    }
+  }, []);
+
+  // Initial load + URL query sync
+  useEffect(() => {
+    loadCatalog().then((list) => {
+      if (list.length === 0) return;
+      const fromUrl = getInitialProblemFromUrl();
+      const matched = fromUrl && list.some((p) => p.id === fromUrl) ? fromUrl : list[0].id;
+      setSelectedId(matched);
+      updateUrlProblem(matched);
+    });
+  }, [loadCatalog]);
+
+  // Handle browser back/forward
+  useEffect(() => {
+    const onPopState = () => {
+      const fromUrl = getInitialProblemFromUrl();
+      if (fromUrl) setSelectedId(fromUrl);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Load selected problem details, auto-scaffolded solution, and last result
+  useEffect(() => {
+    if (!selectedId) return;
+    let cancelled = false;
+
+    abortRef.current?.abort();
+    setLiveState(null);
+    setGradeError(null);
+    setConfirmReset(false);
+    setInspectCaseNum(null);
+    setWorkspaceLoading(true);
+    updateUrlProblem(selectedId);
+
+    Promise.all([
+      fetchProblemDetail(selectedId),
+      fetchSolution(selectedId),
+      fetchLastResult(selectedId),
+    ])
+      .then(([det, sol, lastRes]) => {
+        if (cancelled) return;
+        setDetail(det);
+        setSolution(sol);
+        setEditorCode(sol.content);
+        setDirty(false);
+        setGradeResult(lastRes);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setGradeError(err instanceof Error ? err.message : 'Failed to load problem workspace');
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setWorkspaceLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedId]);
+
+  // Automatic disk refresh in Local Sync mode (every 2.5s when visible)
+  useEffect(() => {
+    if (!selectedId || mode !== 'local') return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      fetchSolution(selectedId)
+        .then((sol) => {
+          setSolution((prev) => {
+            if (!prev || prev.mtimeMs !== sol.mtimeMs || prev.content !== sol.content) {
+              setEditorCode(sol.content);
+              setDirty(false);
+              return sol;
+            }
+            return prev;
+          });
+        })
+        .catch(() => {
+          // ignore transient poll errors
+        });
+    }, 2500);
+    return () => window.clearInterval(timer);
+  }, [selectedId, mode]);
+
+  const handleSelectProblem = (id: string) => {
+    if (id === selectedId) return;
+    setSelectedId(id);
+  };
+
+  const handleManualRefreshDisk = async () => {
+    if (!selectedId) return;
+    try {
+      const sol = await fetchSolution(selectedId);
+      setSolution(sol);
+      setEditorCode(sol.content);
+      setDirty(false);
+    } catch (err) {
+      setGradeError(err instanceof Error ? err.message : 'Failed to reload local file');
+    }
+  };
+
+  const handleCopyPath = async () => {
+    if (!solution) return;
+    try {
+      await navigator.clipboard.writeText(solution.relativePath);
+      setCopiedPath(true);
+      window.setTimeout(() => setCopiedPath(false), 1800);
+    } catch {
+      // clipboard fallback ignored in non-secure contexts
+    }
+  };
+
+  const handleSaveEditor = async () => {
+    if (!selectedId || !solution) return;
+    setSaving(true);
+    try {
+      const updated = await saveSolution(selectedId, editorCode, solution.filename);
+      setSolution(updated);
+      setDirty(false);
+      setSavedToast(true);
+      window.setTimeout(() => setSavedToast(false), 1600);
+    } catch (err) {
+      setGradeError(err instanceof Error ? err.message : 'Failed to save solution');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleResetStarter = async () => {
+    if (!selectedId) return;
+    try {
+      const reset = await resetSolution(selectedId);
+      setSolution(reset);
+      setEditorCode(reset.content);
+      setDirty(false);
+      setConfirmReset(false);
+    } catch (err) {
+      setGradeError(err instanceof Error ? err.message : 'Failed to reset starter template');
+    }
+  };
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setEditorCode(reader.result);
+        setDirty(true);
+        setMode('web');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleGrade = useCallback(async () => {
+    if (!selectedId || !detail || liveState) return;
+
+    if (mode === 'web' && editorCode.trim().length === 0) {
+      setGradeError('Source code cannot be empty. Write or upload C++ code before grading.');
+      return;
+    }
+
+    setGradeError(null);
+    setConfirmReset(false);
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    setLiveState({
+      phase: 'compiling',
+      totalCases: detail.testcaseCount,
+      compileTimeMs: null,
+      completedCases: [],
+    });
+
+    try {
+      const finalResult = await streamGrade(
+        selectedId,
+        {
+          source: mode,
+          code: mode === 'web' ? editorCode : undefined,
+          filename: solution?.filename,
+        },
+        (evt) => {
+          if (evt.type === 'compiling') {
+            setLiveState({
+              phase: 'compiling',
+              totalCases: evt.totalCases,
+              compileTimeMs: null,
+              completedCases: [],
+            });
+          } else if (evt.type === 'compiled') {
+            setLiveState((prev) => ({
+              phase: 'running',
+              totalCases: evt.totalCases,
+              compileTimeMs: evt.compileTimeMs,
+              completedCases: prev?.completedCases ?? [],
+            }));
+          } else if (evt.type === 'case') {
+            setLiveState((prev) => ({
+              phase: 'running',
+              totalCases: evt.totalCases,
+              compileTimeMs: prev?.compileTimeMs ?? null,
+              completedCases: [...(prev?.completedCases ?? []), evt.result],
+            }));
+          } else if (evt.type === 'compile_error' || evt.type === 'done') {
+            setGradeResult(evt.result);
+          }
+        },
+        controller.signal
+      );
+
+      if (finalResult) {
+        setGradeResult(finalResult);
+        setDirty(false);
+        // Sync updated solve status in sidebar & refresh local solution snapshot
+        const [updatedList, refreshedSol] = await Promise.all([
+          fetchProblems(),
+          fetchSolution(selectedId),
+        ]);
+        setProblems(updatedList.problems);
+        setSolvedCount(updatedList.solvedCount);
+        setSolution(refreshedSol);
+        if (mode === 'local') {
+          setEditorCode(refreshedSol.content);
+        }
+      }
+    } catch (err) {
+      if ((err as Error).name !== 'AbortError') {
+        setGradeError(err instanceof Error ? err.message : 'Grading failed');
+      }
+    } finally {
+      setLiveState(null);
+      abortRef.current = null;
+    }
+  }, [selectedId, detail, liveState, mode, editorCode, solution?.filename]);
+
+  // Global Cmd/Ctrl + Enter shortcut for grading
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !inspectCaseNum && !statementOpen) {
+        e.preventDefault();
+        handleGrade();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleGrade, inspectCaseNum, statementOpen]);
+
+  const errorLineHighlight =
+    gradeResult && !gradeResult.compiled && gradeResult.compileError?.line
+      ? gradeResult.compileError.line
+      : null;
+
+  return (
+    <div className="flex h-screen w-screen overflow-hidden bg-[#141415] text-[#ededed]">
+      <ProblemSidebar
+        problems={problems}
+        selectedId={selectedId}
+        onSelect={handleSelectProblem}
+        solvedCount={solvedCount}
+        totalCount={problems.length}
+        mobileOpen={mobileMenuOpen}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+      />
+
+      {/* Main Workspace */}
+      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        {/* Top Problem Header Bar */}
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-b border-[#ededed]/[0.08] bg-[#141415] px-5 py-4 lg:px-7">
+          <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open problem catalog"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] text-[#d4d4d8] transition-colors hover:bg-[#232325] lg:hidden"
+            >
+              <Menu className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+
+            <div className="min-w-0">
+              {detail ? (
+                <>
+                  <h1 className="truncate text-[20px] font-medium tracking-[-0.015em] text-[#ededed]">
+                    {detail.title}
+                  </h1>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#85858b]">
+                    <span className="font-mono text-[#a1a1a6]">{detail.code}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{detail.tag}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">{detail.testcaseCount} testcases</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">
+                      {detail.timeLimitSec.toFixed(1)}s / {detail.memoryLimitMb} MB
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatArchetype(detail.archetype)}</span>
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-1.5">
+                  <div className="h-6 w-48 rounded bg-[#232325]" />
+                  <div className="h-3.5 w-72 rounded bg-[#19191b]" />
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Problem resource actions */}
+          {detail && (
+            <div className="flex shrink-0 items-center gap-2">
+              {detail.hasStatement && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setStatementOpen(true)}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#ededed]/[0.1] bg-[#19191b] px-3.5 text-[13px] font-medium text-[#ededed] transition-colors hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 whitespace-nowrap shrink-0"
+                  >
+                    <FileText className="h-4 w-4 text-[#a1a1a6]" strokeWidth={1.5} />
+                    <span>View statement</span>
+                  </button>
+                  <a
+                    href={`/api/problems/${encodeURIComponent(detail.id)}/statement`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open statement PDF in new tab"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-transparent px-3 text-[13px] text-[#a1a1a6] transition-colors hover:bg-[#19191b] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 whitespace-nowrap shrink-0"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span className="hidden sm:inline">Open PDF</span>
+                  </a>
+                </>
+              )}
+
+              {detail.hasAttachmentZip && (
+                <a
+                  href={`/api/problems/${encodeURIComponent(detail.id)}/attachment`}
+                  download
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-transparent px-3 text-[13px] text-[#a1a1a6] transition-colors hover:bg-[#19191b] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 whitespace-nowrap shrink-0"
+                >
+                  <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <span className="hidden md:inline">Starter .zip</span>
+                </a>
+              )}
+            </div>
+          )}
+        </header>
+
+        {/* Workspace body */}
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4 lg:px-7 lg:py-5">
+          {catalogError ? (
+            <div className="rounded-xl border border-[#e5484d]/30 bg-[#e5484d]/[0.08] p-5 text-[14px] text-[#f3b0b2]">
+              {catalogError}
+            </div>
+          ) : catalogLoading || !detail ? (
+            <div className="flex flex-1 items-center justify-center text-[13px] text-[#85858b]">
+              Loading problem catalog...
+            </div>
+          ) : (
+            <>
+              {/* Cafe Grader Verdict Bar */}
+              <VerdictBar
+                testcaseNumbers={detail.testcaseNumbers}
+                result={gradeResult}
+                liveState={liveState}
+                errorMessage={gradeError}
+                onSelectCase={(caseNum) => setInspectCaseNum(caseNum)}
+              />
+
+              {/* Dual-Mode Submission Panel */}
+              <section
+                aria-label="Solution workspace"
+                className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-[#ededed]/[0.08] bg-[#19191b]"
+              >
+                {/* Submission Mode Bar + Actions */}
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ededed]/[0.08] px-4 py-3">
+                  {/* Segmented Mode Switch */}
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div
+                      role="tablist"
+                      aria-label="Submission source mode"
+                      className="inline-flex rounded-lg bg-[#141415] p-1"
+                    >
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={mode === 'local'}
+                        onClick={() => setMode('local')}
+                        className={`inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium transition-colors whitespace-nowrap ${
+                          mode === 'local'
+                            ? 'bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                            : 'text-[#85858b] hover:text-[#ededed]'
+                        }`}
+                      >
+                        <FolderSync className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Local sync</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={mode === 'web'}
+                        onClick={() => setMode('web')}
+                        className={`inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium transition-colors whitespace-nowrap ${
+                          mode === 'web'
+                            ? 'bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                            : 'text-[#85858b] hover:text-[#ededed]'
+                        }`}
+                      >
+                        <Code2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Web editor</span>
+                      </button>
+                    </div>
+
+                    {/* Synced relative path + Copy button */}
+                    {solution && (
+                      <div className="flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1a6]">
+                        <span className="truncate max-w-[260px] sm:max-w-[360px]">
+                          {solution.relativePath}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleCopyPath}
+                          aria-label="Copy solution path"
+                          className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed] whitespace-nowrap"
+                        >
+                          {copiedPath ? (
+                            <>
+                              <Check className="h-3 w-3 text-[#4cc38a]" strokeWidth={2} />
+                              <span className="text-[#4cc38a]">Copied</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" strokeWidth={1.5} />
+                              <span>Copy path</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right toolbar actions + Primary Grade CTA */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {mode === 'local' ? (
+                      <button
+                        type="button"
+                        onClick={handleManualRefreshDisk}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] font-medium text-[#d4d4d8] transition-colors hover:bg-[#2b2b2e] hover:text-[#ededed] whitespace-nowrap shrink-0"
+                      >
+                        <RefreshCw className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+                        <span>Reload disk</span>
+                      </button>
+                    ) : (
+                      <>
+                        <input
+                          ref={fileInputRef}
+                          type="file"
+                          accept=".h,.hpp,.cpp,.cc,.c,.txt"
+                          onChange={handleFileUpload}
+                          className="hidden"
+                          aria-label="Upload C++ source file"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] font-medium text-[#d4d4d8] transition-colors hover:bg-[#2b2b2e] hover:text-[#ededed] whitespace-nowrap shrink-0"
+                        >
+                          <Upload className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+                          <span>Upload</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleSaveEditor}
+                          disabled={saving || !dirty}
+                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] font-medium text-[#d4d4d8] transition-colors hover:bg-[#2b2b2e] hover:text-[#ededed] disabled:opacity-45 whitespace-nowrap shrink-0"
+                        >
+                          {savedToast ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={2} />
+                              <span className="text-[#4cc38a]">Saved</span>
+                            </>
+                          ) : (
+                            <>
+                              <Save className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+                              <span>{dirty ? 'Save*' : 'Saved'}</span>
+                            </>
+                          )}
+                        </button>
+
+                        {confirmReset ? (
+                          <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#e5484d]/30 bg-[#e5484d]/10 px-2.5 py-1 text-[12px]">
+                            <span className="text-[#f3b0b2]">Reset file?</span>
+                            <button
+                              type="button"
+                              onClick={handleResetStarter}
+                              className="rounded bg-[#e5484d] px-2 py-0.5 font-medium text-white hover:bg-[#d63e43]"
+                            >
+                              Confirm
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmReset(false)}
+                              className="px-1 text-[#a1a1a6] hover:text-[#ededed]"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmReset(true)}
+                            aria-label="Reset to starter code"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-transparent px-3 text-[12px] text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed] whitespace-nowrap shrink-0"
+                          >
+                            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            <span className="hidden sm:inline">Reset</span>
+                          </button>
+                        )}
+                      </>
+                    )}
+
+                    {/* Primary Grade Action */}
+                    <button
+                      type="button"
+                      onClick={handleGrade}
+                      disabled={Boolean(liveState) || workspaceLoading}
+                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#ededed] px-4 text-[13px] font-medium text-[#0f0f10] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-colors hover:bg-white active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4cc38a] whitespace-nowrap shrink-0"
+                    >
+                      <Play className="h-3.5 w-3.5 fill-current" strokeWidth={1.5} />
+                      <span>
+                        {liveState
+                          ? 'Grading...'
+                          : mode === 'local'
+                            ? 'Grade local solution'
+                            : 'Submit from browser'}
+                      </span>
+                      <kbd className="hidden rounded bg-[#0f0f10]/12 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#0f0f10]/70 sm:inline">
+                        ⌘↵
+                      </kbd>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Sub-bar context info */}
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ededed]/[0.06] bg-[#141415] px-4 py-2 text-[12px] text-[#85858b]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {mode === 'local' ? (
+                      <span>
+                        Auto-synced with disk every 2.5s · Edit{' '}
+                        <code className="text-[#a1a1a6]">{solution?.relativePath}</code> in your IDE
+                      </span>
+                    ) : (
+                      <span>
+                        Submitting writes directly to{' '}
+                        <code className="text-[#a1a1a6]">{solution?.relativePath}</code> and compiles
+                        with <code className="text-[#a1a1a6]">g++ -std=c++17 -O3</code>
+                      </span>
+                    )}
+                    {detail.archetype === 'STUDENT_HEADER' && detail.headerAliases.length > 1 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-mono text-[11px] text-[#85858b]">
+                          Aliased as {detail.headerAliases.join(', ')}
+                        </span>
+                      </>
+                    )}
+                  </div>
+
+                  {mode === 'local' && (
+                    <button
+                      type="button"
+                      onClick={() => setMode('web')}
+                      className="text-[12px] text-[#a1a1a6] transition-colors hover:text-[#ededed]"
+                    >
+                      Edit in browser
+                    </button>
+                  )}
+                </div>
+
+                {/* Code Preview / Interactive Editor */}
+                {workspaceLoading ? (
+                  <div className="flex flex-1 items-center justify-center bg-[#141415] text-[13px] text-[#85858b]">
+                    Scaffolding workspace...
+                  </div>
+                ) : mode === 'local' ? (
+                  <CppCodePreview
+                    code={solution?.content ?? ''}
+                    highlightLine={errorLineHighlight}
+                  />
+                ) : (
+                  <CppCodeEditor
+                    value={editorCode}
+                    onChange={(next) => {
+                      setEditorCode(next);
+                      setDirty(true);
+                    }}
+                    onSubmitShortcut={handleGrade}
+                    highlightLine={errorLineHighlight}
+                    ariaLabel={`C++ code editor for ${detail.code}`}
+                  />
+                )}
+              </section>
+            </>
+          )}
+        </div>
+      </main>
+
+      {/* Modals */}
+      {detail && (
+        <>
+          <TestcaseDiffModal
+            problemId={detail.id}
+            caseNum={inspectCaseNum}
+            allCases={gradeResult?.cases ?? []}
+            timeLimitSec={detail.timeLimitSec}
+            onSelectCase={(num) => setInspectCaseNum(num)}
+            onClose={() => setInspectCaseNum(null)}
+          />
+          <StatementModal
+            problemId={detail.id}
+            title={detail.title}
+            open={statementOpen}
+            onClose={() => setStatementOpen(false)}
+          />
+        </>
+      )}
+    </div>
+  );
+}
+
+export default App;

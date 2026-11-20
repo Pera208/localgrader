@@ -1,0 +1,317 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import express from 'express';
+import { createServer as createViteServer } from 'vite';
+import { ProblemRegistry } from './server/registry';
+import { LocalStateStore } from './server/state';
+import { gradeProblem } from './server/grader';
+import { computeSideBySideDiff } from './server/normalize';
+import type { DiffResponse, ProblemSummary } from './src/types/grader';
+
+const WORKSPACE_ROOT = process.cwd();
+const PROBLEMS_ROOT = path.join(WORKSPACE_ROOT, 'problems');
+const PORT = Number(process.env.PORT || 3000);
+const IS_PROD = process.env.NODE_ENV === 'production';
+
+const registry = new ProblemRegistry(PROBLEMS_ROOT);
+const store = new LocalStateStore(WORKSPACE_ROOT);
+
+const MAX_INPUT_PREVIEW_BYTES = 128 * 1024;
+
+export function createApp() {
+  const app = express();
+  app.use(express.json({ limit: '4mb' }));
+
+  // 5.1 Problem Management
+  app.get('/api/problems', (_req, res) => {
+    const summaries: ProblemSummary[] = registry.getAll().map((entry) => {
+      const persisted = store.getProblemState(entry.id);
+      return {
+        id: entry.id,
+        code: entry.code,
+        title: entry.title,
+        group: entry.group,
+        groupIndex: entry.groupIndex,
+        tag: entry.tag,
+        archetype: entry.archetype,
+        testcaseCount: entry.testcaseCount,
+        hasStatement: entry.hasStatement,
+        hasAttachmentZip: entry.hasAttachmentZip,
+        timeLimitSec: entry.timeLimitSec,
+        memoryLimitMb: entry.memoryLimitMb,
+        starterFilename: entry.starterFilename,
+        status: persisted?.status ?? 'unsolved',
+        bestScore: persisted?.bestScore ?? null,
+        lastScore: persisted?.lastScore ?? null,
+        lastVerdictString: persisted?.lastVerdictString ?? null,
+        lastTotalTimeMs: persisted?.lastTotalTimeMs ?? null,
+        lastGradedAt: persisted?.lastGradedAt ?? null,
+      };
+    });
+
+    res.json({
+      total: summaries.length,
+      solvedCount: summaries.filter((p) => p.status === 'solved').length,
+      attemptedCount: summaries.filter((p) => p.status === 'attempted').length,
+      problems: summaries,
+    });
+  });
+
+  app.get('/api/problems/:id', (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const persisted = store.getProblemState(entry.id);
+    res.json(
+      registry.toDetail(entry, {
+        status: persisted?.status ?? 'unsolved',
+        bestScore: persisted?.bestScore ?? null,
+        lastScore: persisted?.lastScore ?? null,
+        lastVerdictString: persisted?.lastVerdictString ?? null,
+        lastTotalTimeMs: persisted?.lastTotalTimeMs ?? null,
+        lastGradedAt: persisted?.lastGradedAt ?? null,
+      })
+    );
+  });
+
+  app.get('/api/problems/:id/statement', (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const pdfPath = path.join(entry.problemDir, 'statement.pdf');
+    if (!fs.existsSync(pdfPath)) {
+      res.status(404).json({ error: 'Statement PDF not found' });
+      return;
+    }
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${entry.code}_statement.pdf"`);
+    fs.createReadStream(pdfPath).pipe(res);
+  });
+
+  app.get('/api/problems/:id/attachment', (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const zipPath = path.join(entry.problemDir, 'attachment.zip');
+    if (!fs.existsSync(zipPath)) {
+      res.status(404).json({ error: 'Attachment archive not available for this problem' });
+      return;
+    }
+    res.setHeader('Content-Type', 'application/zip');
+    res.setHeader('Content-Disposition', `attachment; filename="${entry.code}_starter.zip"`);
+    fs.createReadStream(zipPath).pipe(res);
+  });
+
+  // 5.2 Solutions & Auto-Scaffolding
+  app.get('/api/solutions/:id', (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const sol = store.ensureSolutionScaffolded(entry);
+    res.json(sol);
+  });
+
+  app.post('/api/solutions/:id', (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const { code, filename } = req.body as { code?: unknown; filename?: unknown };
+    if (typeof code !== 'string') {
+      res.status(400).json({ error: 'Request body must include string field "code"' });
+      return;
+    }
+    const sol = store.writeSolution(
+      entry,
+      code,
+      typeof filename === 'string' && filename.trim() ? filename.trim() : undefined
+    );
+    res.json(sol);
+  });
+
+  app.post('/api/solutions/:id/reset', (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const sol = store.resetSolution(entry);
+    res.json(sol);
+  });
+
+  // Last grade result lookup
+  app.get('/api/results/:id', (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const persisted = store.getProblemState(entry.id);
+    res.json({ result: persisted?.lastResult ?? null });
+  });
+
+  // 5.3 Grading (JSON)
+  app.post('/api/grade/:id', async (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const { source = 'local', code, filename } = req.body as {
+      source?: 'local' | 'web';
+      code?: string;
+      filename?: string;
+    };
+
+    if (source === 'web' && (typeof code !== 'string' || code.trim().length === 0)) {
+      res.status(400).json({ error: 'Source code cannot be empty for web submission' });
+      return;
+    }
+
+    try {
+      const result = await gradeProblem(WORKSPACE_ROOT, entry, store, {
+        source,
+        code,
+        filename,
+      });
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Grading failed unexpectedly',
+      });
+    }
+  });
+
+  // 5.3 Grading (SSE live stream for real-time Cafe Grader verdict updates)
+  app.post('/api/grade/:id/stream', async (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+    const { source = 'local', code, filename } = req.body as {
+      source?: 'local' | 'web';
+      code?: string;
+      filename?: string;
+    };
+
+    if (source === 'web' && (typeof code !== 'string' || code.trim().length === 0)) {
+      res.status(400).json({ error: 'Source code cannot be empty for web submission' });
+      return;
+    }
+
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    const sendEvent = (payload: unknown) => {
+      if (!res.writableEnded) {
+        res.write(`data: ${JSON.stringify(payload)}\n\n`);
+      }
+    };
+
+    try {
+      await gradeProblem(WORKSPACE_ROOT, entry, store, {
+        source,
+        code,
+        filename,
+        onEvent: sendEvent,
+      });
+    } catch (err) {
+      sendEvent({
+        type: 'error',
+        message: err instanceof Error ? err.message : 'Grading failed unexpectedly',
+      });
+    } finally {
+      if (!res.writableEnded) {
+        res.end();
+      }
+    }
+  });
+
+  // 5.3 Testcase Diff Details
+  app.get('/api/diff/:id/:case_num', (req, res) => {
+    const entry = registry.get(req.params.id);
+    if (!entry) {
+      res.status(404).json({ error: `Problem '${req.params.id}' not found` });
+      return;
+    }
+
+    const caseNum = path.basename(req.params.case_num);
+    if (!entry.testcaseNumbers.includes(caseNum)) {
+      res.status(404).json({ error: `Testcase '${caseNum}' not found` });
+      return;
+    }
+
+    const inPath = path.join(entry.problemDir, 'testcases', `${caseNum}.in`);
+    const solPath = path.join(entry.problemDir, 'testcases', `${caseNum}.sol`);
+
+    const inBuf = fs.readFileSync(inPath);
+    const inputTruncated = inBuf.byteLength > MAX_INPUT_PREVIEW_BYTES;
+    const input = inBuf.subarray(0, MAX_INPUT_PREVIEW_BYTES).toString('utf-8');
+
+    const expected = fs.readFileSync(solPath, 'utf-8');
+    const actual = store.readCaseOutput(entry.id, caseNum) ?? '';
+    const diff = computeSideBySideDiff(expected, actual, 400);
+    const caseResult = store.getLastCaseResult(entry.id, caseNum);
+
+    const payload: DiffResponse = {
+      problemId: entry.id,
+      caseNum,
+      input,
+      inputTruncated,
+      expected,
+      actual,
+      expectedNormalized: diff.expectedNormalized,
+      actualNormalized: diff.actualNormalized,
+      lines: diff.lines,
+      totalLines: diff.totalLines,
+      truncated: diff.truncated,
+      mismatchCount: diff.mismatchCount,
+      caseResult,
+    };
+
+    res.json(payload);
+  });
+
+  return app;
+}
+
+async function startServer() {
+  const app = createApp();
+
+  if (!IS_PROD) {
+    const vite = await createViteServer({
+      server: {
+        middlewareMode: true,
+        hmr: false,
+      },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distDir = path.join(WORKSPACE_ROOT, 'dist');
+    app.use(express.static(distDir));
+    app.get('/{*splat}', (_req, res) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`CEDT Local Grader running at http://localhost:${PORT} (${registry.getAll().length} problems loaded)`);
+  });
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  startServer();
+}

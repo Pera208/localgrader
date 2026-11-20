@@ -2,3 +2,8 @@
 __MACOSX/
 *.swp
 *~
+node_modules/
+dist/
+.build/
+.playwright-cli/
+solutions/.grader_state.json
