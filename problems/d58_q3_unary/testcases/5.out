@@ -75,4 +75,26 @@ Size = 73 unary_count = 24
 Size = 74 unary_count = 23
 Size = 75 unary_count = 24
 Size = 76 unary_count = 23
-Size = 77 una
+Size = 77 unary_count = 22
+Size = 78 unary_count = 21
+Size = 79 unary_count = 22
+Size = 80 unary_count = 21
+Size = 81 unary_count = 20
+Size = 82 unary_count = 21
+Size = 83 unary_count = 20
+Size = 84 unary_count = 21
+Size = 85 unary_count = 22
+Size = 86 unary_count = 23
+Size = 87 unary_count = 24
+Size = 88 unary_count = 25
+Size = 89 unary_count = 26
+Size = 90 unary_count = 27
+Size = 91 unary_count = 28
+Size = 92 unary_count = 29
+Size = 93 unary_count = 30
+Size = 94 unary_count = 31
+Size = 95 unary_count = 32
+Size = 96 unary_count = 33
+Size = 97 unary_count = 34
+Size = 98 unary_count = 35
+Size = 99 unary_count = 36

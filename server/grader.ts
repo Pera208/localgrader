@@ -57,7 +57,7 @@ function runCommandWithTimeout(
     }, timeoutMs);
 
     child.stdout.on('data', (chunk: Buffer) => {
-      if (stdout.length < 4 * 1024 * 1024) stdout += chunk.toString('utf-8');
+      if (stdout.length < 24 * 1024 * 1024) stdout += chunk.toString('utf-8');
     });
     child.stderr.on('data', (chunk: Buffer) => {
       if (stderr.length < 1 * 1024 * 1024) stderr += chunk.toString('utf-8');

@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 
-MAX_STDOUT_BYTES = 8 * 1024 * 1024
+MAX_STDOUT_BYTES = 16 * 1024 * 1024
 MAX_STDERR_BYTES = 64 * 1024
 
 
