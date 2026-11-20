@@ -122,8 +122,9 @@ The backend inspects problem structure to assign one of three archetypes:
 ### 6.1 Layout: Persistent Sidebar + Main Workspace
 To avoid navigating in and out of different pages, the web app uses a **single-page layout with a persistent problem sidebar**:
 
-* **Theme**:
+* **Design System & Theme**:
   - Use dark mode.
+  - **Design Execution Workflow**: Use the `ui-ux-pro-max` skill (located in `.agents/skills/ui-ux-pro-max/`) as the foundation for component hierarchy, accessible contrasts, typography, and layout structure. Afterwards, execute the `unslop` skill (located in `.agents/skills/unslop/`) to audit and refine the interface—eliminating generic AI tropes (such as unnecessary purple gradients, glowing borders, or emoji icons) to ensure a disciplined, tactile, professional developer tool aesthetic.
 * **Left Sidebar (Persistent Problem Catalog)**:
   - Displays all 37 problems grouped into 4 collapsible sections:
     1. **11 Nov** (Lists, SplitList, Zuma, Playlist, Shift, List Merge)

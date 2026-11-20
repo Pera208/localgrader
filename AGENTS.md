@@ -11,7 +11,7 @@ Refer to [`SPEC.md`](SPEC.md) for detailed UI/API specifications and problem arc
 * **Frontend**: Next.js (React, Tailwind CSS)
 * **Backend**: Python 3.10+ (FastAPI, Uvicorn)
 * **Compiler & Sandbox**: `g++ -std=c++17 -O3` on Linux
-* **Design Guidelines**: Use dark mode. Refer to the installed `unslop` skill in `.agents/skills/unslop/` for clean, high-craft UI principles.
+* **Design Guidelines**: Use dark mode. Build the UI using the `ui-ux-pro-max` skill in `.agents/skills/ui-ux-pro-max/` as the foundational design system, then run `unslop` in `.agents/skills/unslop/` as a finishing pass to eliminate AI slop and ensure clean, high-craft aesthetics.
 
 ### Directory Layout
 * `backend/` — FastAPI application (grading engine, compiler, runner, testcase evaluator)
