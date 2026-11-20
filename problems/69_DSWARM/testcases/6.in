@@ -1,0 +1,13 @@
+12 20
+11 17 13 18 11 13 12 15 16 20 10 12
+bnd 0 18
+pop
+ins 4 20
+ins 2 12
+sz
+print
+ins 0 11
+ins 10 14
+acc 11
+print
+q

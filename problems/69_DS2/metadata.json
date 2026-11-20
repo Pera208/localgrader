@@ -1,0 +1,132 @@
+{
+  "problem_id": "191",
+  "code": "69_DS2",
+  "title": "The Grand Hotel",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 20,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 61,
+      "output_len": 34,
+      "weight": 1
+    },
+    {
+      "num": "2",
+      "input_len": 78,
+      "output_len": 40,
+      "weight": 1
+    },
+    {
+      "num": "3",
+      "input_len": 53,
+      "output_len": 27,
+      "weight": 1
+    },
+    {
+      "num": "4",
+      "input_len": 74,
+      "output_len": 31,
+      "weight": 1
+    },
+    {
+      "num": "5",
+      "input_len": 154,
+      "output_len": 86,
+      "weight": 1
+    },
+    {
+      "num": "6",
+      "input_len": 232,
+      "output_len": 146,
+      "weight": 1
+    },
+    {
+      "num": "7",
+      "input_len": 183,
+      "output_len": 105,
+      "weight": 1
+    },
+    {
+      "num": "8",
+      "input_len": 187,
+      "output_len": 119,
+      "weight": 1
+    },
+    {
+      "num": "9",
+      "input_len": 239,
+      "output_len": 146,
+      "weight": 1
+    },
+    {
+      "num": "10",
+      "input_len": 234,
+      "output_len": 148,
+      "weight": 1
+    },
+    {
+      "num": "11",
+      "input_len": 153,
+      "output_len": 94,
+      "weight": 1
+    },
+    {
+      "num": "12",
+      "input_len": 232,
+      "output_len": 143,
+      "weight": 1
+    },
+    {
+      "num": "13",
+      "input_len": 806,
+      "output_len": 508,
+      "weight": 1
+    },
+    {
+      "num": "14",
+      "input_len": 263,
+      "output_len": 162,
+      "weight": 1
+    },
+    {
+      "num": "15",
+      "input_len": 1073,
+      "output_len": 717,
+      "weight": 1
+    },
+    {
+      "num": "16",
+      "input_len": 830,
+      "output_len": 513,
+      "weight": 1
+    },
+    {
+      "num": "17",
+      "input_len": 2002,
+      "output_len": 1499,
+      "weight": 1
+    },
+    {
+      "num": "18",
+      "input_len": 2157,
+      "output_len": 1666,
+      "weight": 1
+    },
+    {
+      "num": "19",
+      "input_len": 1723,
+      "output_len": 1277,
+      "weight": 1
+    },
+    {
+      "num": "20",
+      "input_len": 1520,
+      "output_len": 1086,
+      "weight": 1
+    }
+  ]
+}

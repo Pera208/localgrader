@@ -1,0 +1,18 @@
+0 0
+f A B
+i A 5
+i A -5
+s A
+f A A
+s A
+i B 6
+i B -4
+i B 5
+i B 1
+i B 7
+i B 3
+i B -1
+i B -8
+f A B
+s A
+q

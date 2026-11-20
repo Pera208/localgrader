@@ -31,6 +31,7 @@ const GROUP_ORDER = [
   '12 Nov',
   'DataAlgo (Midterms & Graphs)',
   '18 Nov & 19 Nov',
+  'Mock Exam (20 Nov)',
 ];
 
 const SINGLE_FILE_STARTERS: Record<string, string> = {
@@ -321,7 +322,12 @@ export class ProblemRegistry {
   }
 
   get(id: string): CatalogEntry | undefined {
-    return this.entries.get(id);
+    if (this.entries.has(id)) return this.entries.get(id);
+    const lower = id.toLowerCase();
+    for (const [key, value] of this.entries.entries()) {
+      if (key.toLowerCase() === lower) return value;
+    }
+    return undefined;
   }
 
   toDetail(entry: CatalogEntry, statusInfo?: Partial<ProblemDetail>): ProblemDetail {

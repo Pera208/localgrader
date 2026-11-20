@@ -1,0 +1,76 @@
+{
+  "problem_id": "192",
+  "code": "69_DSWARM",
+  "title": "Filtered.",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "filter_vector.h",
+    "main.cpp",
+    "student.h"
+  ],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 61,
+      "output_len": 94,
+      "weight": 1
+    },
+    {
+      "num": "2",
+      "input_len": 83,
+      "output_len": 122,
+      "weight": 1
+    },
+    {
+      "num": "3",
+      "input_len": 91,
+      "output_len": 89,
+      "weight": 1
+    },
+    {
+      "num": "4",
+      "input_len": 102,
+      "output_len": 196,
+      "weight": 1
+    },
+    {
+      "num": "5",
+      "input_len": 127,
+      "output_len": 69,
+      "weight": 1
+    },
+    {
+      "num": "6",
+      "input_len": 116,
+      "output_len": 193,
+      "weight": 1
+    },
+    {
+      "num": "7",
+      "input_len": 159,
+      "output_len": 275,
+      "weight": 1
+    },
+    {
+      "num": "8",
+      "input_len": 198,
+      "output_len": 342,
+      "weight": 1
+    },
+    {
+      "num": "9",
+      "input_len": 189,
+      "output_len": 408,
+      "weight": 1
+    },
+    {
+      "num": "10",
+      "input_len": 342,
+      "output_len": 1005,
+      "weight": 1
+    }
+  ]
+}

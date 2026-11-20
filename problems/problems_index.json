@@ -2886,5 +2886,631 @@
     ],
     "category_section": "18 Nov & 19 Nov",
     "category_tag": "19 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "192",
+    "code": "69_DSWARM",
+    "title": "Filtered.",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "filter_vector.h",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 61,
+        "output_len": 94,
+        "weight": 1
+      },
+      {
+        "num": "2",
+        "input_len": 83,
+        "output_len": 122,
+        "weight": 1
+      },
+      {
+        "num": "3",
+        "input_len": 91,
+        "output_len": 89,
+        "weight": 1
+      },
+      {
+        "num": "4",
+        "input_len": 102,
+        "output_len": 196,
+        "weight": 1
+      },
+      {
+        "num": "5",
+        "input_len": 127,
+        "output_len": 69,
+        "weight": 1
+      },
+      {
+        "num": "6",
+        "input_len": 116,
+        "output_len": 193,
+        "weight": 1
+      },
+      {
+        "num": "7",
+        "input_len": 159,
+        "output_len": 275,
+        "weight": 1
+      },
+      {
+        "num": "8",
+        "input_len": 198,
+        "output_len": 342,
+        "weight": 1
+      },
+      {
+        "num": "9",
+        "input_len": 189,
+        "output_len": 408,
+        "weight": 1
+      },
+      {
+        "num": "10",
+        "input_len": 342,
+        "output_len": 1005,
+        "weight": 1
+      }
+    ],
+    "category_section": "Mock Exam (20 Nov)",
+    "category_tag": "Mock Exam · DataAlgo"
+  },
+  {
+    "problem_id": "186",
+    "code": "69_DS1",
+    "title": "Flatten Tree",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "map_bst.h",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 5,
+        "output_len": 2,
+        "weight": 1
+      },
+      {
+        "num": "2",
+        "input_len": 13,
+        "output_len": 11,
+        "weight": 1
+      },
+      {
+        "num": "3",
+        "input_len": 6,
+        "output_len": 6,
+        "weight": 1
+      },
+      {
+        "num": "4",
+        "input_len": 7,
+        "output_len": 7,
+        "weight": 1
+      },
+      {
+        "num": "5",
+        "input_len": 183,
+        "output_len": 180,
+        "weight": 1
+      },
+      {
+        "num": "6",
+        "input_len": 19,
+        "output_len": 33,
+        "weight": 1
+      },
+      {
+        "num": "7",
+        "input_len": 30,
+        "output_len": 268,
+        "weight": 1
+      },
+      {
+        "num": "8",
+        "input_len": 67,
+        "output_len": 131102,
+        "weight": 1
+      },
+      {
+        "num": "9",
+        "input_len": 67,
+        "output_len": 131102,
+        "weight": 1
+      },
+      {
+        "num": "10",
+        "input_len": 67,
+        "output_len": 131102,
+        "weight": 1
+      },
+      {
+        "num": "11",
+        "input_len": 404,
+        "output_len": 400,
+        "weight": 1
+      },
+      {
+        "num": "12",
+        "input_len": 10235,
+        "output_len": 10230,
+        "weight": 1
+      },
+      {
+        "num": "13",
+        "input_len": 78,
+        "output_len": 131111,
+        "weight": 1
+      },
+      {
+        "num": "14",
+        "input_len": 69,
+        "output_len": 131102,
+        "weight": 1
+      },
+      {
+        "num": "15",
+        "input_len": 1284,
+        "output_len": 132094,
+        "weight": 1
+      },
+      {
+        "num": "16",
+        "input_len": 10245,
+        "output_len": 139262,
+        "weight": 1
+      },
+      {
+        "num": "17",
+        "input_len": 382104,
+        "output_len": 382100,
+        "weight": 1
+      },
+      {
+        "num": "18",
+        "input_len": 382110,
+        "output_len": 382104,
+        "weight": 1
+      },
+      {
+        "num": "19",
+        "input_len": 655356,
+        "output_len": 655350,
+        "weight": 1
+      },
+      {
+        "num": "20",
+        "input_len": 200006,
+        "output_len": 291070,
+        "weight": 1
+      }
+    ],
+    "category_section": "Mock Exam (20 Nov)",
+    "category_tag": "Mock Exam · DataAlgo"
+  },
+  {
+    "problem_id": "191",
+    "code": "69_DS2",
+    "title": "The Grand Hotel",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 61,
+        "output_len": 34,
+        "weight": 1
+      },
+      {
+        "num": "2",
+        "input_len": 78,
+        "output_len": 40,
+        "weight": 1
+      },
+      {
+        "num": "3",
+        "input_len": 53,
+        "output_len": 27,
+        "weight": 1
+      },
+      {
+        "num": "4",
+        "input_len": 74,
+        "output_len": 31,
+        "weight": 1
+      },
+      {
+        "num": "5",
+        "input_len": 154,
+        "output_len": 86,
+        "weight": 1
+      },
+      {
+        "num": "6",
+        "input_len": 232,
+        "output_len": 146,
+        "weight": 1
+      },
+      {
+        "num": "7",
+        "input_len": 183,
+        "output_len": 105,
+        "weight": 1
+      },
+      {
+        "num": "8",
+        "input_len": 187,
+        "output_len": 119,
+        "weight": 1
+      },
+      {
+        "num": "9",
+        "input_len": 239,
+        "output_len": 146,
+        "weight": 1
+      },
+      {
+        "num": "10",
+        "input_len": 234,
+        "output_len": 148,
+        "weight": 1
+      },
+      {
+        "num": "11",
+        "input_len": 153,
+        "output_len": 94,
+        "weight": 1
+      },
+      {
+        "num": "12",
+        "input_len": 232,
+        "output_len": 143,
+        "weight": 1
+      },
+      {
+        "num": "13",
+        "input_len": 806,
+        "output_len": 508,
+        "weight": 1
+      },
+      {
+        "num": "14",
+        "input_len": 263,
+        "output_len": 162,
+        "weight": 1
+      },
+      {
+        "num": "15",
+        "input_len": 1073,
+        "output_len": 717,
+        "weight": 1
+      },
+      {
+        "num": "16",
+        "input_len": 830,
+        "output_len": 513,
+        "weight": 1
+      },
+      {
+        "num": "17",
+        "input_len": 2002,
+        "output_len": 1499,
+        "weight": 1
+      },
+      {
+        "num": "18",
+        "input_len": 2157,
+        "output_len": 1666,
+        "weight": 1
+      },
+      {
+        "num": "19",
+        "input_len": 1723,
+        "output_len": 1277,
+        "weight": 1
+      },
+      {
+        "num": "20",
+        "input_len": 1520,
+        "output_len": 1086,
+        "weight": 1
+      }
+    ],
+    "category_section": "Mock Exam (20 Nov)",
+    "category_tag": "Mock Exam · DataAlgo"
+  },
+  {
+    "problem_id": "189",
+    "code": "69_DS3",
+    "title": "QueueAdvancedFusion",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "queue.h",
+      "student.h"
+    ],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 963,
+        "output_len": 202,
+        "weight": 5
+      },
+      {
+        "num": "2",
+        "input_len": 63,
+        "output_len": 30,
+        "weight": 5
+      },
+      {
+        "num": "3",
+        "input_len": 4261,
+        "output_len": 1804,
+        "weight": 5
+      },
+      {
+        "num": "4",
+        "input_len": 47,
+        "output_len": 19,
+        "weight": 5
+      },
+      {
+        "num": "5",
+        "input_len": 6621,
+        "output_len": 151,
+        "weight": 5
+      },
+      {
+        "num": "6",
+        "input_len": 17259,
+        "output_len": 107,
+        "weight": 5
+      },
+      {
+        "num": "7",
+        "input_len": 15005,
+        "output_len": 243,
+        "weight": 5
+      },
+      {
+        "num": "8",
+        "input_len": 100,
+        "output_len": 24,
+        "weight": 5
+      },
+      {
+        "num": "9",
+        "input_len": 181,
+        "output_len": 20,
+        "weight": 5
+      },
+      {
+        "num": "10",
+        "input_len": 348,
+        "output_len": 32,
+        "weight": 5
+      },
+      {
+        "num": "11",
+        "input_len": 588,
+        "output_len": 39,
+        "weight": 5
+      },
+      {
+        "num": "12",
+        "input_len": 2293,
+        "output_len": 544,
+        "weight": 5
+      },
+      {
+        "num": "13",
+        "input_len": 2065,
+        "output_len": 230,
+        "weight": 5
+      },
+      {
+        "num": "14",
+        "input_len": 1114,
+        "output_len": 38,
+        "weight": 5
+      },
+      {
+        "num": "15",
+        "input_len": 3698,
+        "output_len": 776,
+        "weight": 5
+      },
+      {
+        "num": "16",
+        "input_len": 2665,
+        "output_len": 432,
+        "weight": 5
+      },
+      {
+        "num": "17",
+        "input_len": 23331,
+        "output_len": 5543,
+        "weight": 5
+      },
+      {
+        "num": "18",
+        "input_len": 2087867,
+        "output_len": 9405,
+        "weight": 5
+      },
+      {
+        "num": "19",
+        "input_len": 2203901,
+        "output_len": 147033,
+        "weight": 5
+      },
+      {
+        "num": "20",
+        "input_len": 2361131,
+        "output_len": 168996,
+        "weight": 5
+      }
+    ],
+    "category_section": "Mock Exam (20 Nov)",
+    "category_tag": "Mock Exam · DataAlgo"
+  },
+  {
+    "problem_id": "190",
+    "code": "69_DS4",
+    "title": "Segment Rotator",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "segment_list.h",
+      "main.cpp",
+      "student.h"
+    ],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 423,
+        "output_len": 771,
+        "weight": 1
+      },
+      {
+        "num": "2",
+        "input_len": 10410,
+        "output_len": 40567,
+        "weight": 1
+      },
+      {
+        "num": "3",
+        "input_len": 9821,
+        "output_len": 34540,
+        "weight": 1
+      },
+      {
+        "num": "4",
+        "input_len": 1569,
+        "output_len": 2511,
+        "weight": 1
+      },
+      {
+        "num": "5",
+        "input_len": 2054918,
+        "output_len": 3070455,
+        "weight": 1
+      },
+      {
+        "num": "6",
+        "input_len": 2002248,
+        "output_len": 2393255,
+        "weight": 1
+      },
+      {
+        "num": "7",
+        "input_len": 1865510,
+        "output_len": 3031719,
+        "weight": 1
+      },
+      {
+        "num": "8",
+        "input_len": 2054240,
+        "output_len": 2472468,
+        "weight": 1
+      },
+      {
+        "num": "9",
+        "input_len": 1854565,
+        "output_len": 2338880,
+        "weight": 1
+      },
+      {
+        "num": "10",
+        "input_len": 2387641,
+        "output_len": 3183764,
+        "weight": 1
+      },
+      {
+        "num": "11",
+        "input_len": 2492111,
+        "output_len": 3304199,
+        "weight": 1
+      },
+      {
+        "num": "12",
+        "input_len": 2568718,
+        "output_len": 4696111,
+        "weight": 1
+      },
+      {
+        "num": "13",
+        "input_len": 4866876,
+        "output_len": 5392832,
+        "weight": 1
+      },
+      {
+        "num": "14",
+        "input_len": 3032085,
+        "output_len": 3008039,
+        "weight": 1
+      },
+      {
+        "num": "15",
+        "input_len": 333712,
+        "output_len": 436476,
+        "weight": 1
+      },
+      {
+        "num": "16",
+        "input_len": 4747206,
+        "output_len": 4214452,
+        "weight": 1
+      },
+      {
+        "num": "17",
+        "input_len": 4400869,
+        "output_len": 3671113,
+        "weight": 1
+      },
+      {
+        "num": "18",
+        "input_len": 4757623,
+        "output_len": 3913559,
+        "weight": 1
+      },
+      {
+        "num": "19",
+        "input_len": 4933449,
+        "output_len": 5245502,
+        "weight": 1
+      },
+      {
+        "num": "20",
+        "input_len": 2422572,
+        "output_len": 2988858,
+        "weight": 1
+      }
+    ],
+    "category_section": "Mock Exam (20 Nov)",
+    "category_tag": "Mock Exam · DataAlgo"
   }
 ]

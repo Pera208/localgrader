@@ -1,0 +1,136 @@
+{
+  "problem_id": "190",
+  "code": "69_DS4",
+  "title": "Segment Rotator",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "segment_list.h",
+    "main.cpp",
+    "student.h"
+  ],
+  "testcase_count": 20,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 423,
+      "output_len": 771,
+      "weight": 1
+    },
+    {
+      "num": "2",
+      "input_len": 10410,
+      "output_len": 40567,
+      "weight": 1
+    },
+    {
+      "num": "3",
+      "input_len": 9821,
+      "output_len": 34540,
+      "weight": 1
+    },
+    {
+      "num": "4",
+      "input_len": 1569,
+      "output_len": 2511,
+      "weight": 1
+    },
+    {
+      "num": "5",
+      "input_len": 2054918,
+      "output_len": 3070455,
+      "weight": 1
+    },
+    {
+      "num": "6",
+      "input_len": 2002248,
+      "output_len": 2393255,
+      "weight": 1
+    },
+    {
+      "num": "7",
+      "input_len": 1865510,
+      "output_len": 3031719,
+      "weight": 1
+    },
+    {
+      "num": "8",
+      "input_len": 2054240,
+      "output_len": 2472468,
+      "weight": 1
+    },
+    {
+      "num": "9",
+      "input_len": 1854565,
+      "output_len": 2338880,
+      "weight": 1
+    },
+    {
+      "num": "10",
+      "input_len": 2387641,
+      "output_len": 3183764,
+      "weight": 1
+    },
+    {
+      "num": "11",
+      "input_len": 2492111,
+      "output_len": 3304199,
+      "weight": 1
+    },
+    {
+      "num": "12",
+      "input_len": 2568718,
+      "output_len": 4696111,
+      "weight": 1
+    },
+    {
+      "num": "13",
+      "input_len": 4866876,
+      "output_len": 5392832,
+      "weight": 1
+    },
+    {
+      "num": "14",
+      "input_len": 3032085,
+      "output_len": 3008039,
+      "weight": 1
+    },
+    {
+      "num": "15",
+      "input_len": 333712,
+      "output_len": 436476,
+      "weight": 1
+    },
+    {
+      "num": "16",
+      "input_len": 4747206,
+      "output_len": 4214452,
+      "weight": 1
+    },
+    {
+      "num": "17",
+      "input_len": 4400869,
+      "output_len": 3671113,
+      "weight": 1
+    },
+    {
+      "num": "18",
+      "input_len": 4757623,
+      "output_len": 3913559,
+      "weight": 1
+    },
+    {
+      "num": "19",
+      "input_len": 4933449,
+      "output_len": 5245502,
+      "weight": 1
+    },
+    {
+      "num": "20",
+      "input_len": 2422572,
+      "output_len": 2988858,
+      "weight": 1
+    }
+  ]
+}

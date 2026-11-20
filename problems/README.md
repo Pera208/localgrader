@@ -59,3 +59,14 @@ Scraped from [CEDT Grader](https://cedt-grader.nattee.net).
 | 35 | [`da67_m2_queue_insert_shuffle`](da67_m2_queue_insert_shuffle/) | Queue Insert Shuffle | 19 Nov · การบ้าน | [PDF](da67_m2_queue_insert_shuffle/statement.pdf) | 3 files | 10 TCs |
 | 36 | [`da67_m2_list_zigzag`](da67_m2_list_zigzag/) | List Zigzag | 19 Nov · การบ้าน | [PDF](da67_m2_list_zigzag/statement.pdf) | 6 files | 10 TCs |
 | 37 | [`da67_m2_bst_parity_score`](da67_m2_bst_parity_score/) | BST Parity Score | 19 Nov · การบ้าน | [PDF](da67_m2_bst_parity_score/statement.pdf) | 3 files | 11 TCs |
+
+## Mock Exam (20 Nov)
+
+| # | Code | Title | Category / Tag | Statement | Attachment | Testcases |
+|---|---|---|---|:---:|:---:|:---:|
+| 38 | [`69_DSWARM`](69_DSWARM/) | Filtered. | Mock Exam · DataAlgo | [PDF](69_DSWARM/statement.pdf) | 3 files | 10 TCs |
+| 39 | [`69_DS1`](69_DS1/) | Flatten Tree | Mock Exam · DataAlgo | [PDF](69_DS1/statement.pdf) | 3 files | 20 TCs |
+| 40 | [`69_DS2`](69_DS2/) | The Grand Hotel | Mock Exam · DataAlgo | [PDF](69_DS2/statement.pdf) | - | 20 TCs |
+| 41 | [`69_DS3`](69_DS3/) | QueueAdvancedFusion | Mock Exam · DataAlgo | [PDF](69_DS3/statement.pdf) | 3 files | 20 TCs |
+| 42 | [`69_DS4`](69_DS4/) | Segment Rotator | Mock Exam · DataAlgo | [PDF](69_DS4/statement.pdf) | 3 files | 20 TCs |
+

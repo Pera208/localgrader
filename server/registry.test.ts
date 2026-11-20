@@ -37,4 +37,34 @@ test('ProblemRegistry discovers installed problems with correct groups and arche
   assert.ok(qRemove);
   assert.equal(qRemove.starterFilename, 'student.h');
   assert.equal(qRemove.group, '18 Nov & 19 Nov');
+
+  const dswarm = registry.get('69_DSWARM');
+  assert.ok(dswarm);
+  assert.equal(dswarm.archetype, 'STUDENT_HEADER');
+  assert.equal(dswarm.group, 'Mock Exam (20 Nov)');
+  assert.equal(dswarm.testcaseCount, 10);
+
+  const ds1 = registry.get('69_DS1');
+  assert.ok(ds1);
+  assert.equal(ds1.archetype, 'STUDENT_HEADER');
+  assert.equal(ds1.group, 'Mock Exam (20 Nov)');
+  assert.equal(ds1.testcaseCount, 20);
+
+  const ds2 = registry.get('69_DS2');
+  assert.ok(ds2);
+  assert.equal(ds2.archetype, 'STANDALONE_CPP');
+  assert.equal(ds2.group, 'Mock Exam (20 Nov)');
+  assert.equal(ds2.testcaseCount, 20);
+
+  const ds3 = registry.get('69_DS3');
+  assert.ok(ds3);
+  assert.equal(ds3.archetype, 'STUDENT_HEADER');
+  assert.equal(ds3.group, 'Mock Exam (20 Nov)');
+  assert.equal(ds3.testcaseCount, 20);
+
+  const ds4 = registry.get('69_DS4');
+  assert.ok(ds4);
+  assert.equal(ds4.archetype, 'STUDENT_HEADER');
+  assert.equal(ds4.group, 'Mock Exam (20 Nov)');
+  assert.equal(ds4.testcaseCount, 20);
 });
