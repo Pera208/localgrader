@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import { ProblemRegistry } from './server/registry';
@@ -8,9 +9,21 @@ import { gradeProblem } from './server/grader';
 import { computeSideBySideDiff } from './server/normalize';
 import type { DiffResponse, ProblemSummary } from './src/types/grader';
 
+function readCliArg(flag: string): string | undefined {
+  const idx = process.argv.indexOf(flag);
+  if (idx >= 0 && process.argv[idx + 1] && !process.argv[idx + 1].startsWith('-')) {
+    return process.argv[idx + 1];
+  }
+  const prefix = `${flag}=`;
+  const eq = process.argv.find((arg) => arg.startsWith(prefix));
+  return eq ? eq.slice(prefix.length) : undefined;
+}
+
 const WORKSPACE_ROOT = process.cwd();
 const PROBLEMS_ROOT = path.join(WORKSPACE_ROOT, 'problems');
-const PORT = Number(process.env.PORT || 3000);
+const CLI_PORT = Number(readCliArg('--port'));
+const PORT = Number.isFinite(CLI_PORT) && CLI_PORT > 0 ? CLI_PORT : Number(process.env.PORT || 3000);
+const HOST = readCliArg('--host') || '0.0.0.0';
 const IS_PROD = process.env.NODE_ENV === 'production';
 
 const registry = new ProblemRegistry(PROBLEMS_ROOT);
@@ -344,6 +357,9 @@ async function startServer() {
         middlewareMode: true,
         hmr: false,
         ws: false,
+        watch: {
+          ignored: ['**/problems/**', '**/solutions/**', '**/.build/**', '**/.agents/**'],
+        },
       },
       appType: 'spa',
     });
@@ -356,11 +372,20 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`CEDT Local Grader running at http://localhost:${PORT} (${registry.getAll().length} problems loaded)`);
+  app.listen(PORT, HOST, () => {
+    console.log(
+      `CEDT Local Grader running at http://localhost:${PORT} (${registry.getAll().length} problems loaded)`
+    );
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  startServer();
+const isMainModule =
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isMainModule) {
+  startServer().catch((err) => {
+    console.error('Failed to start CEDT Local Grader server:', err);
+    process.exit(1);
+  });
 }
