@@ -4,6 +4,8 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronsDownUp,
+  ChevronsUpDown,
   CircleDashed,
   PanelLeftClose,
   PanelLeftOpen,
@@ -12,7 +14,11 @@ import {
 } from 'lucide-react';
 import type { ProblemDifficulty, ProblemSummary } from '../types/grader';
 import type { RotaryDirection } from '../utils/sound';
-import { filterProblems } from '../utils/workspaceHelpers';
+import {
+  areAllGroupsCollapsed,
+  filterProblems,
+  setAllGroupsCollapsed,
+} from '../utils/workspaceHelpers';
 import { DifficultyMeter } from './DifficultyMeter';
 import { BrandLogo } from './BrandLogo';
 
@@ -69,8 +75,21 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
     return [...map.entries()];
   }, [filtered]);
 
+  const groupNames = useMemo(() => grouped.map(([name]) => name), [grouped]);
+  const allGroupsCollapsed = useMemo(
+    () => !query.trim() && areAllGroupsCollapsed(groupNames, collapsedGroups),
+    [groupNames, collapsedGroups, query]
+  );
+
   const toggleGroup = (group: string) => {
     setCollapsedGroups((prev) => ({ ...prev, [group]: !prev[group] }));
+  };
+
+  const handleToggleAllGroups = () => {
+    setCollapsedGroups((prev) => ({
+      ...prev,
+      ...setAllGroupsCollapsed(groupNames, !allGroupsCollapsed),
+    }));
   };
 
   const progressPct = totalCount > 0 ? Math.round((solvedCount / totalCount) * 100) : 0;
@@ -228,7 +247,7 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
       </div>
 
       {/* Problem Groups */}
-      <nav aria-label="Problem list" className="flex-1 overflow-y-auto px-2 py-3">
+      <nav aria-label="Problem list" className="flex-1 overflow-y-auto px-2 py-2.5">
         {grouped.length === 0 ? (
           <div className="px-3 py-8 text-center">
             <p className="text-[13px] text-tx-secondary">No matching problems</p>
@@ -245,11 +264,36 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
             </button>
           </div>
         ) : (
-          <div className="space-y-4">
-            {grouped.map(([groupName, items]) => {
-              const isCollapsed =
-                Boolean(collapsedGroups[groupName]) && !query.trim() && difficultyFilter === 'all';
-              const groupSolved = items.filter((i) => i.status === 'solved').length;
+          <>
+            {!query.trim() && grouped.length > 1 && (
+              <div className="mb-2 flex items-center justify-between px-2">
+                <span className="font-mono text-[11px] tabular-nums text-tx-muted">
+                  {grouped.length} groups
+                </span>
+                <button
+                  type="button"
+                  onClick={handleToggleAllGroups}
+                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-tx-muted transition-colors hover:bg-bg-surface hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/35"
+                >
+                  {allGroupsCollapsed ? (
+                    <>
+                      <ChevronsUpDown className="h-3 w-3" strokeWidth={1.5} />
+                      <span>Expand all</span>
+                    </>
+                  ) : (
+                    <>
+                      <ChevronsDownUp className="h-3 w-3" strokeWidth={1.5} />
+                      <span>Collapse all</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+
+            <div className="space-y-3.5">
+              {grouped.map(([groupName, items]) => {
+                const isCollapsed = Boolean(collapsedGroups[groupName]) && !query.trim();
+                const groupSolved = items.filter((i) => i.status === 'solved').length;
 
               return (
                 <section key={groupName}>
@@ -351,7 +395,8 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
                 </section>
               );
             })}
-          </div>
+            </div>
+          </>
         )}
       </nav>
     </aside>

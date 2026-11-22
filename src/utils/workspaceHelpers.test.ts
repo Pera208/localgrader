@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  areAllGroupsCollapsed,
   computeRuntimeBarHeightPct,
   filterProblems,
   findFirstFailedCase,
   getAdjacentProblemIds,
   getCursorLineCol,
   getDifficultyLabel,
+  setAllGroupsCollapsed,
 } from './workspaceHelpers';
 import type { ProblemSummary, TestcaseResult } from '../types/grader';
 
@@ -98,4 +100,17 @@ test('computeRuntimeBarHeightPct clamps cleanly between 18% and 100%', () => {
   assert.equal(computeRuntimeBarHeightPct(0, 1.0), 18);
   assert.equal(computeRuntimeBarHeightPct(1000, 1.0), 100);
   assert.equal(computeRuntimeBarHeightPct(1500, 1.0), 100);
+});
+
+test('areAllGroupsCollapsed and setAllGroupsCollapsed toggle all group states cleanly', () => {
+  const groups = ['11 Nov', '12 Nov', 'Mock Exam (20 Nov)'];
+  assert.equal(areAllGroupsCollapsed(groups, {}), false);
+  assert.equal(areAllGroupsCollapsed([], {}), false);
+
+  const collapsed = setAllGroupsCollapsed(groups, true);
+  assert.equal(areAllGroupsCollapsed(groups, collapsed), true);
+  assert.equal(areAllGroupsCollapsed(groups, { ...collapsed, '12 Nov': false }), false);
+
+  const expanded = setAllGroupsCollapsed(groups, false);
+  assert.equal(areAllGroupsCollapsed(groups, expanded), false);
 });

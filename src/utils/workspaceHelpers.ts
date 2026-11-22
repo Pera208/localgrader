@@ -72,3 +72,22 @@ export function computeRuntimeBarHeightPct(timeMs: number, timeLimitSec: number)
   // Ensure even fast 5ms runs remain clearly visible (min 18%)
   return Math.round(18 + ratio * 82);
 }
+
+export function areAllGroupsCollapsed(
+  groupNames: string[],
+  collapsedGroups: Record<string, boolean>
+): boolean {
+  if (groupNames.length === 0) return false;
+  return groupNames.every((name) => Boolean(collapsedGroups[name]));
+}
+
+export function setAllGroupsCollapsed(
+  groupNames: string[],
+  collapsed: boolean
+): Record<string, boolean> {
+  const next: Record<string, boolean> = {};
+  for (const name of groupNames) {
+    next[name] = collapsed;
+  }
+  return next;
+}

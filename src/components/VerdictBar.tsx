@@ -2,9 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowUpRight,
-  ChevronDown,
-  ChevronRight,
   Loader2,
+  Maximize2,
   Terminal,
   Volume2,
   VolumeX,
@@ -20,6 +19,7 @@ import {
   computeRuntimeBarHeightPct,
   findFirstFailedCase,
 } from '../utils/workspaceHelpers';
+import { CompilerOutputModal } from './CompilerOutputModal';
 import { TerminalPassStamp } from './TerminalPassStamp';
 
 export interface LiveGradingState {
@@ -50,7 +50,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
   onToggleSound,
   onSelectCase,
 }) => {
-  const [showRawStderr, setShowRawStderr] = useState(false);
+  const [compilerModalOpen, setCompilerModalOpen] = useState(false);
   const [hoveredCase, setHoveredCase] = useState<TestcaseResult | null>(null);
   const [displayScore, setDisplayScore] = useState<number>(0);
   const [perfectSweepKey, setPerfectSweepKey] = useState<string | null>(null);
@@ -138,13 +138,20 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
   const firstFailure =
     !isGrading && result && result.compiled ? findFirstFailedCase(result.cases) : null;
 
+  // Close compiler output modal when switching problems or starting a new grade run
+  useEffect(() => {
+    if (isGrading || result?.compiled !== false) {
+      setCompilerModalOpen(false);
+    }
+  }, [isGrading, result]);
+
   const isPerfect = !isGrading && Boolean(result && result.compiled && result.score === 100);
 
   return (
     <section
       aria-label="Grading verdicts"
       data-perfect={isPerfect ? 'true' : 'false'}
-      className={`relative overflow-hidden rounded-xl border bg-bg-surface px-5 py-4 transition-colors duration-300 ${
+      className={`relative shrink-0 overflow-hidden rounded-xl border bg-bg-surface px-5 py-4 transition-colors duration-300 ${
         isPerfect ? 'border-accent/30' : 'border-tx-primary/[0.08]'
       }`}
     >
@@ -243,6 +250,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
 
                 const style = getVerdictStyle(tc.verdict);
                 const usePerfectWave = Boolean(perfectSweepKey && tc.verdict === 'P');
+                const isCellHovered = hoveredCase?.caseNum === tc.caseNum;
                 return (
                   <button
                     key={usePerfectWave ? `${caseNum}-${perfectSweepKey}` : caseNum}
@@ -256,9 +264,9 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                     style={usePerfectWave ? { animationDelay: `${idx * 34}ms` } : undefined}
                     className={`${
                       usePerfectWave ? 'animate-ac-cell-wave' : 'animate-verdict-pop'
-                    } inline-flex h-8 w-8 items-center justify-center rounded-md border text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/50 ${
+                    } inline-flex h-8 w-8 items-center justify-center rounded-md border text-[13px] font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/50 ${
                       tc.verdict === 'C' ? 'cursor-default opacity-80' : 'cursor-pointer'
-                    } ${style.cellClass}`}
+                    } ${isCellHovered ? 'ring-1 ring-tx-primary/35' : ''} ${style.cellClass}`}
                   >
                     {tc.verdict}
                   </button>
@@ -293,8 +301,18 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
             >
               {result.cases.map((tc) => {
                 const pct = computeRuntimeBarHeightPct(tc.timeMs, timeLimitSec);
-                const barColor =
-                  tc.verdict === 'P'
+                const hasHover = hoveredCase !== null;
+                const isBarHighlighted = hoveredCase?.caseNum === tc.caseNum;
+                const isBarDimmed = hasHover && !isBarHighlighted;
+                const barColor = isBarHighlighted
+                  ? tc.verdict === 'P'
+                    ? 'bg-accent'
+                    : tc.verdict === '-'
+                      ? 'bg-danger'
+                      : tc.verdict === 'T'
+                        ? 'bg-warning'
+                        : 'bg-verdict-re'
+                  : tc.verdict === 'P'
                     ? 'bg-accent/55 hover:bg-accent'
                     : tc.verdict === '-'
                       ? 'bg-danger/65 hover:bg-danger'
@@ -305,15 +323,20 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                   <button
                     key={tc.caseNum}
                     type="button"
+                    data-testid={`runtime-bar-${tc.caseNum}`}
+                    data-highlighted={isBarHighlighted ? 'true' : 'false'}
+                    data-dimmed={isBarDimmed ? 'true' : 'false'}
                     onClick={() => onSelectCase(tc.caseNum)}
                     onMouseEnter={() => setHoveredCase(tc)}
                     onMouseLeave={() => setHoveredCase((curr) => (curr?.caseNum === tc.caseNum ? null : curr))}
                     aria-label={`Case ${tc.caseNum} runtime ${formatTimeMs(tc.timeMs)}`}
                     title={`Case #${tc.caseNum}: ${formatTimeMs(tc.timeMs)} (${tc.label})`}
-                    className="group flex h-full w-3 items-end rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tx-primary/50"
+                    className="group flex h-full w-3 items-end rounded-sm transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tx-primary/50"
                   >
                     <span
-                      className={`w-full rounded-[2px] transition-colors ${barColor}`}
+                      className={`w-full rounded-[2px] transition-all duration-150 ${barColor} ${
+                        isBarDimmed ? 'opacity-25' : 'opacity-100'
+                      } ${isBarHighlighted ? 'scale-x-110' : ''}`}
                       style={{ height: `${pct}%` }}
                     />
                   </button>
@@ -403,66 +426,63 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
 
       {/* Compile Error callout */}
       {!isGrading && result && !result.compiled && result.compileError && (
-        <div
-          role="alert"
-          data-testid="compile-error-callout"
-          className="mt-4 rounded-lg border border-danger/30 bg-danger/[0.06] p-4"
-        >
-          <div className="flex items-start gap-3">
-            <AlertTriangle
-              aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-danger"
-              strokeWidth={1.75}
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
-                <span className="font-medium text-tx-primary">Compilation failed</span>
-                {result.compileError.file && (
-                  <>
-                    <span aria-hidden="true" className="text-tx-muted">
-                      ·
-                    </span>
-                    <span className="font-mono text-[12px] tabular-nums text-danger">
-                      {result.compileError.file}
-                      {result.compileError.line !== null
-                        ? `:${result.compileError.line}${
-                            result.compileError.column !== null
-                              ? `:${result.compileError.column}`
-                              : ''
-                          }`
-                        : ''}
-                    </span>
-                  </>
-                )}
+        <>
+          <div
+            role="alert"
+            data-testid="compile-error-callout"
+            className="mt-4 overflow-hidden rounded-lg border border-danger/30 bg-danger/[0.06] px-4 py-3.5"
+          >
+            <div className="flex min-w-0 items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                <AlertTriangle
+                  aria-hidden="true"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-danger"
+                  strokeWidth={1.75}
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[13px]">
+                    <span className="font-medium text-tx-primary">Compilation failed</span>
+                    {result.compileError.file && (
+                      <>
+                        <span aria-hidden="true" className="text-tx-muted">
+                          ·
+                        </span>
+                        <span className="font-mono text-[12px] tabular-nums text-danger">
+                          {result.compileError.file}
+                          {result.compileError.line !== null
+                            ? `:${result.compileError.line}${
+                                result.compileError.column !== null
+                                  ? `:${result.compileError.column}`
+                                  : ''
+                              }`
+                            : ''}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <p className="mt-1 font-mono text-[12px] leading-relaxed text-danger-soft break-words">
+                    {result.compileError.message}
+                  </p>
+                </div>
               </div>
-              <p className="mt-1.5 font-mono text-[13px] text-danger-soft break-words">
-                {result.compileError.message}
-              </p>
 
               <button
                 type="button"
-                aria-expanded={showRawStderr}
-                onClick={() => setShowRawStderr((v) => !v)}
-                className="mt-3 inline-flex items-center gap-1.5 text-[12px] text-tx-secondary transition-colors hover:text-tx-primary"
+                onClick={() => setCompilerModalOpen(true)}
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-danger/25 bg-bg-base/80 px-2.5 text-[12px] font-medium text-tx-strong transition-colors hover:border-danger/45 hover:bg-bg-elevated hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger/40 whitespace-nowrap"
               >
-                {showRawStderr ? (
-                  <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.5} />
-                ) : (
-                  <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                )}
-                <span>
-                  {showRawStderr ? 'Hide full compiler output' : 'Show full compiler output'}
-                </span>
+                <Maximize2 className="h-3.5 w-3.5 text-danger" strokeWidth={1.5} />
+                <span>Full output</span>
               </button>
-
-              {showRawStderr && (
-                <pre className="mt-2.5 max-h-60 overflow-auto rounded-md border border-tx-primary/[0.08] bg-bg-base p-3 font-mono text-[12px] leading-relaxed text-tx-strong whitespace-pre-wrap">
-                  {result.compileError.rawStderr}
-                </pre>
-              )}
             </div>
           </div>
-        </div>
+
+          <CompilerOutputModal
+            open={compilerModalOpen}
+            compileError={result.compileError}
+            onClose={() => setCompilerModalOpen(false)}
+          />
+        </>
       )}
 
       {/* Request/server error message */}
