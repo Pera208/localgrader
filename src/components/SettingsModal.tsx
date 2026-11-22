@@ -77,10 +77,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   ) : (
                     <VolumeX className="h-3.5 w-3.5 text-tx-muted" strokeWidth={1.5} />
                   )}
-                  <span>Grading sounds</span>
+                  <span>Sound effects</span>
                 </div>
                 <p className="mt-0.5 text-[12px] text-tx-muted">
-                  Audio cues for testcase ticks and verdicts
+                  Switch ticks, grade triggers, and verdict cues
                 </p>
               </div>
 
@@ -99,7 +99,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   type="button"
                   role="switch"
                   aria-checked={soundEnabled}
-                  aria-label="Toggle grading sounds"
+                  aria-label="Toggle sound effects"
                   onClick={onToggleSound}
                   className={`relative inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40 ${
                     soundEnabled

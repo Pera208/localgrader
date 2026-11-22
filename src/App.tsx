@@ -43,10 +43,14 @@ import type {
 } from './types/grader';
 import { formatArchetype } from './utils/format';
 import {
+  classifyGradeOutcome,
   playCaseTick,
-  playFailureTone,
-  playPerfectAcChime,
+  playGradeOutcome,
+  playGradeStart,
+  playRotaryTick,
   playSoundPreview,
+  playSwitchClick,
+  type RotaryDirection,
 } from './utils/sound';
 import {
   applyThemeToDocument,
@@ -61,11 +65,13 @@ type SubmissionMode = 'local' | 'web';
 const SIDEBAR_STORAGE_KEY = 'cedt_sidebar_collapsed';
 const SOUND_STORAGE_KEY = 'cedt_sound_enabled';
 
-function readStoredBool(key: string): boolean {
+function readStoredBool(key: string, defaultValue = false): boolean {
   try {
-    return window.localStorage.getItem(key) === 'true';
+    const raw = window.localStorage.getItem(key);
+    if (raw === null) return defaultValue;
+    return raw === 'true';
   } catch {
-    return false;
+    return defaultValue;
   }
 }
 
@@ -124,7 +130,7 @@ export function App() {
     readStoredBool(SIDEBAR_STORAGE_KEY)
   );
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() =>
-    readStoredBool(SOUND_STORAGE_KEY)
+    readStoredBool(SOUND_STORAGE_KEY, true)
   );
   const [theme, setTheme] = useState<ThemeId>(() => readStoredTheme());
 
@@ -140,30 +146,45 @@ export function App() {
     applyThemeToDocument(theme);
   }, [theme]);
 
-  const handleSelectTheme = useCallback((nextTheme: ThemeId) => {
-    setTheme(nextTheme);
-    writeStoredTheme(nextTheme);
-    applyThemeToDocument(nextTheme);
-  }, []);
+  const handleSelectTheme = useCallback(
+    (nextTheme: ThemeId) => {
+      if (theme !== nextTheme && soundEnabledRef.current) {
+        playSwitchClick(true);
+      }
+      setTheme(nextTheme);
+      writeStoredTheme(nextTheme);
+      applyThemeToDocument(nextTheme);
+    },
+    [theme]
+  );
 
   const toggleSidebarCollapsed = useCallback(() => {
-    setSidebarCollapsed((prev) => {
-      const next = !prev;
-      writeStoredBool(SIDEBAR_STORAGE_KEY, next);
-      return next;
-    });
-  }, []);
+    const next = !sidebarCollapsed;
+    setSidebarCollapsed(next);
+    writeStoredBool(SIDEBAR_STORAGE_KEY, next);
+    if (soundEnabledRef.current) {
+      playSwitchClick(!next);
+    }
+  }, [sidebarCollapsed]);
+
+  const handleSelectMode = useCallback(
+    (nextMode: SubmissionMode) => {
+      if (mode !== nextMode && soundEnabledRef.current) {
+        playSwitchClick(nextMode === 'web');
+      }
+      setMode(nextMode);
+    },
+    [mode]
+  );
 
   const toggleSoundEnabled = useCallback(() => {
-    setSoundEnabled((prev) => {
-      const next = !prev;
-      writeStoredBool(SOUND_STORAGE_KEY, next);
-      if (next) {
-        playSoundPreview();
-      }
-      return next;
-    });
-  }, []);
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    writeStoredBool(SOUND_STORAGE_KEY, next);
+    if (next) {
+      playSoundPreview();
+    }
+  }, [soundEnabled]);
 
   const { prevId: prevProblemId, nextId: nextProblemId } = useMemo(
     () => getAdjacentProblemIds(problems, selectedId),
@@ -269,10 +290,16 @@ export function App() {
     return () => window.clearInterval(timer);
   }, [selectedId, mode]);
 
-  const handleSelectProblem = (id: string) => {
-    if (id === selectedId) return;
-    setSelectedId(id);
-  };
+  const handleSelectProblem = useCallback(
+    (id: string, direction: RotaryDirection = 'select') => {
+      if (id === selectedId) return;
+      if (soundEnabledRef.current) {
+        playRotaryTick(direction);
+      }
+      setSelectedId(id);
+    },
+    [selectedId]
+  );
 
   const handleManualRefreshDisk = async () => {
     if (!selectedId) return;
@@ -290,6 +317,7 @@ export function App() {
     if (!solution) return;
     try {
       await navigator.clipboard.writeText(solution.relativePath);
+      if (soundEnabledRef.current) playSwitchClick(true);
       setCopiedPath(true);
       window.setTimeout(() => setCopiedPath(false), 1800);
     } catch {
@@ -302,6 +330,7 @@ export function App() {
     if (!text) return;
     try {
       await navigator.clipboard.writeText(text);
+      if (soundEnabledRef.current) playSwitchClick(true);
       setCopiedCode(true);
       window.setTimeout(() => setCopiedCode(false), 1800);
     } catch {
@@ -316,6 +345,7 @@ export function App() {
       const updated = await saveSolution(selectedId, editorCode, solution.filename);
       setSolution(updated);
       setDirty(false);
+      if (soundEnabledRef.current) playSwitchClick(true);
       setSavedToast(true);
       window.setTimeout(() => setSavedToast(false), 1600);
     } catch (err) {
@@ -359,6 +389,10 @@ export function App() {
     if (mode === 'web' && editorCode.trim().length === 0) {
       setGradeError('Source code cannot be empty. Write or upload C++ code before grading.');
       return;
+    }
+
+    if (soundEnabledRef.current) {
+      playGradeStart();
     }
 
     setGradeError(null);
@@ -408,16 +442,12 @@ export function App() {
             }));
           } else if (evt.type === 'compile_error') {
             if (soundEnabledRef.current) {
-              playFailureTone();
+              playGradeOutcome('compile_error');
             }
             setGradeResult(evt.result);
           } else if (evt.type === 'done') {
             if (soundEnabledRef.current) {
-              if (evt.result.score === 100) {
-                playPerfectAcChime();
-              } else {
-                playFailureTone();
-              }
+              playGradeOutcome(classifyGradeOutcome(evt.result));
             }
             setGradeResult(evt.result);
           }
@@ -478,7 +508,7 @@ export function App() {
       if (e.altKey && !e.metaKey && !e.ctrlKey && e.key === '[') {
         if (prevProblemId) {
           e.preventDefault();
-          setSelectedId(prevProblemId);
+          handleSelectProblem(prevProblemId, 'prev');
         }
         return;
       }
@@ -486,7 +516,7 @@ export function App() {
       if (e.altKey && !e.metaKey && !e.ctrlKey && e.key === ']') {
         if (nextProblemId) {
           e.preventDefault();
-          setSelectedId(nextProblemId);
+          handleSelectProblem(nextProblemId, 'next');
         }
         return;
       }
@@ -500,6 +530,7 @@ export function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
     handleGrade,
+    handleSelectProblem,
     inspectCaseNum,
     statementOpen,
     settingsOpen,
@@ -607,7 +638,7 @@ export function App() {
                   <button
                     type="button"
                     disabled={!prevProblemId}
-                    onClick={() => prevProblemId && handleSelectProblem(prevProblemId)}
+                    onClick={() => prevProblemId && handleSelectProblem(prevProblemId, 'prev')}
                     title="Previous problem (Alt+[)"
                     aria-label="Previous problem"
                     className="flex h-9 w-8 items-center justify-center text-tx-secondary transition-colors hover:bg-bg-elevated hover:text-tx-primary disabled:opacity-30"
@@ -618,7 +649,7 @@ export function App() {
                   <button
                     type="button"
                     disabled={!nextProblemId}
-                    onClick={() => nextProblemId && handleSelectProblem(nextProblemId)}
+                    onClick={() => nextProblemId && handleSelectProblem(nextProblemId, 'next')}
                     title="Next problem (Alt+])"
                     aria-label="Next problem"
                     className="flex h-9 w-8 items-center justify-center text-tx-secondary transition-colors hover:bg-bg-elevated hover:text-tx-primary disabled:opacity-30"
@@ -718,7 +749,7 @@ export function App() {
                         type="button"
                         role="tab"
                         aria-selected={mode === 'local'}
-                        onClick={() => setMode('local')}
+                        onClick={() => handleSelectMode('local')}
                         className={`inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium transition-colors whitespace-nowrap ${
                           mode === 'local'
                             ? 'bg-bg-elevated text-tx-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
@@ -732,7 +763,7 @@ export function App() {
                         type="button"
                         role="tab"
                         aria-selected={mode === 'web'}
-                        onClick={() => setMode('web')}
+                        onClick={() => handleSelectMode('web')}
                         className={`inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium transition-colors whitespace-nowrap ${
                           mode === 'web'
                             ? 'bg-bg-elevated text-tx-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
@@ -903,7 +934,7 @@ export function App() {
                   {mode === 'local' && (
                     <button
                       type="button"
-                      onClick={() => setMode('web')}
+                      onClick={() => handleSelectMode('web')}
                       className="text-[12px] text-tx-secondary transition-colors hover:text-tx-primary"
                     >
                       Edit in browser
@@ -993,10 +1024,10 @@ export function App() {
         open={paletteOpen}
         problems={problems}
         selectedId={selectedId}
-        onSelectProblem={handleSelectProblem}
+        onSelectProblem={(id) => handleSelectProblem(id, 'select')}
         onGrade={handleGrade}
         onToggleSidebar={toggleSidebarCollapsed}
-        onToggleMode={() => setMode((m) => (m === 'local' ? 'web' : 'local'))}
+        onToggleMode={() => handleSelectMode(mode === 'local' ? 'web' : 'local')}
         onOpenStatement={() => {
           if (detail?.hasStatement) setStatementOpen(true);
         }}

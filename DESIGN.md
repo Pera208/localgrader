@@ -286,12 +286,13 @@ Strict **1 UI Sans + 1 Monospace** pairing (zero decorative serifs, zero generic
 
 - **Motion**:
   - `verdict-pop`: `160ms cubic-bezier(0.22, 1, 0.36, 1)` scale-in (`0.88 -> 1`) as each testcase finishes.
-  - `ac-sweep`: `900ms` single-pass horizontal shimmer on `100/100`.
-  - Global `@media (prefers-reduced-motion: reduce)` collapses all animations and transitions to `0.01ms` and disables the JS score tween.
+  - **100/100 Full-Score Choreography**: single-pass `ac-sweep` shimmer (`900ms`), `1px` top accent hairline trace (`ac-top-trace`), staggered `34ms` `[ P ]` cell micro-lift ripple (`ac-cell-wave`), score lock pulse (`ac-score-lock`), and the **Terminal Stamp** (`TerminalPassStamp`) which scrambles through 4 hex/ASCII glyphs before locking left-to-right into `✓ N/N passed`.
+  - Global `@media (prefers-reduced-motion: reduce)` collapses all animations and transitions to `0.01ms` and immediately locks the Terminal Stamp and score count-up.
 - **Audio (`src/utils/sound.ts`)**:
-  - Synthesized via Web Audio API routed through a `DynamicsCompressorNode` soft limiter so rapid testcase ticks stay crisp and never clip.
-  - Distinct acoustic cues for pass tick (`740 Hz` + harmonic), fail tick (`255 Hz` thud), `100/100` AC arpeggio (`C5 -> E5 -> G5 -> C6`), failure cadence, and a Settings preview chime.
-  - Toggleable from both Settings (`⌘,`) and the Verdict Bar speaker icon; synced via `cedt_sound_enabled`.
+  - 100% procedural Web Audio API synthesis (zero audio file downloads) routed through a `DynamicsCompressorNode` soft limiter so overlapping ticks and clicks never clip.
+  - **Tactile UI cues**: single consistent rotary-encoder detent click (`bandpass` filtered impulse, `2150–2450 Hz`, `Q = 1.7`) on problem switches; matching softer micro-switch clicks on tab, sidebar, theme, copy, and save interactions; tactile key-press + subtle rising cue when starting a grade run.
+  - **Grading & verdict cues**: per-testcase pass (`740 Hz` + harmonic) and non-pass (`255 Hz` thud) ticks, followed (after a `110ms` breathing offset) by distinct minimal completion cues for **100/100 AC** (`C5 -> E5 -> G5 -> C6` arpeggio), **Partial (1–99/100)** (`D5 -> B4` cadence), **Fail (0/100)** (`C4 -> Ab3` cadence), and **Compile Error** (muted double-knock).
+  - Toggleable from both Settings (`⌘,`) and the Verdict Bar speaker icon; persisted via `cedt_sound_enabled`.
 
 ---
 

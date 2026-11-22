@@ -1,11 +1,125 @@
-# localgrader
+# CEDT Local Grader
 
-Local CEDT grader and problem test suite.
+**An offline-first local judge and C++17 grading studio for Chulalongkorn CEDT Data Structures & Algorithms exam preparation.**
+
+Built to mirror the crisp feedback loop of the Nattee Cafe Grader—streaming `[ P P P - T P ]` verdicts, runtime distribution micro-bars, side-by-side testcase diffs, embedded PDF statements, and live IDE file sync—while running entirely on your machine with zero network dependency.
+
+---
+
+## Highlights
+
+- **Real-Time Cafe Grader Verdicts**: Streams per-testcase results over SSE inside classic `[ P P - T x M ]` brackets with proportional runtime micro-bars, animated score readouts, and a 100/100 **Terminal Stamp** lock-in.
+- **Dual-Mode Submission Workflow**:
+  - **Local Sync**: Automatically scaffolds starter files into `solutions/<code_name>/` and polls disk changes every `2.5s` so you can code in VS Code, CLion, or Neovim and hit `⌘↵` to judge.
+  - **Web Editor**: Built-in syntax-highlighted C++ editor with 2-space `Tab` indenting, file upload, starter reset, `⌘S` save, and `⌘↵` submit.
+- **Sandboxed C++17 Runner**: Compiles with `g++ -std=c++17 -O3` in an isolated build staging workspace with automatic manager-file overlay priority, header aliasing (`student.h` ↔ `replace.h`, `shift.h`, `tree.h`, `densegraph.h`, `sparsegraph.h`), and a `1.0s` `SIGKILL` execution guard.
+- **Interactive Diff Inspector**: Click any testcase cell or jump straight to the first failure (`Inspect first failure`) for side-by-side expected vs. actual output comparison with inline character diffs and CRLF/whitespace normalization.
+- **Exam Readiness & Filtering**: Track progress across topic groups with calibrated `1–5` difficulty ratings (`Warmup` → `Boss`), instant search, collapsible sidebar rail (`⌘B`), and a `⌘K` Command Palette.
+- **Themes & Procedural Audio (`⌘,`)**:
+  - Three calibrated dark palettes: **Default Graphite**, **Catppuccin Mocha**, and **Rosé Pine** (persisted locally with zero theme flash on load).
+  - Zero-dependency **Web Audio API** sound effects (no MP3 assets): rotary-encoder problem switch ticks, grade triggers, per-case ticks, and distinct minimal completion cues for `100/100`, partial, fail, and compile errors.
+
+---
+
+## Quick Start
+
+### Prerequisites
+
+- **Node.js** `20+` (with `npm`)
+- **GNU C++ Compiler (`g++`)** supporting `-std=c++17`
+
+### Run Locally
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start the full-stack dev server (Express API + Vite frontend on port 3000)
+npm run dev
+```
+
+Open **`http://localhost:3000`** in your browser.
+
+### Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Starts Express + Vite dev server on `http://localhost:3000` |
+| `npm run build` | Builds the production frontend bundle (`dist/`) |
+| `npm run start` | Runs the production server (`NODE_ENV=production tsx server.ts`) |
+| `npm run lint` | Runs TypeScript type checking (`tsc --noEmit`) |
+| `npm test` | Runs backend grading & registry unit tests via `node:test` |
+
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| `⌘K` / `Ctrl+K` | Open Command Palette (quick problem jump & actions) |
+| `⌘↵` / `Ctrl+↵` | Compile & grade active problem |
+| `⌘S` / `Ctrl+S` | Save changes in Web Editor to `solutions/<problem>/` |
+| `⌘B` / `Ctrl+B` | Toggle collapsible sidebar / slim icon rail |
+| `⌘,` / `Ctrl+,` | Open Settings (Sound effects & Theme switcher) |
+| `Alt+[` / `Alt+]` | Switch to previous / next problem |
+| `Esc` | Close active modal or palette |
+
+---
+
+## Verdict Legend
+
+| Symbol | Meaning | Description |
+| :---: | :--- | :--- |
+| `P` | **Accepted (AC)** | Output matches expected solution after whitespace normalization |
+| `-` | **Wrong Answer (WA)** | Program exited normally, but output differs from expected |
+| `T` | **Time Limit Exceeded (TLE)** | Execution exceeded the `1.0s` sandbox limit (`SIGKILL`) |
+| `x` | **Runtime Error (RE)** | Non-zero exit code or crash signal (`SIGSEGV`, `SIGABRT`, etc.) |
+| `M` | **Memory Limit Exceeded (MLE)** | Memory usage exceeded the problem's memory limit |
+| `C` | **Compile Error (CE)** | `g++ -std=c++17 -O3` failed; shows parsed file, line, and stderr |
+
+---
+
+## Architecture & Directory Layout
+
+```text
+.
+├── server.ts            # Express + Vite full-stack entry point (port 3000)
+├── server/
+│   ├── registry.ts      # Problem discovery, difficulty mapping, README catalog parser
+│   ├── grader.ts        # Sandboxed g++ compiler, header aliaser, SSE testcase runner
+│   ├── normalize.ts     # Output normalization, diff builder, compiler error parser
+│   └── storage.ts       # Auto-scaffolded solutions/ I/O & cached submission history
+├── src/
+│   ├── App.tsx          # Main workspace shell, shortcuts, SSE grading orchestration
+│   ├── components/      # ProblemSidebar, VerdictBar, TerminalPassStamp, CppCodeView,
+│   │                    # TestcaseDiffModal, StatementModal, CommandPalette, SettingsModal
+│   └── utils/           # Procedural Web Audio engine, theme tokens, formatters, stamp frames
+├── problems/            # Read-only ground-truth dataset (statements, attachments, managers, testcases)
+├── solutions/           # Local student workspace synced automatically with the UI
+├── DESIGN.md            # Open-standard design system specification & theme tokens
+└── SPEC.md              # Detailed functional & API specification
+```
+
+### Grading Isolation & Domain Rules
+
+1. **Read-Only Problem Dataset**: Everything inside `problems/` is strictly read-only. Every grading run stages a fresh temporary build workspace so student code never pollutes attachments or testcases.
+2. **Manager Overlay Priority**: Files inside `problems/<id>/managers/` (such as `main_grader.cpp`) automatically override files from `problems/<id>/attachment/`.
+3. **Header Aliasing**: Problems whose grader driver includes `"student.h"` while the attachment uses a custom header (`replace.h`, `shift.h`, `tree.h`, `densegraph.h`, `sparsegraph.h`) are automatically aliased to both filenames during compilation.
+4. **Output Normalization**: Normalizes `\r\n` to `\n`, strips trailing whitespace per line, and strips trailing blank lines before comparison.
+
+---
+
+## Design System
+
+Visual tokens, typography rules, component specs, motion choreography, and audio synthesis details for **Default Graphite**, **Catppuccin Mocha**, and **Rosé Pine** are documented in [`DESIGN.md`](DESIGN.md).
+
+---
 
 # CEDT Data Structures Problems
 
-Scraped from [CEDT Grader](https://cedt-grader.nattee.net).
+Scraped and curated from [CEDT Grader](https://cedt-grader.nattee.net). Each row links directly to the problem directory and PDF statement in `problems/`.
 
+> **Note:** The catalog tables below are also read by `server/registry.ts` to preserve problem grouping, display titles, and tags.
 
 ## 11 Nov
 
@@ -73,4 +187,3 @@ Scraped from [CEDT Grader](https://cedt-grader.nattee.net).
 | 40 | [`69_DS2`](problems/69_DS2/) | The Grand Hotel | Mock Exam · DataAlgo | [PDF](problems/69_DS2/statement.pdf) | - | 20 TCs |
 | 41 | [`69_DS3`](problems/69_DS3/) | QueueAdvancedFusion | Mock Exam · DataAlgo | [PDF](problems/69_DS3/statement.pdf) | 3 files | 20 TCs |
 | 42 | [`69_DS4`](problems/69_DS4/) | Segment Rotator | Mock Exam · DataAlgo | [PDF](problems/69_DS4/statement.pdf) | 3 files | 20 TCs |
-

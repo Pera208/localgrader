@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import type { ProblemDifficulty, ProblemSummary } from '../types/grader';
+import type { RotaryDirection } from '../utils/sound';
 import { filterProblems } from '../utils/workspaceHelpers';
 import { DifficultyMeter } from './DifficultyMeter';
 import { BrandLogo } from './BrandLogo';
@@ -18,7 +19,7 @@ import { BrandLogo } from './BrandLogo';
 interface ProblemSidebarProps {
   problems: ProblemSummary[];
   selectedId: string | null;
-  onSelect: (id: string) => void;
+  onSelect: (id: string, direction?: RotaryDirection) => void;
   solvedCount: number;
   totalCount: number;
   collapsed: boolean;
@@ -280,7 +281,7 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
                             <button
                               type="button"
                               onClick={() => {
-                                onSelect(problem.id);
+                                onSelect(problem.id, 'select');
                                 onCloseMobile();
                               }}
                               aria-current={isSelected ? 'page' : undefined}
@@ -398,7 +399,7 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
         <button
           type="button"
           disabled={!prevProblemId}
-          onClick={() => prevProblemId && onSelect(prevProblemId)}
+          onClick={() => prevProblemId && onSelect(prevProblemId, 'prev')}
           title="Previous problem (Alt+[)"
           aria-label="Previous problem"
           className="flex h-8 w-8 items-center justify-center rounded-lg text-tx-muted transition-colors hover:bg-bg-surface hover:text-tx-primary disabled:opacity-30"
@@ -408,7 +409,7 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
         <button
           type="button"
           disabled={!nextProblemId}
-          onClick={() => nextProblemId && onSelect(nextProblemId)}
+          onClick={() => nextProblemId && onSelect(nextProblemId, 'next')}
           title="Next problem (Alt+])"
           aria-label="Next problem"
           className="flex h-8 w-8 items-center justify-center rounded-lg text-tx-muted transition-colors hover:bg-bg-surface hover:text-tx-primary disabled:opacity-30"

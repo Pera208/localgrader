@@ -20,6 +20,7 @@ import {
   computeRuntimeBarHeightPct,
   findFirstFailedCase,
 } from '../utils/workspaceHelpers';
+import { TerminalPassStamp } from './TerminalPassStamp';
 
 export interface LiveGradingState {
   phase: 'compiling' | 'running';
@@ -137,18 +138,30 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
   const firstFailure =
     !isGrading && result && result.compiled ? findFirstFailedCase(result.cases) : null;
 
+  const isPerfect = !isGrading && Boolean(result && result.compiled && result.score === 100);
+
   return (
     <section
       aria-label="Grading verdicts"
-      className="relative overflow-hidden rounded-xl border border-tx-primary/[0.08] bg-bg-surface px-5 py-4"
+      data-perfect={isPerfect ? 'true' : 'false'}
+      className={`relative overflow-hidden rounded-xl border bg-bg-surface px-5 py-4 transition-colors duration-300 ${
+        isPerfect ? 'border-accent/30' : 'border-tx-primary/[0.08]'
+      }`}
     >
-      {/* Subtle single-pass accent shimmer on 100/100 AC */}
+      {/* Subtle 1px top accent hairline trace + single-pass shimmer on 100/100 AC */}
       {perfectSweepKey && (
-        <div
-          key={perfectSweepKey}
-          aria-hidden="true"
-          className="animate-ac-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-accent/15 to-transparent"
-        />
+        <>
+          <div
+            key={`trace-${perfectSweepKey}`}
+            aria-hidden="true"
+            className="animate-ac-top-trace pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-accent/20 via-accent to-accent/35"
+          />
+          <div
+            key={`sweep-${perfectSweepKey}`}
+            aria-hidden="true"
+            className="animate-ac-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-accent/15 to-transparent"
+          />
+        </>
       )}
 
       {/* Top bar: Verdict cells + score + total time */}
@@ -187,8 +200,8 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
             <button
               type="button"
               onClick={onToggleSound}
-              title={soundEnabled ? 'Mute grading audio cues' : 'Enable grading audio cues'}
-              aria-label={soundEnabled ? 'Mute grading sound' : 'Enable grading sound'}
+              title={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+              aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
               aria-pressed={soundEnabled}
               className="ml-auto inline-flex h-6 w-6 items-center justify-center rounded text-tx-muted transition-colors hover:bg-bg-elevated hover:text-tx-primary sm:ml-1"
             >
@@ -206,7 +219,12 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
               data-testid="verdict-strip"
               className="mt-3 flex flex-wrap items-center gap-1.5 font-mono"
             >
-              <span aria-hidden="true" className="mr-0.5 text-[16px] text-tx-subtle">
+              <span
+                aria-hidden="true"
+                className={`mr-0.5 text-[16px] transition-colors duration-300 ${
+                  isPerfect ? 'text-accent/75' : 'text-tx-subtle'
+                }`}
+              >
                 [
               </span>
               {activeCases.map((tc, idx) => {
@@ -224,9 +242,10 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                 }
 
                 const style = getVerdictStyle(tc.verdict);
+                const usePerfectWave = Boolean(perfectSweepKey && tc.verdict === 'P');
                 return (
                   <button
-                    key={caseNum}
+                    key={usePerfectWave ? `${caseNum}-${perfectSweepKey}` : caseNum}
                     type="button"
                     onClick={() => onSelectCase(tc.caseNum)}
                     onMouseEnter={() => setHoveredCase(tc)}
@@ -234,7 +253,10 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                     disabled={tc.verdict === 'C'}
                     title={`Case #${tc.caseNum}: ${tc.label} (${formatTimeMs(tc.timeMs)})`}
                     aria-label={`Inspect testcase ${tc.caseNum}: ${tc.label}, ${formatTimeMs(tc.timeMs)}`}
-                    className={`animate-verdict-pop inline-flex h-8 w-8 items-center justify-center rounded-md border text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/50 ${
+                    style={usePerfectWave ? { animationDelay: `${idx * 34}ms` } : undefined}
+                    className={`${
+                      usePerfectWave ? 'animate-ac-cell-wave' : 'animate-verdict-pop'
+                    } inline-flex h-8 w-8 items-center justify-center rounded-md border text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/50 ${
                       tc.verdict === 'C' ? 'cursor-default opacity-80' : 'cursor-pointer'
                     } ${style.cellClass}`}
                   >
@@ -242,7 +264,12 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                   </button>
                 );
               })}
-              <span aria-hidden="true" className="ml-0.5 text-[16px] text-tx-subtle">
+              <span
+                aria-hidden="true"
+                className={`ml-0.5 text-[16px] transition-colors duration-300 ${
+                  isPerfect ? 'text-accent/75' : 'text-tx-subtle'
+                }`}
+              >
                 ]
               </span>
             </div>
@@ -305,10 +332,11 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
             <div className="sm:text-right">
               <div className="text-[11px] text-tx-muted">Score</div>
               <div
+                key={perfectSweepKey ? `score-${perfectSweepKey}` : 'score'}
                 data-testid="verdict-score"
                 className={`mt-0.5 font-mono text-[24px] font-medium leading-none tabular-nums ${
                   targetScore === 100
-                    ? 'text-accent'
+                    ? `text-accent ${perfectSweepKey ? 'animate-ac-score-lock' : ''}`
                     : targetScore !== null && targetScore > 0
                       ? 'text-warning'
                       : 'text-tx-primary'
@@ -333,9 +361,17 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
       {!isGrading && result && result.compiled && (
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-tx-primary/[0.06] pt-3 text-[12px] text-tx-muted">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-mono tabular-nums text-tx-secondary">
-              {passedCount}/{result.totalCount} passed
-            </span>
+            {isPerfect && perfectSweepKey && passedCount !== null ? (
+              <TerminalPassStamp
+                passedCount={passedCount}
+                totalCount={result.totalCount}
+                triggerKey={perfectSweepKey}
+              />
+            ) : (
+              <span className="font-mono tabular-nums text-tx-secondary">
+                {passedCount}/{result.totalCount} passed
+              </span>
+            )}
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
               Peak memory {formatMemory(result.maxMemoryKb)}
