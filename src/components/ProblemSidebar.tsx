@@ -13,6 +13,7 @@ import {
 import type { ProblemDifficulty, ProblemSummary } from '../types/grader';
 import { filterProblems } from '../utils/workspaceHelpers';
 import { DifficultyMeter } from './DifficultyMeter';
+import { BrandLogo } from './BrandLogo';
 
 interface ProblemSidebarProps {
   problems: ProblemSummary[];
@@ -82,12 +83,7 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
       <div className="border-b border-[#ededed]/[0.08] px-4 py-4">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span
-              aria-hidden="true"
-              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#232325] font-mono text-[12px] font-semibold text-[#4cc38a] ring-1 ring-inset ring-[#ededed]/[0.08]"
-            >
-              P
-            </span>
+            <BrandLogo className="h-7 w-7 shrink-0" />
             <span className="truncate text-[15px] font-semibold tracking-[-0.01em] text-[#ededed] whitespace-nowrap">
               CEDT Local Grader
             </span>
@@ -370,8 +366,18 @@ export const ProblemSidebar: React.FC<ProblemSidebarProps> = ({
         <button
           type="button"
           onClick={onToggleCollapse}
-          title="Expand sidebar (⌘B)"
+          title="CEDT Local Grader — Expand sidebar (⌘B)"
           aria-label="Expand sidebar"
+          className="flex h-8 w-8 items-center justify-center rounded-lg transition-transform hover:scale-[1.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40"
+        >
+          <BrandLogo className="h-7 w-7" />
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          title="Expand sidebar (⌘B)"
+          aria-label="Expand sidebar panel"
           className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#19191b] text-[#d4d4d8] ring-1 ring-inset ring-[#ededed]/[0.08] transition-colors hover:bg-[#232325] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40"
         >
           <PanelLeftOpen className="h-4 w-4" strokeWidth={1.5} />
