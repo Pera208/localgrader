@@ -4,19 +4,19 @@ import { tokenizeCppLine, type CodeToken } from '../utils/format';
 function tokenColorClass(type: CodeToken['type']): string {
   switch (type) {
     case 'keyword':
-      return 'text-[#d8a657]';
+      return 'text-syn-keyword';
     case 'type':
-      return 'text-[#7daea3]';
+      return 'text-syn-type';
     case 'string':
-      return 'text-[#a9b665]';
+      return 'text-syn-string';
     case 'comment':
-      return 'text-[#76767d]';
+      return 'text-syn-comment';
     case 'preproc':
-      return 'text-[#c997c6]';
+      return 'text-syn-preproc';
     case 'number':
-      return 'text-[#e78a4e]';
+      return 'text-syn-number';
     default:
-      return 'text-[#e6e6e8]';
+      return 'text-syn-plain';
   }
 }
 
@@ -29,7 +29,7 @@ export const CppCodePreview: React.FC<CppCodePreviewProps> = ({ code, highlightL
   const lines = useMemo(() => code.split('\n'), [code]);
 
   return (
-    <div className="relative flex-1 overflow-auto bg-[#141415] font-mono text-[13px] leading-[1.6]">
+    <div className="relative flex-1 overflow-auto bg-bg-base font-mono text-[13px] leading-[1.6]">
       <div className="min-w-max py-3">
         {lines.map((line, idx) => {
           const lineNo = idx + 1;
@@ -39,12 +39,12 @@ export const CppCodePreview: React.FC<CppCodePreviewProps> = ({ code, highlightL
             <div
               key={lineNo}
               className={`flex px-4 ${
-                isHighlighted ? 'bg-[#e5484d]/12' : 'hover:bg-[#ededed]/[0.025]'
+                isHighlighted ? 'bg-danger/12' : 'hover:bg-tx-primary/[0.025]'
               }`}
             >
               <span
                 className={`w-10 shrink-0 select-none pr-4 text-right tabular-nums ${
-                  isHighlighted ? 'text-[#e5484d]' : 'text-[#5b5b62]'
+                  isHighlighted ? 'text-danger' : 'text-tx-subtle'
                 }`}
               >
                 {lineNo}
@@ -143,19 +143,19 @@ export const CppCodeEditor: React.FC<CppCodeEditorProps> = ({
   };
 
   return (
-    <div className="relative flex flex-1 overflow-hidden bg-[#141415] font-mono text-[13px] leading-[1.6]">
+    <div className="relative flex flex-1 overflow-hidden bg-bg-base font-mono text-[13px] leading-[1.6]">
       {/* Line number gutter */}
       <div
         ref={gutterRef}
         aria-hidden="true"
-        className="w-12 shrink-0 select-none overflow-hidden border-r border-[#ededed]/[0.06] bg-[#111112] py-3 pr-3 text-right tabular-nums text-[#5b5b62]"
+        className="w-12 shrink-0 select-none overflow-hidden border-r border-tx-primary/[0.06] bg-bg-gutter py-3 pr-3 text-right tabular-nums text-tx-subtle"
       >
         {lines.map((_, idx) => {
           const lineNo = idx + 1;
           return (
             <div
               key={lineNo}
-              className={highlightLine === lineNo ? 'text-[#e5484d]' : undefined}
+              className={highlightLine === lineNo ? 'text-danger' : undefined}
             >
               {lineNo}
             </div>
@@ -177,7 +177,7 @@ export const CppCodeEditor: React.FC<CppCodeEditorProps> = ({
             return (
               <div
                 key={lineNo}
-                className={isHighlighted ? '-mx-4 bg-[#e5484d]/12 px-4' : undefined}
+                className={isHighlighted ? '-mx-4 bg-danger/12 px-4' : undefined}
               >
                 {tokens.length === 0 ? (
                   '\u00A0'
@@ -209,7 +209,7 @@ export const CppCodeEditor: React.FC<CppCodeEditorProps> = ({
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
-          className="absolute inset-0 h-full w-full resize-none overflow-auto bg-transparent py-3 pl-4 pr-6 font-mono text-[13px] leading-[1.6] text-transparent caret-[#ededed] outline-none whitespace-pre [font-variant-ligatures:none]"
+          className="absolute inset-0 h-full w-full resize-none overflow-auto bg-transparent py-3 pl-4 pr-6 font-mono text-[13px] leading-[1.6] text-transparent caret-tx-primary outline-none whitespace-pre [font-variant-ligatures:none]"
         />
       </div>
     </div>

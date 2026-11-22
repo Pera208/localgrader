@@ -21,8 +21,18 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('cedt_theme');
+          if (t === 'catppuccin-mocha' || t === 'rose-pine' || t === 'default') {
+            document.documentElement.dataset.theme = t;
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#141415] text-[#ededed] antialiased selection:bg-[#4cc38a]/25 selection:text-[#ededed]">
+  <body class="bg-bg-base text-tx-primary antialiased selection:bg-accent/25 selection:text-tx-primary">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

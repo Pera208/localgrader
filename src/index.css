@@ -1,23 +1,194 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/* ==========================================================================
+   Semantic Theme Tokens
+   Default Graphite | Catppuccin Mocha | Rosé Pine
+   ========================================================================== */
+:root,
+[data-theme="default"] {
+  --bg-deep: #0f0f10;
+  --bg-gutter: #111112;
+  --bg-base: #141415;
+  --bg-surface: #19191b;
+  --bg-elevated: #232325;
+  --bg-hover: #2b2b2e;
+
+  --text-primary: #ededed;
+  --text-strong: #d4d4d8;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --text-subtle: #5b5b62;
+  --text-faint: #76767d;
+
+  --border-rgb: 237 237 237;
+  --border-subtle: rgba(237, 237, 237, 0.06);
+  --border-default: rgba(237, 237, 237, 0.08);
+  --border-strong: rgba(237, 237, 237, 0.12);
+
+  --accent: #4cc38a;
+  --warning: #e5a03c;
+  --danger: #e5484d;
+  --danger-hover: #f38b8e;
+  --danger-soft: #f3b0b2;
+  --verdict-re: #eb6f92;
+  --verdict-mle: #b794f4;
+
+  --cta-bg: #ededed;
+  --cta-hover: #ffffff;
+  --cta-text: #0f0f10;
+
+  --syn-keyword: #d8a657;
+  --syn-type: #7daea3;
+  --syn-string: #a9b665;
+  --syn-comment: #76767d;
+  --syn-preproc: #c997c6;
+  --syn-number: #e78a4e;
+  --syn-plain: #e6e6e8;
+
+  --scrollbar-thumb: rgba(237, 237, 237, 0.12);
+  --scrollbar-thumb-hover: rgba(237, 237, 237, 0.22);
+}
+
+[data-theme="catppuccin-mocha"] {
+  --bg-deep: #11111b;      /* Crust */
+  --bg-gutter: #141421;    /* Between Crust & Mantle */
+  --bg-base: #181825;      /* Mantle */
+  --bg-surface: #1e1e2e;   /* Base */
+  --bg-elevated: #313244;  /* Surface0 */
+  --bg-hover: #45475a;     /* Surface1 */
+
+  --text-primary: #cdd6f4;   /* Text */
+  --text-strong: #bac2de;    /* Subtext1 */
+  --text-secondary: #a6adc8; /* Subtext0 */
+  --text-muted: #9399b2;     /* Overlay2 */
+  --text-subtle: #6c7086;    /* Overlay0 */
+  --text-faint: #7f849c;     /* Overlay1 */
+
+  --border-rgb: 205 214 244;
+  --border-subtle: rgba(205, 214, 244, 0.06);
+  --border-default: rgba(205, 214, 244, 0.1);
+  --border-strong: rgba(205, 214, 244, 0.16);
+
+  --accent: #a6e3a1;       /* Green */
+  --warning: #f9e2af;      /* Yellow */
+  --danger: #f38ba8;       /* Red */
+  --danger-hover: #f5c2e7; /* Pink */
+  --danger-soft: #f5c2e7;  /* Pink */
+  --verdict-re: #fab387;   /* Peach */
+  --verdict-mle: #cba6f7;  /* Mauve */
+
+  --cta-bg: #cba6f7;       /* Mauve */
+  --cta-hover: #d8bcfa;
+  --cta-text: #11111b;     /* Crust */
+
+  --syn-keyword: #cba6f7;  /* Mauve */
+  --syn-type: #89b4fa;     /* Blue */
+  --syn-string: #a6e3a1;   /* Green */
+  --syn-comment: #6c7086;  /* Overlay0 */
+  --syn-preproc: #f5c2e7;  /* Pink */
+  --syn-number: #fab387;   /* Peach */
+  --syn-plain: #cdd6f4;    /* Text */
+
+  --scrollbar-thumb: rgba(205, 214, 244, 0.14);
+  --scrollbar-thumb-hover: rgba(205, 214, 244, 0.24);
+}
+
+[data-theme="rose-pine"] {
+  --bg-deep: #151320;      /* Deep Base */
+  --bg-gutter: #171522;    /* Deep Base */
+  --bg-base: #191724;      /* Base */
+  --bg-surface: #1f1d2e;   /* Surface */
+  --bg-elevated: #26233a;  /* Overlay */
+  --bg-hover: #312d49;     /* Highlight */
+
+  --text-primary: #e0def4;   /* Text */
+  --text-strong: #d4d1ec;
+  --text-secondary: #908caa; /* Subtle */
+  --text-muted: #8b86a6;     /* Accessible muted */
+  --text-subtle: #6e6a86;    /* Muted */
+  --text-faint: #7d7896;
+
+  --border-rgb: 224 222 244;
+  --border-subtle: rgba(224, 222, 244, 0.06);
+  --border-default: rgba(224, 222, 244, 0.1);
+  --border-strong: rgba(224, 222, 244, 0.16);
+
+  --accent: #9ccfd8;       /* Foam */
+  --warning: #f6c177;      /* Gold */
+  --danger: #eb6f92;       /* Love */
+  --danger-hover: #f399b2;
+  --danger-soft: #f3a6bc;
+  --verdict-re: #ebbcba;   /* Rose */
+  --verdict-mle: #c4a7e7;  /* Iris */
+
+  --cta-bg: #ebbcba;       /* Rose */
+  --cta-hover: #f2ccc9;
+  --cta-text: #191724;     /* Base */
+
+  --syn-keyword: #ebbcba;  /* Rose */
+  --syn-type: #9ccfd8;     /* Foam */
+  --syn-string: #f6c177;   /* Gold */
+  --syn-comment: #6e6a86;  /* Muted */
+  --syn-preproc: #c4a7e7;  /* Iris */
+  --syn-number: #eb6f92;   /* Love */
+  --syn-plain: #e0def4;    /* Text */
+
+  --scrollbar-thumb: rgba(224, 222, 244, 0.14);
+  --scrollbar-thumb-hover: rgba(224, 222, 244, 0.24);
+}
+
+@theme inline {
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-bg-deep: var(--bg-deep);
+  --color-bg-gutter: var(--bg-gutter);
+  --color-bg-base: var(--bg-base);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-hover: var(--bg-hover);
+
+  --color-tx-primary: var(--text-primary);
+  --color-tx-strong: var(--text-strong);
+  --color-tx-secondary: var(--text-secondary);
+  --color-tx-muted: var(--text-muted);
+  --color-tx-subtle: var(--text-subtle);
+  --color-tx-faint: var(--text-faint);
+
+  --color-accent: var(--accent);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-verdict-re: var(--verdict-re);
+  --color-verdict-mle: var(--verdict-mle);
+
+  --color-cta-bg: var(--cta-bg);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-text: var(--cta-text);
+
+  --color-syn-keyword: var(--syn-keyword);
+  --color-syn-type: var(--syn-type);
+  --color-syn-string: var(--syn-string);
+  --color-syn-comment: var(--syn-comment);
+  --color-syn-preproc: var(--syn-preproc);
+  --color-syn-number: var(--syn-number);
+  --color-syn-plain: var(--syn-plain);
 }
 
 @layer base {
   html {
     color-scheme: dark;
     font-family: var(--font-sans);
-    background-color: #141415;
-    color: #ededed;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
   }
 
   body {
     margin: 0;
-    background-color: #141415;
-    color: #ededed;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
@@ -28,7 +199,7 @@
   }
 }
 
-/* Custom quiet dark scrollbars matching the graphite ramp */
+/* Custom quiet dark scrollbars matching the active theme */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -39,12 +210,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(237, 237, 237, 0.12);
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(237, 237, 237, 0.22);
+  background: var(--scrollbar-thumb-hover);
 }
 
 @keyframes verdict-pop {

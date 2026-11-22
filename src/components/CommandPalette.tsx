@@ -7,6 +7,7 @@ import {
   PanelLeft,
   Play,
   Search,
+  Settings,
   X,
 } from 'lucide-react';
 import type { ProblemSummary } from '../types/grader';
@@ -30,6 +31,7 @@ interface CommandPaletteProps {
   onToggleSidebar: () => void;
   onToggleMode: () => void;
   onOpenStatement: () => void;
+  onOpenSettings: () => void;
   onClose: () => void;
 }
 
@@ -42,6 +44,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onToggleSidebar,
   onToggleMode,
   onOpenStatement,
+  onOpenSettings,
   onClose,
 }) => {
   const [query, setQuery] = useState('');
@@ -54,7 +57,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'action-grade',
         label: 'Grade current solution',
         shortcut: '⌘↵',
-        icon: <Play className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={1.75} />,
+        icon: <Play className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />,
         run: () => {
           onClose();
           onGrade();
@@ -64,7 +67,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'action-sidebar',
         label: 'Toggle sidebar',
         shortcut: '⌘B',
-        icon: <PanelLeft className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />,
+        icon: <PanelLeft className="h-3.5 w-3.5 text-tx-secondary" strokeWidth={1.5} />,
         run: () => {
           onClose();
           onToggleSidebar();
@@ -73,7 +76,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'action-mode',
         label: 'Switch Local sync / Web editor',
-        icon: <Code2 className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />,
+        icon: <Code2 className="h-3.5 w-3.5 text-tx-secondary" strokeWidth={1.5} />,
         run: () => {
           onClose();
           onToggleMode();
@@ -82,10 +85,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'action-pdf',
         label: 'View statement PDF',
-        icon: <FileText className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />,
+        icon: <FileText className="h-3.5 w-3.5 text-tx-secondary" strokeWidth={1.5} />,
         run: () => {
           onClose();
           onOpenStatement();
+        },
+      },
+      {
+        id: 'action-settings',
+        label: 'Open settings (Theme & Sound)',
+        shortcut: '⌘,',
+        icon: <Settings className="h-3.5 w-3.5 text-tx-secondary" strokeWidth={1.5} />,
+        run: () => {
+          onClose();
+          onOpenSettings();
         },
       },
     ];
@@ -93,7 +106,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     const q = query.trim().toLowerCase();
     if (!q) return all;
     return all.filter((a) => a.label.toLowerCase().includes(q));
-  }, [query, onClose, onGrade, onToggleSidebar, onToggleMode, onOpenStatement]);
+  }, [query, onClose, onGrade, onToggleSidebar, onToggleMode, onOpenStatement, onOpenSettings]);
 
   const matchedProblems = useMemo(
     () => filterProblems(problems, query, 'all'),
@@ -166,11 +179,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         aria-label="Quick jump and commands"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
-        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-[#ededed]/[0.12] bg-[#19191b] shadow-2xl"
+        className="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-tx-primary/[0.12] bg-bg-surface shadow-2xl"
       >
         {/* Search bar */}
-        <div className="flex items-center gap-3 border-b border-[#ededed]/[0.08] px-4 py-3.5">
-          <Search className="h-4 w-4 shrink-0 text-[#85858b]" strokeWidth={1.5} />
+        <div className="flex items-center gap-3 border-b border-tx-primary/[0.08] px-4 py-3.5">
+          <Search className="h-4 w-4 shrink-0 text-tx-muted" strokeWidth={1.5} />
           <input
             ref={inputRef}
             type="text"
@@ -181,13 +194,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             }}
             placeholder="Jump to problem or run command"
             aria-label="Jump to problem or run command"
-            className="flex-1 bg-transparent text-[14px] text-[#ededed] placeholder-[#85858b] outline-none"
+            className="flex-1 bg-transparent text-[14px] text-tx-primary placeholder-tx-muted outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command palette"
-            className="flex h-7 w-7 items-center justify-center rounded-md text-[#85858b] hover:bg-[#232325] hover:text-[#ededed]"
+            className="flex h-7 w-7 items-center justify-center rounded-md text-tx-muted hover:bg-bg-elevated hover:text-tx-primary"
           >
             <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
@@ -196,14 +209,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         {/* Results */}
         <div className="flex-1 overflow-y-auto p-2">
           {flatItems.length === 0 ? (
-            <div className="py-10 text-center text-[13px] text-[#85858b]">
+            <div className="py-10 text-center text-[13px] text-tx-muted">
               No matching problems or commands
             </div>
           ) : (
             <>
               {matchedProblems.length > 0 && (
                 <div className="mb-2">
-                  <div className="px-2.5 py-1.5 text-[11px] font-medium text-[#85858b]">
+                  <div className="px-2.5 py-1.5 text-[11px] font-medium text-tx-muted">
                     Problems ({matchedProblems.length})
                   </div>
                   <div className="space-y-0.5">
@@ -217,19 +230,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={() => executeItem(idx)}
                           className={`flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
-                            isActive ? 'bg-[#232325] text-[#ededed]' : 'text-[#a1a1a6] hover:bg-[#232325]/60'
+                            isActive ? 'bg-bg-elevated text-tx-primary' : 'text-tx-secondary hover:bg-bg-elevated/60'
                           }`}
                         >
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2">
-                              <span className="truncate font-mono text-[13px] text-[#ededed]">
+                              <span className="truncate font-mono text-[13px] text-tx-primary">
                                 {problem.code}
                               </span>
                               {isCurrent && (
-                                <span className="text-[11px] text-[#85858b]">current</span>
+                                <span className="text-[11px] text-tx-muted">current</span>
                               )}
                             </div>
-                            <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[#85858b]">
+                            <div className="mt-0.5 flex items-center gap-1.5 text-[12px] text-tx-muted">
                               <span className="truncate">{problem.title}</span>
                               <span aria-hidden="true">·</span>
                               <span className="shrink-0">{problem.group}</span>
@@ -249,16 +262,16 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                           <div className="flex shrink-0 items-center gap-1.5 font-mono text-[12px] tabular-nums">
                             {problem.status === 'solved' ? (
                               <>
-                                <Check className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={2} />
-                                <span className="text-[#4cc38a]">100</span>
+                                <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2} />
+                                <span className="text-accent">100</span>
                               </>
                             ) : problem.status === 'attempted' ? (
                               <>
-                                <CircleDashed className="h-3.5 w-3.5 text-[#e5a03c]" strokeWidth={1.75} />
-                                <span className="text-[#e5a03c]">{problem.bestScore ?? 0}</span>
+                                <CircleDashed className="h-3.5 w-3.5 text-warning" strokeWidth={1.75} />
+                                <span className="text-warning">{problem.bestScore ?? 0}</span>
                               </>
                             ) : (
-                              <span className="text-[#5b5b62]">—</span>
+                              <span className="text-tx-subtle">—</span>
                             )}
                           </div>
                         </button>
@@ -270,7 +283,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
               {quickActions.length > 0 && (
                 <div>
-                  <div className="px-2.5 py-1.5 text-[11px] font-medium text-[#85858b]">
+                  <div className="px-2.5 py-1.5 text-[11px] font-medium text-tx-muted">
                     Commands
                   </div>
                   <div className="space-y-0.5">
@@ -284,7 +297,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                           onMouseEnter={() => setActiveIndex(idx)}
                           onClick={() => executeItem(idx)}
                           className={`flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
-                            isActive ? 'bg-[#232325] text-[#ededed]' : 'text-[#a1a1a6] hover:bg-[#232325]/60'
+                            isActive ? 'bg-bg-elevated text-tx-primary' : 'text-tx-secondary hover:bg-bg-elevated/60'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 text-[13px]">
@@ -292,7 +305,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                             <span>{action.label}</span>
                           </span>
                           {action.shortcut && (
-                            <kbd className="rounded border border-[#ededed]/10 bg-[#141415] px-1.5 py-0.5 font-mono text-[11px] text-[#85858b]">
+                            <kbd className="rounded border border-tx-primary/10 bg-bg-base px-1.5 py-0.5 font-mono text-[11px] text-tx-muted">
                               {action.shortcut}
                             </kbd>
                           )}
@@ -307,22 +320,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer keyboard legend */}
-        <div className="flex items-center justify-between border-t border-[#ededed]/[0.06] bg-[#141415] px-4 py-2 text-[11px] text-[#85858b]">
+        <div className="flex items-center justify-between border-t border-tx-primary/[0.06] bg-bg-base px-4 py-2 text-[11px] text-tx-muted">
           <div className="flex items-center gap-3">
             <span>
-              <kbd className="rounded border border-[#ededed]/10 bg-[#19191b] px-1 py-0.5 font-mono text-[10px]">
+              <kbd className="rounded border border-tx-primary/10 bg-bg-surface px-1 py-0.5 font-mono text-[10px]">
                 ↑↓
               </kbd>{' '}
               navigate
             </span>
             <span>
-              <kbd className="rounded border border-[#ededed]/10 bg-[#19191b] px-1 py-0.5 font-mono text-[10px]">
+              <kbd className="rounded border border-tx-primary/10 bg-bg-surface px-1 py-0.5 font-mono text-[10px]">
                 ↵
               </kbd>{' '}
               select
             </span>
             <span>
-              <kbd className="rounded border border-[#ededed]/10 bg-[#19191b] px-1 py-0.5 font-mono text-[10px]">
+              <kbd className="rounded border border-tx-primary/10 bg-bg-surface px-1 py-0.5 font-mono text-[10px]">
                 esc
               </kbd>{' '}
               close

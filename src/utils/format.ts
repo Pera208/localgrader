@@ -46,54 +46,54 @@ export function getVerdictStyle(code: VerdictCode): VerdictStyle {
         code: 'P',
         label: 'Accepted',
         shortLabel: 'AC',
-        textClass: 'text-[#4cc38a]',
-        cellClass: 'bg-[#4cc38a]/12 text-[#4cc38a] border-[#4cc38a]/30 hover:bg-[#4cc38a]/20',
-        borderClass: 'border-[#4cc38a]/30',
+        textClass: 'text-accent',
+        cellClass: 'bg-accent/12 text-accent border-accent/30 hover:bg-accent/20',
+        borderClass: 'border-accent/30',
       };
     case '-':
       return {
         code: '-',
         label: 'Wrong Answer',
         shortLabel: 'WA',
-        textClass: 'text-[#e5484d]',
-        cellClass: 'bg-[#e5484d]/12 text-[#e5484d] border-[#e5484d]/30 hover:bg-[#e5484d]/20',
-        borderClass: 'border-[#e5484d]/30',
+        textClass: 'text-danger',
+        cellClass: 'bg-danger/12 text-danger border-danger/30 hover:bg-danger/20',
+        borderClass: 'border-danger/30',
       };
     case 'T':
       return {
         code: 'T',
         label: 'Time Limit Exceeded',
         shortLabel: 'TLE',
-        textClass: 'text-[#e5a03c]',
-        cellClass: 'bg-[#e5a03c]/12 text-[#e5a03c] border-[#e5a03c]/30 hover:bg-[#e5a03c]/20',
-        borderClass: 'border-[#e5a03c]/30',
+        textClass: 'text-warning',
+        cellClass: 'bg-warning/12 text-warning border-warning/30 hover:bg-warning/20',
+        borderClass: 'border-warning/30',
       };
     case 'x':
       return {
         code: 'x',
         label: 'Runtime Error',
         shortLabel: 'RE',
-        textClass: 'text-[#eb6f92]',
-        cellClass: 'bg-[#eb6f92]/12 text-[#eb6f92] border-[#eb6f92]/30 hover:bg-[#eb6f92]/20',
-        borderClass: 'border-[#eb6f92]/30',
+        textClass: 'text-verdict-re',
+        cellClass: 'bg-verdict-re/12 text-verdict-re border-verdict-re/30 hover:bg-verdict-re/20',
+        borderClass: 'border-verdict-re/30',
       };
     case 'M':
       return {
         code: 'M',
         label: 'Memory Limit Exceeded',
         shortLabel: 'MLE',
-        textClass: 'text-[#b794f4]',
-        cellClass: 'bg-[#b794f4]/12 text-[#b794f4] border-[#b794f4]/30 hover:bg-[#b794f4]/20',
-        borderClass: 'border-[#b794f4]/30',
+        textClass: 'text-verdict-mle',
+        cellClass: 'bg-verdict-mle/12 text-verdict-mle border-verdict-mle/30 hover:bg-verdict-mle/20',
+        borderClass: 'border-verdict-mle/30',
       };
     case 'C':
       return {
         code: 'C',
         label: 'Compile Error',
         shortLabel: 'CE',
-        textClass: 'text-[#e5484d]',
-        cellClass: 'bg-[#e5484d]/10 text-[#e5484d] border-[#e5484d]/25 hover:bg-[#e5484d]/18',
-        borderClass: 'border-[#e5484d]/25',
+        textClass: 'text-danger',
+        cellClass: 'bg-danger/10 text-danger border-danger/25 hover:bg-danger/18',
+        borderClass: 'border-danger/25',
       };
   }
 }

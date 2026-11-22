@@ -140,27 +140,27 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
   return (
     <section
       aria-label="Grading verdicts"
-      className="relative overflow-hidden rounded-xl border border-[#ededed]/[0.08] bg-[#19191b] px-5 py-4"
+      className="relative overflow-hidden rounded-xl border border-tx-primary/[0.08] bg-bg-surface px-5 py-4"
     >
-      {/* Subtle single-pass emerald shimmer on 100/100 AC */}
+      {/* Subtle single-pass accent shimmer on 100/100 AC */}
       {perfectSweepKey && (
         <div
           key={perfectSweepKey}
           aria-hidden="true"
-          className="animate-ac-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#4cc38a]/15 to-transparent"
+          className="animate-ac-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-accent/15 to-transparent"
         />
       )}
 
       {/* Top bar: Verdict cells + score + total time */}
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#a1a1a6]">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-tx-secondary">
             <span className="whitespace-nowrap">Cafe grader verdict</span>
             {isGrading && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="inline-flex items-center gap-1.5 text-[#ededed]">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-[#4cc38a]" strokeWidth={1.75} />
+                <span className="inline-flex items-center gap-1.5 text-tx-primary">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" strokeWidth={1.75} />
                   {liveState.phase === 'compiling'
                     ? 'Compiling with g++ -std=c++17 -O3'
                     : `Running ${liveState.completedCases.length}/${liveState.totalCases} testcases`}
@@ -170,11 +170,11 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
             {!isGrading && result && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums text-[#85858b] whitespace-nowrap">
+                <span className="font-mono tabular-nums text-tx-muted whitespace-nowrap">
                   {result.source === 'local' ? 'Local file' : 'Web submission'}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="text-[#85858b]">
+                <span className="text-tx-muted">
                   {result.compiled
                     ? hoveredCase
                       ? `Case #${hoveredCase.caseNum} · ${hoveredCase.label} · ${formatTimeMs(hoveredCase.timeMs)} · ${formatMemory(hoveredCase.memoryKb)}`
@@ -187,13 +187,13 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
             <button
               type="button"
               onClick={onToggleSound}
-              title={soundEnabled ? 'Mute grading audio cues' : 'Enable subtle grading audio cues'}
+              title={soundEnabled ? 'Mute grading audio cues' : 'Enable grading audio cues'}
               aria-label={soundEnabled ? 'Mute grading sound' : 'Enable grading sound'}
               aria-pressed={soundEnabled}
-              className="ml-auto inline-flex h-6 w-6 items-center justify-center rounded text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed] sm:ml-1"
+              className="ml-auto inline-flex h-6 w-6 items-center justify-center rounded text-tx-muted transition-colors hover:bg-bg-elevated hover:text-tx-primary sm:ml-1"
             >
               {soundEnabled ? (
-                <Volume2 className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={1.5} />
+                <Volume2 className="h-3.5 w-3.5 text-accent" strokeWidth={1.5} />
               ) : (
                 <VolumeX className="h-3.5 w-3.5" strokeWidth={1.5} />
               )}
@@ -206,7 +206,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
               data-testid="verdict-strip"
               className="mt-3 flex flex-wrap items-center gap-1.5 font-mono"
             >
-              <span aria-hidden="true" className="mr-0.5 text-[16px] text-[#5b5b62]">
+              <span aria-hidden="true" className="mr-0.5 text-[16px] text-tx-subtle">
                 [
               </span>
               {activeCases.map((tc, idx) => {
@@ -216,7 +216,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                     <span
                       key={caseNum}
                       aria-label={`Testcase ${caseNum}: pending`}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#ededed]/[0.06] bg-[#141415] text-[13px] text-[#5b5b62]"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-tx-primary/[0.06] bg-bg-base text-[13px] text-tx-subtle"
                     >
                       ·
                     </span>
@@ -234,7 +234,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                     disabled={tc.verdict === 'C'}
                     title={`Case #${tc.caseNum}: ${tc.label} (${formatTimeMs(tc.timeMs)})`}
                     aria-label={`Inspect testcase ${tc.caseNum}: ${tc.label}, ${formatTimeMs(tc.timeMs)}`}
-                    className={`animate-verdict-pop inline-flex h-8 w-8 items-center justify-center rounded-md border text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/50 ${
+                    className={`animate-verdict-pop inline-flex h-8 w-8 items-center justify-center rounded-md border text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/50 ${
                       tc.verdict === 'C' ? 'cursor-default opacity-80' : 'cursor-pointer'
                     } ${style.cellClass}`}
                   >
@@ -242,16 +242,16 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                   </button>
                 );
               })}
-              <span aria-hidden="true" className="ml-0.5 text-[16px] text-[#5b5b62]">
+              <span aria-hidden="true" className="ml-0.5 text-[16px] text-tx-subtle">
                 ]
               </span>
             </div>
           ) : (
-            <div className="mt-3 flex items-center gap-2 font-mono text-[13px] text-[#85858b]">
-              <Terminal className="h-4 w-4 shrink-0 text-[#5b5b62]" strokeWidth={1.5} />
+            <div className="mt-3 flex items-center gap-2 font-mono text-[13px] text-tx-muted">
+              <Terminal className="h-4 w-4 shrink-0 text-tx-subtle" strokeWidth={1.5} />
               <span>
                 Ready to judge {testcaseNumbers.length} testcases. Press Grade or{' '}
-                <kbd className="rounded border border-[#ededed]/12 bg-[#232325] px-1.5 py-0.5 text-[11px] text-[#d4d4d8]">
+                <kbd className="rounded border border-tx-primary/12 bg-bg-elevated px-1.5 py-0.5 text-[11px] text-tx-strong">
                   ⌘↵
                 </kbd>
               </span>
@@ -268,12 +268,12 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                 const pct = computeRuntimeBarHeightPct(tc.timeMs, timeLimitSec);
                 const barColor =
                   tc.verdict === 'P'
-                    ? 'bg-[#4cc38a]/55 hover:bg-[#4cc38a]'
+                    ? 'bg-accent/55 hover:bg-accent'
                     : tc.verdict === '-'
-                      ? 'bg-[#e5484d]/65 hover:bg-[#e5484d]'
+                      ? 'bg-danger/65 hover:bg-danger'
                       : tc.verdict === 'T'
-                        ? 'bg-[#e5a03c]/75 hover:bg-[#e5a03c]'
-                        : 'bg-[#eb6f92]/70 hover:bg-[#eb6f92]';
+                        ? 'bg-warning/75 hover:bg-warning'
+                        : 'bg-verdict-re/70 hover:bg-verdict-re';
                 return (
                   <button
                     key={tc.caseNum}
@@ -283,7 +283,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                     onMouseLeave={() => setHoveredCase((curr) => (curr?.caseNum === tc.caseNum ? null : curr))}
                     aria-label={`Case ${tc.caseNum} runtime ${formatTimeMs(tc.timeMs)}`}
                     title={`Case #${tc.caseNum}: ${formatTimeMs(tc.timeMs)} (${tc.label})`}
-                    className="group flex h-full w-3 items-end rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#ededed]/50"
+                    className="group flex h-full w-3 items-end rounded-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tx-primary/50"
                   >
                     <span
                       className={`w-full rounded-[2px] transition-colors ${barColor}`}
@@ -292,7 +292,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                   </button>
                 );
               })}
-              <span className="ml-2 self-center font-mono text-[10px] tabular-nums text-[#5b5b62]">
+              <span className="ml-2 self-center font-mono text-[10px] tabular-nums text-tx-subtle">
                 {timeLimitSec.toFixed(1)}s cap
               </span>
             </div>
@@ -301,27 +301,27 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
 
         {/* Right score + runtime readout */}
         {(isGrading || result) && (
-          <div className="flex shrink-0 items-baseline justify-between gap-5 border-t border-[#ededed]/[0.06] pt-3 sm:justify-end sm:border-t-0 sm:pt-0">
+          <div className="flex shrink-0 items-baseline justify-between gap-5 border-t border-tx-primary/[0.06] pt-3 sm:justify-end sm:border-t-0 sm:pt-0">
             <div className="sm:text-right">
-              <div className="text-[11px] text-[#85858b]">Score</div>
+              <div className="text-[11px] text-tx-muted">Score</div>
               <div
                 data-testid="verdict-score"
                 className={`mt-0.5 font-mono text-[24px] font-medium leading-none tabular-nums ${
                   targetScore === 100
-                    ? 'text-[#4cc38a]'
+                    ? 'text-accent'
                     : targetScore !== null && targetScore > 0
-                      ? 'text-[#e5a03c]'
-                      : 'text-[#ededed]'
+                      ? 'text-warning'
+                      : 'text-tx-primary'
                 }`}
               >
                 {displayScore}
-                <span className="text-[14px] text-[#85858b]">/100</span>
+                <span className="text-[14px] text-tx-muted">/100</span>
               </div>
             </div>
 
             <div className="text-right">
-              <div className="text-[11px] text-[#85858b]">Total time</div>
-              <div className="mt-0.5 font-mono text-[16px] font-medium leading-none tabular-nums text-[#ededed]">
+              <div className="text-[11px] text-tx-muted">Total time</div>
+              <div className="mt-0.5 font-mono text-[16px] font-medium leading-none tabular-nums text-tx-primary">
                 {totalTimeMs !== null ? formatTimeSec(totalTimeMs) : '0.00s'}
               </div>
             </div>
@@ -331,9 +331,9 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
 
       {/* Summary metadata row + Jump to first failure */}
       {!isGrading && result && result.compiled && (
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[#ededed]/[0.06] pt-3 text-[12px] text-[#85858b]">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-tx-primary/[0.06] pt-3 text-[12px] text-tx-muted">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="font-mono tabular-nums text-[#a1a1a6]">
+            <span className="font-mono tabular-nums text-tx-secondary">
               {passedCount}/{result.totalCount} passed
             </span>
             <span aria-hidden="true">·</span>
@@ -347,7 +347,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
             <span aria-hidden="true" className="hidden md:inline">
               ·
             </span>
-            <span className="hidden font-mono text-[#76767d] md:inline">
+            <span className="hidden font-mono text-tx-faint md:inline">
               P AC · - WA · T TLE · x RE · M MLE
             </span>
           </div>
@@ -356,7 +356,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
             <button
               type="button"
               onClick={() => onSelectCase(firstFailure.caseNum)}
-              className="inline-flex items-center gap-1 font-mono text-[12px] text-[#e5484d] transition-colors hover:text-[#f38b8e] whitespace-nowrap"
+              className="inline-flex items-center gap-1 font-mono text-[12px] text-danger transition-colors hover:text-danger-hover whitespace-nowrap"
             >
               <span>Inspect first failure (#{firstFailure.caseNum})</span>
               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
@@ -370,23 +370,23 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
         <div
           role="alert"
           data-testid="compile-error-callout"
-          className="mt-4 rounded-lg border border-[#e5484d]/30 bg-[#e5484d]/[0.06] p-4"
+          className="mt-4 rounded-lg border border-danger/30 bg-danger/[0.06] p-4"
         >
           <div className="flex items-start gap-3">
             <AlertTriangle
               aria-hidden="true"
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#e5484d]"
+              className="mt-0.5 h-4 w-4 shrink-0 text-danger"
               strokeWidth={1.75}
             />
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
-                <span className="font-medium text-[#ededed]">Compilation failed</span>
+                <span className="font-medium text-tx-primary">Compilation failed</span>
                 {result.compileError.file && (
                   <>
-                    <span aria-hidden="true" className="text-[#85858b]">
+                    <span aria-hidden="true" className="text-tx-muted">
                       ·
                     </span>
-                    <span className="font-mono text-[12px] tabular-nums text-[#e5484d]">
+                    <span className="font-mono text-[12px] tabular-nums text-danger">
                       {result.compileError.file}
                       {result.compileError.line !== null
                         ? `:${result.compileError.line}${
@@ -399,7 +399,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                   </>
                 )}
               </div>
-              <p className="mt-1.5 font-mono text-[13px] text-[#f3b0b2] break-words">
+              <p className="mt-1.5 font-mono text-[13px] text-danger-soft break-words">
                 {result.compileError.message}
               </p>
 
@@ -407,7 +407,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                 type="button"
                 aria-expanded={showRawStderr}
                 onClick={() => setShowRawStderr((v) => !v)}
-                className="mt-3 inline-flex items-center gap-1.5 text-[12px] text-[#a1a1a6] transition-colors hover:text-[#ededed]"
+                className="mt-3 inline-flex items-center gap-1.5 text-[12px] text-tx-secondary transition-colors hover:text-tx-primary"
               >
                 {showRawStderr ? (
                   <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -420,7 +420,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
               </button>
 
               {showRawStderr && (
-                <pre className="mt-2.5 max-h-60 overflow-auto rounded-md border border-[#ededed]/[0.08] bg-[#141415] p-3 font-mono text-[12px] leading-relaxed text-[#d4d4d8] whitespace-pre-wrap">
+                <pre className="mt-2.5 max-h-60 overflow-auto rounded-md border border-tx-primary/[0.08] bg-bg-base p-3 font-mono text-[12px] leading-relaxed text-tx-strong whitespace-pre-wrap">
                   {result.compileError.rawStderr}
                 </pre>
               )}
@@ -433,7 +433,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
       {errorMessage && (
         <div
           role="alert"
-          className="mt-3 rounded-lg border border-[#e5484d]/30 bg-[#e5484d]/[0.08] px-3.5 py-2.5 text-[13px] text-[#f3b0b2]"
+          className="mt-3 rounded-lg border border-danger/30 bg-danger/[0.08] px-3.5 py-2.5 text-[13px] text-danger-soft"
         >
           {errorMessage}
         </div>

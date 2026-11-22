@@ -33,7 +33,7 @@ function renderInlineHighlight(
   accentBgClass: string
 ): React.ReactNode {
   if (text === null) {
-    return <span className="italic text-[#5b5b62]">(missing line)</span>;
+    return <span className="italic text-tx-subtle">(missing line)</span>;
   }
   if (other === null || text === other) {
     return text === '' ? '\u00A0' : text;
@@ -48,7 +48,7 @@ function renderInlineHighlight(
   return (
     <>
       {prefix}
-      {middle ? <mark className={`rounded-[2px] px-0.5 text-[#ededed] ${accentBgClass}`}>{middle}</mark> : null}
+      {middle ? <mark className={`rounded-[2px] px-0.5 text-tx-primary ${accentBgClass}`}>{middle}</mark> : null}
       {suffix}
     </>
   );
@@ -145,14 +145,14 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
         aria-modal="true"
         aria-labelledby="testcase-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#ededed]/[0.1] bg-[#19191b] shadow-2xl"
+        className="flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-tx-primary/[0.1] bg-bg-surface shadow-2xl"
       >
         {/* Modal header */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#ededed]/[0.08] px-5 py-4">
+        <div className="flex items-center justify-between gap-4 border-b border-tx-primary/[0.08] px-5 py-4">
           <div className="flex flex-wrap items-center gap-3">
             <h2
               id="testcase-modal-title"
-              className="font-mono text-[16px] font-medium text-[#ededed]"
+              className="font-mono text-[16px] font-medium text-tx-primary"
             >
               Testcase #{caseNum}
             </h2>
@@ -169,7 +169,7 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
               disabled={!prevCase}
               onClick={() => prevCase && onSelectCase(prevCase.caseNum)}
               aria-label="Previous testcase"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#ededed]/[0.08] bg-[#232325] text-[#a1a1a6] transition-colors hover:text-[#ededed] disabled:opacity-35"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-tx-primary/[0.08] bg-bg-elevated text-tx-secondary transition-colors hover:text-tx-primary disabled:opacity-35"
             >
               <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -178,7 +178,7 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
               disabled={!nextCase}
               onClick={() => nextCase && onSelectCase(nextCase.caseNum)}
               aria-label="Next testcase"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#ededed]/[0.08] bg-[#232325] text-[#a1a1a6] transition-colors hover:text-[#ededed] disabled:opacity-35"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-tx-primary/[0.08] bg-bg-elevated text-tx-secondary transition-colors hover:text-tx-primary disabled:opacity-35"
             >
               <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -186,7 +186,7 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close testcase modal"
-              className="ml-1 flex h-8 w-8 items-center justify-center rounded-lg text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed]"
+              className="ml-1 flex h-8 w-8 items-center justify-center rounded-lg text-tx-muted transition-colors hover:bg-bg-elevated hover:text-tx-primary"
             >
               <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -195,29 +195,29 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
 
         {/* Performance metrics strip */}
         {caseInfo && (
-          <div className="grid grid-cols-2 gap-4 border-b border-[#ededed]/[0.08] bg-[#141415] px-5 py-3.5 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 border-b border-tx-primary/[0.08] bg-bg-base px-5 py-3.5 sm:grid-cols-4">
             <div>
-              <div className="text-[11px] text-[#85858b]">Execution time</div>
-              <div className="mt-1 font-mono text-[15px] font-medium tabular-nums text-[#ededed]">
+              <div className="text-[11px] text-tx-muted">Execution time</div>
+              <div className="mt-1 font-mono text-[15px] font-medium tabular-nums text-tx-primary">
                 {formatTimeSec(caseInfo.timeMs)}{' '}
-                <span className="text-[12px] text-[#85858b]">({formatTimeMs(caseInfo.timeMs)})</span>
+                <span className="text-[12px] text-tx-muted">({formatTimeMs(caseInfo.timeMs)})</span>
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#85858b]">Time limit</div>
-              <div className="mt-1 font-mono text-[15px] tabular-nums text-[#a1a1a6]">
+              <div className="text-[11px] text-tx-muted">Time limit</div>
+              <div className="mt-1 font-mono text-[15px] tabular-nums text-tx-secondary">
                 {timeLimitSec.toFixed(1)}s
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#85858b]">Peak memory</div>
-              <div className="mt-1 font-mono text-[15px] tabular-nums text-[#ededed]">
+              <div className="text-[11px] text-tx-muted">Peak memory</div>
+              <div className="mt-1 font-mono text-[15px] tabular-nums text-tx-primary">
                 {formatMemory(caseInfo.memoryKb)}
               </div>
             </div>
             <div>
-              <div className="text-[11px] text-[#85858b]">Exit status</div>
-              <div className="mt-1 font-mono text-[15px] tabular-nums text-[#a1a1a6]">
+              <div className="text-[11px] text-tx-muted">Exit status</div>
+              <div className="mt-1 font-mono text-[15px] tabular-nums text-tx-secondary">
                 {caseInfo.signal
                   ? `Signal ${caseInfo.signal}`
                   : caseInfo.exitCode !== null && caseInfo.exitCode !== undefined
@@ -231,42 +231,42 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4">
           {loading ? (
-            <div className="flex items-center justify-center gap-2 py-12 text-[13px] text-[#a1a1a6]">
+            <div className="flex items-center justify-center gap-2 py-12 text-[13px] text-tx-secondary">
               <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.5} />
               <span>Loading testcase output</span>
             </div>
           ) : error ? (
-            <div className="rounded-lg border border-[#e5484d]/30 bg-[#e5484d]/10 p-4 text-[13px] text-[#f3b0b2]">
+            <div className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-[13px] text-danger-soft">
               {error}
             </div>
           ) : diff ? (
             <>
               {/* Runtime stderr preview if RE / MLE */}
               {caseInfo?.errorPreview && (
-                <div className="rounded-lg border border-[#e5484d]/25 bg-[#e5484d]/[0.06] p-3.5">
-                  <div className="text-[12px] font-medium text-[#e5484d]">Standard error</div>
-                  <pre className="mt-1.5 font-mono text-[12px] text-[#f3b0b2] whitespace-pre-wrap">
+                <div className="rounded-lg border border-danger/25 bg-danger/[0.06] p-3.5">
+                  <div className="text-[12px] font-medium text-danger">Standard error</div>
+                  <pre className="mt-1.5 font-mono text-[12px] text-danger-soft whitespace-pre-wrap">
                     {caseInfo.errorPreview}
                   </pre>
                 </div>
               )}
 
               {/* Collapsible Testcase Input (.in) */}
-              <div className="rounded-xl border border-[#ededed]/[0.08] bg-[#141415]">
+              <div className="rounded-xl border border-tx-primary/[0.08] bg-bg-base">
                 <div className="flex items-center justify-between px-3.5 py-2.5">
                   <button
                     type="button"
                     aria-expanded={inputOpen}
                     onClick={() => setInputOpen((v) => !v)}
-                    className="flex items-center gap-2 text-[13px] font-medium text-[#d4d4d8] hover:text-[#ededed]"
+                    className="flex items-center gap-2 text-[13px] font-medium text-tx-strong hover:text-tx-primary"
                   >
                     {inputOpen ? (
-                      <ChevronDown className="h-4 w-4 text-[#85858b]" strokeWidth={1.5} />
+                      <ChevronDown className="h-4 w-4 text-tx-muted" strokeWidth={1.5} />
                     ) : (
-                      <ChevronRight className="h-4 w-4 text-[#85858b]" strokeWidth={1.5} />
+                      <ChevronRight className="h-4 w-4 text-tx-muted" strokeWidth={1.5} />
                     )}
                     <span>Testcase input</span>
-                    <span className="font-mono text-[11px] text-[#85858b]">
+                    <span className="font-mono text-[11px] text-tx-muted">
                       ({caseNum}.in{diff.inputTruncated ? ', truncated' : ''})
                     </span>
                   </button>
@@ -274,12 +274,12 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyInput}
-                    className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-[#a1a1a6] transition-colors hover:bg-[#232325] hover:text-[#ededed]"
+                    className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] text-tx-secondary transition-colors hover:bg-bg-elevated hover:text-tx-primary"
                   >
                     {copiedInput ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={1.75} />
-                        <span className="text-[#4cc38a]">Copied</span>
+                        <Check className="h-3.5 w-3.5 text-accent" strokeWidth={1.75} />
+                        <span className="text-accent">Copied</span>
                       </>
                     ) : (
                       <>
@@ -291,21 +291,21 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
                 </div>
 
                 {inputOpen && (
-                  <pre className="max-h-56 overflow-auto border-t border-[#ededed]/[0.06] px-4 py-3 font-mono text-[12px] leading-relaxed text-[#d4d4d8] whitespace-pre">
+                  <pre className="max-h-56 overflow-auto border-t border-tx-primary/[0.06] px-4 py-3 font-mono text-[12px] leading-relaxed text-tx-strong whitespace-pre">
                     {diff.input}
                   </pre>
                 )}
               </div>
 
               {/* Side-by-Side Diff Viewer */}
-              <div className="overflow-hidden rounded-xl border border-[#ededed]/[0.08] bg-[#141415]">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ededed]/[0.08] bg-[#19191b] px-4 py-2.5">
+              <div className="overflow-hidden rounded-xl border border-tx-primary/[0.08] bg-bg-base">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-tx-primary/[0.08] bg-bg-surface px-4 py-2.5">
                   <div className="flex items-center gap-2.5 text-[12px]">
-                    <span className="font-medium text-[#ededed]">Side-by-side output diff</span>
-                    <span aria-hidden="true" className="text-[#5b5b62]">
+                    <span className="font-medium text-tx-primary">Side-by-side output diff</span>
+                    <span aria-hidden="true" className="text-tx-subtle">
                       ·
                     </span>
-                    <span className="font-mono tabular-nums text-[#a1a1a6]">
+                    <span className="font-mono tabular-nums text-tx-secondary">
                       {diff.mismatchCount === 0
                         ? `All ${diff.totalLines} lines match`
                         : `${diff.mismatchCount} differing ${diff.mismatchCount === 1 ? 'line' : 'lines'} of ${diff.totalLines}`}
@@ -313,12 +313,12 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
                   </div>
 
                   {diff.mismatchCount > 0 && (
-                    <div className="flex items-center gap-1 rounded-md bg-[#141415] p-0.5 text-[11px]">
+                    <div className="flex items-center gap-1 rounded-md bg-bg-base p-0.5 text-[11px]">
                       <button
                         type="button"
                         onClick={() => setOnlyDiffs(false)}
                         className={`rounded px-2 py-1 transition-colors ${
-                          !onlyDiffs ? 'bg-[#232325] text-[#ededed]' : 'text-[#85858b] hover:text-[#ededed]'
+                          !onlyDiffs ? 'bg-bg-elevated text-tx-primary' : 'text-tx-muted hover:text-tx-primary'
                         }`}
                       >
                         All lines
@@ -327,7 +327,7 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
                         type="button"
                         onClick={() => setOnlyDiffs(true)}
                         className={`rounded px-2 py-1 transition-colors ${
-                          onlyDiffs ? 'bg-[#232325] text-[#ededed]' : 'text-[#85858b] hover:text-[#ededed]'
+                          onlyDiffs ? 'bg-bg-elevated text-tx-primary' : 'text-tx-muted hover:text-tx-primary'
                         }`}
                       >
                         Differences only
@@ -337,8 +337,8 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
                 </div>
 
                 {/* Column headers */}
-                <div className="grid grid-cols-2 border-b border-[#ededed]/[0.06] bg-[#111112] font-mono text-[11px] text-[#85858b]">
-                  <div className="border-r border-[#ededed]/[0.06] px-4 py-2">
+                <div className="grid grid-cols-2 border-b border-tx-primary/[0.06] bg-bg-gutter font-mono text-[11px] text-tx-muted">
+                  <div className="border-r border-tx-primary/[0.06] px-4 py-2">
                     Expected output ({caseNum}.sol)
                   </div>
                   <div className="px-4 py-2">Your output</div>
@@ -347,7 +347,7 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
                 {/* Diff rows */}
                 <div className="max-h-[42vh] overflow-auto font-mono text-[12px] leading-[1.6]">
                   {visibleLines.length === 0 ? (
-                    <div className="px-4 py-8 text-center text-[#85858b]">
+                    <div className="px-4 py-8 text-center text-tx-muted">
                       {diff.totalLines === 0 ? 'Both outputs are empty' : 'No differing lines'}
                     </div>
                   ) : (
@@ -355,39 +355,39 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
                       const isDiff = row.status !== 'equal';
                       const expBg =
                         row.status === 'changed' || row.status === 'removed'
-                          ? 'bg-[#4cc38a]/[0.08]'
+                          ? 'bg-accent/[0.08]'
                           : '';
                       const actBg =
                         row.status === 'changed' || row.status === 'added'
-                          ? 'bg-[#e5484d]/[0.10]'
+                          ? 'bg-danger/[0.10]'
                           : '';
 
                       return (
                         <div
                           key={row.lineNumber}
-                          className={`grid grid-cols-2 border-b border-[#ededed]/[0.03] ${
-                            isDiff ? '' : 'hover:bg-[#ededed]/[0.02]'
+                          className={`grid grid-cols-2 border-b border-tx-primary/[0.03] ${
+                            isDiff ? '' : 'hover:bg-tx-primary/[0.02]'
                           }`}
                         >
                           {/* Expected column */}
                           <div
-                            className={`flex min-w-0 border-r border-[#ededed]/[0.06] px-3 py-0.5 ${expBg}`}
+                            className={`flex min-w-0 border-r border-tx-primary/[0.06] px-3 py-0.5 ${expBg}`}
                           >
-                            <span className="w-8 shrink-0 select-none pr-3 text-right tabular-nums text-[#5b5b62]">
+                            <span className="w-8 shrink-0 select-none pr-3 text-right tabular-nums text-tx-subtle">
                               {row.lineNumber}
                             </span>
-                            <span className="min-w-0 flex-1 whitespace-pre-wrap break-all text-[#e4e4e7]">
-                              {renderInlineHighlight(row.expected, row.actual, 'bg-[#4cc38a]/30')}
+                            <span className="min-w-0 flex-1 whitespace-pre-wrap break-all text-tx-primary">
+                              {renderInlineHighlight(row.expected, row.actual, 'bg-accent/30')}
                             </span>
                           </div>
 
                           {/* Actual column */}
                           <div className={`flex min-w-0 px-3 py-0.5 ${actBg}`}>
-                            <span className="w-8 shrink-0 select-none pr-3 text-right tabular-nums text-[#5b5b62]">
+                            <span className="w-8 shrink-0 select-none pr-3 text-right tabular-nums text-tx-subtle">
                               {row.lineNumber}
                             </span>
-                            <span className="min-w-0 flex-1 whitespace-pre-wrap break-all text-[#e4e4e7]">
-                              {renderInlineHighlight(row.actual, row.expected, 'bg-[#e5484d]/35')}
+                            <span className="min-w-0 flex-1 whitespace-pre-wrap break-all text-tx-primary">
+                              {renderInlineHighlight(row.actual, row.expected, 'bg-danger/35')}
                             </span>
                           </div>
                         </div>
@@ -397,7 +397,7 @@ export const TestcaseDiffModal: React.FC<TestcaseDiffModalProps> = ({
                 </div>
 
                 {diff.truncated && (
-                  <div className="border-t border-[#ededed]/[0.06] bg-[#19191b] px-4 py-2 text-[11px] text-[#85858b]">
+                  <div className="border-t border-tx-primary/[0.06] bg-bg-surface px-4 py-2 text-[11px] text-tx-muted">
                     Showing first 400 of {diff.totalLines} output lines.
                   </div>
                 )}

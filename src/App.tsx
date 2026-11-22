@@ -15,6 +15,7 @@ import {
   RotateCcw,
   Save,
   Search,
+  Settings,
   Upload,
 } from 'lucide-react';
 import {
@@ -30,6 +31,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { CppCodeEditor, CppCodePreview } from './components/CppCodeView';
 import { DifficultyMeter } from './components/DifficultyMeter';
 import { ProblemSidebar } from './components/ProblemSidebar';
+import { SettingsModal } from './components/SettingsModal';
 import { StatementModal } from './components/StatementModal';
 import { TestcaseDiffModal } from './components/TestcaseDiffModal';
 import { VerdictBar, type LiveGradingState } from './components/VerdictBar';
@@ -40,7 +42,18 @@ import type {
   SolutionResponse,
 } from './types/grader';
 import { formatArchetype } from './utils/format';
-import { playCaseTick, playFailureTone, playPerfectAcChime } from './utils/sound';
+import {
+  playCaseTick,
+  playFailureTone,
+  playPerfectAcChime,
+  playSoundPreview,
+} from './utils/sound';
+import {
+  applyThemeToDocument,
+  readStoredTheme,
+  writeStoredTheme,
+  type ThemeId,
+} from './utils/theme';
 import { getAdjacentProblemIds } from './utils/workspaceHelpers';
 
 type SubmissionMode = 'local' | 'web';
@@ -104,6 +117,7 @@ export function App() {
 
   const [inspectCaseNum, setInspectCaseNum] = useState<string | null>(null);
   const [statementOpen, setStatementOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() =>
@@ -112,6 +126,7 @@ export function App() {
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() =>
     readStoredBool(SOUND_STORAGE_KEY)
   );
+  const [theme, setTheme] = useState<ThemeId>(() => readStoredTheme());
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -120,6 +135,16 @@ export function App() {
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
+
+  useEffect(() => {
+    applyThemeToDocument(theme);
+  }, [theme]);
+
+  const handleSelectTheme = useCallback((nextTheme: ThemeId) => {
+    setTheme(nextTheme);
+    writeStoredTheme(nextTheme);
+    applyThemeToDocument(nextTheme);
+  }, []);
 
   const toggleSidebarCollapsed = useCallback(() => {
     setSidebarCollapsed((prev) => {
@@ -133,6 +158,9 @@ export function App() {
     setSoundEnabled((prev) => {
       const next = !prev;
       writeStoredBool(SOUND_STORAGE_KEY, next);
+      if (next) {
+        playSoundPreview();
+      }
       return next;
     });
   }, []);
@@ -422,12 +450,20 @@ export function App() {
     }
   }, [selectedId, detail, liveState, mode, editorCode, solution?.filename]);
 
-  // Global keyboard shortcuts (Cmd/Ctrl+K, Cmd/Ctrl+B, Alt+[/], Cmd/Ctrl+Enter)
+  // Global keyboard shortcuts (Cmd/Ctrl+K, Cmd/Ctrl+B, Cmd/Ctrl+,, Alt+[/], Cmd/Ctrl+Enter)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setSettingsOpen(false);
         setPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      if ((e.metaKey || e.ctrlKey) && e.key === ',') {
+        e.preventDefault();
+        setPaletteOpen(false);
+        setSettingsOpen((prev) => !prev);
         return;
       }
 
@@ -437,7 +473,7 @@ export function App() {
         return;
       }
 
-      if (paletteOpen || inspectCaseNum || statementOpen) return;
+      if (paletteOpen || settingsOpen || inspectCaseNum || statementOpen) return;
 
       if (e.altKey && !e.metaKey && !e.ctrlKey && e.key === '[') {
         if (prevProblemId) {
@@ -466,6 +502,7 @@ export function App() {
     handleGrade,
     inspectCaseNum,
     statementOpen,
+    settingsOpen,
     paletteOpen,
     toggleSidebarCollapsed,
     prevProblemId,
@@ -481,7 +518,7 @@ export function App() {
   const displayedLineCount = displayedCode ? displayedCode.split('\n').length : 0;
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-[#141415] text-[#ededed]">
+    <div className="flex h-screen w-screen overflow-hidden bg-bg-base text-tx-primary">
       <ProblemSidebar
         problems={problems}
         selectedId={selectedId}
@@ -500,13 +537,13 @@ export function App() {
       {/* Main Workspace */}
       <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {/* Top Problem Header Bar */}
-        <header className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-b border-[#ededed]/[0.08] bg-[#141415] px-5 py-4 lg:px-7">
+        <header className="flex shrink-0 flex-wrap items-center justify-between gap-4 border-b border-tx-primary/[0.08] bg-bg-base px-5 py-4 lg:px-7">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open problem catalog"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] text-[#d4d4d8] transition-colors hover:bg-[#232325] lg:hidden"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-tx-primary/[0.08] bg-bg-surface text-tx-strong transition-colors hover:bg-bg-elevated lg:hidden"
             >
               <Menu className="h-4 w-4" strokeWidth={1.5} />
             </button>
@@ -514,11 +551,11 @@ export function App() {
             <div className="min-w-0">
               {detail ? (
                 <>
-                  <h1 className="truncate text-[20px] font-medium tracking-[-0.015em] text-[#ededed]">
+                  <h1 className="truncate text-[20px] font-medium tracking-[-0.015em] text-tx-primary">
                     {detail.title}
                   </h1>
-                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#85858b]">
-                    <span className="font-mono text-[#a1a1a6]">{detail.code}</span>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-tx-muted">
+                    <span className="font-mono text-tx-secondary">{detail.code}</span>
                     <span aria-hidden="true">·</span>
                     <span>{detail.tag}</span>
                     <span aria-hidden="true">·</span>
@@ -540,100 +577,113 @@ export function App() {
                 </>
               ) : (
                 <div className="space-y-1.5">
-                  <div className="h-6 w-48 rounded bg-[#232325]" />
-                  <div className="h-3.5 w-72 rounded bg-[#19191b]" />
+                  <div className="h-6 w-48 rounded bg-bg-elevated" />
+                  <div className="h-3.5 w-72 rounded bg-bg-surface" />
                 </div>
               )}
             </div>
           </div>
 
-          {/* Problem resource actions + quick navigation */}
-          {detail && (
-            <div className="flex shrink-0 items-center gap-2">
-              {sidebarCollapsed && (
-                <button
-                  type="button"
-                  onClick={() => setPaletteOpen(true)}
-                  aria-label="Jump to problem"
-                  className="hidden h-9 items-center gap-2 rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] px-3 text-[12px] text-[#a1a1a6] transition-colors hover:bg-[#232325] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 whitespace-nowrap shrink-0 lg:inline-flex"
-                >
-                  <Search className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span>Jump</span>
-                  <kbd className="rounded border border-[#ededed]/10 bg-[#141415] px-1 py-0.5 font-mono text-[10px] text-[#85858b]">
-                    ⌘K
-                  </kbd>
-                </button>
-              )}
-
-              <div className="hidden items-center overflow-hidden rounded-lg border border-[#ededed]/[0.08] bg-[#19191b] sm:inline-flex">
-                <button
-                  type="button"
-                  disabled={!prevProblemId}
-                  onClick={() => prevProblemId && handleSelectProblem(prevProblemId)}
-                  title="Previous problem (Alt+[)"
-                  aria-label="Previous problem"
-                  className="flex h-9 w-8 items-center justify-center text-[#a1a1a6] transition-colors hover:bg-[#232325] hover:text-[#ededed] disabled:opacity-30"
-                >
-                  <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
-                </button>
-                <span aria-hidden="true" className="h-4 w-px bg-[#ededed]/[0.08]" />
-                <button
-                  type="button"
-                  disabled={!nextProblemId}
-                  onClick={() => nextProblemId && handleSelectProblem(nextProblemId)}
-                  title="Next problem (Alt+])"
-                  aria-label="Next problem"
-                  className="flex h-9 w-8 items-center justify-center text-[#a1a1a6] transition-colors hover:bg-[#232325] hover:text-[#ededed] disabled:opacity-30"
-                >
-                  <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
-                </button>
-              </div>
-
-              {detail.hasStatement && (
-                <>
+          {/* Problem resource actions + quick navigation + settings */}
+          <div className="flex shrink-0 items-center gap-2">
+            {detail && (
+              <>
+                {sidebarCollapsed && (
                   <button
                     type="button"
-                    onClick={() => setStatementOpen(true)}
-                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#ededed]/[0.1] bg-[#19191b] px-3.5 text-[13px] font-medium text-[#ededed] transition-colors hover:bg-[#232325] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 whitespace-nowrap shrink-0"
+                    onClick={() => setPaletteOpen(true)}
+                    aria-label="Jump to problem"
+                    className="hidden h-9 items-center gap-2 rounded-lg border border-tx-primary/[0.08] bg-bg-surface px-3 text-[12px] text-tx-secondary transition-colors hover:bg-bg-elevated hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40 whitespace-nowrap shrink-0 lg:inline-flex"
                   >
-                    <FileText className="h-4 w-4 text-[#a1a1a6]" strokeWidth={1.5} />
-                    <span>View statement</span>
+                    <Search className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Jump</span>
+                    <kbd className="rounded border border-tx-primary/10 bg-bg-base px-1 py-0.5 font-mono text-[10px] text-tx-muted">
+                      ⌘K
+                    </kbd>
                   </button>
-                  <a
-                    href={`/api/problems/${encodeURIComponent(detail.id)}/statement`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Open statement PDF in new tab"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-transparent px-3 text-[13px] text-[#a1a1a6] transition-colors hover:bg-[#19191b] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 whitespace-nowrap shrink-0"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span className="hidden sm:inline">Open PDF</span>
-                  </a>
-                </>
-              )}
+                )}
 
-              {detail.hasAttachmentZip && (
-                <a
-                  href={`/api/problems/${encodeURIComponent(detail.id)}/attachment`}
-                  download
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-transparent px-3 text-[13px] text-[#a1a1a6] transition-colors hover:bg-[#19191b] hover:text-[#ededed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ededed]/40 whitespace-nowrap shrink-0"
-                >
-                  <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span className="hidden md:inline">Starter .zip</span>
-                </a>
-              )}
-            </div>
-          )}
+                <div className="hidden items-center overflow-hidden rounded-lg border border-tx-primary/[0.08] bg-bg-surface sm:inline-flex">
+                  <button
+                    type="button"
+                    disabled={!prevProblemId}
+                    onClick={() => prevProblemId && handleSelectProblem(prevProblemId)}
+                    title="Previous problem (Alt+[)"
+                    aria-label="Previous problem"
+                    className="flex h-9 w-8 items-center justify-center text-tx-secondary transition-colors hover:bg-bg-elevated hover:text-tx-primary disabled:opacity-30"
+                  >
+                    <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+                  </button>
+                  <span aria-hidden="true" className="h-4 w-px bg-tx-primary/[0.08]" />
+                  <button
+                    type="button"
+                    disabled={!nextProblemId}
+                    onClick={() => nextProblemId && handleSelectProblem(nextProblemId)}
+                    title="Next problem (Alt+])"
+                    aria-label="Next problem"
+                    className="flex h-9 w-8 items-center justify-center text-tx-secondary transition-colors hover:bg-bg-elevated hover:text-tx-primary disabled:opacity-30"
+                  >
+                    <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+                  </button>
+                </div>
+
+                {detail.hasStatement && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setStatementOpen(true)}
+                      className="inline-flex h-9 items-center gap-2 rounded-lg border border-tx-primary/[0.1] bg-bg-surface px-3.5 text-[13px] font-medium text-tx-primary transition-colors hover:bg-bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40 whitespace-nowrap shrink-0"
+                    >
+                      <FileText className="h-4 w-4 text-tx-secondary" strokeWidth={1.5} />
+                      <span>View statement</span>
+                    </button>
+                    <a
+                      href={`/api/problems/${encodeURIComponent(detail.id)}/statement`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open statement PDF in new tab"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-transparent px-3 text-[13px] text-tx-secondary transition-colors hover:bg-bg-surface hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40 whitespace-nowrap shrink-0"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span className="hidden sm:inline">Open PDF</span>
+                    </a>
+                  </>
+                )}
+
+                {detail.hasAttachmentZip && (
+                  <a
+                    href={`/api/problems/${encodeURIComponent(detail.id)}/attachment`}
+                    download
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-transparent px-3 text-[13px] text-tx-secondary transition-colors hover:bg-bg-surface hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40 whitespace-nowrap shrink-0"
+                  >
+                    <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span className="hidden md:inline">Starter .zip</span>
+                  </a>
+                )}
+              </>
+            )}
+
+            {/* Minimal Settings Button */}
+            <button
+              type="button"
+              onClick={() => setSettingsOpen(true)}
+              title="Settings (⌘,)"
+              aria-label="Open settings"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-tx-primary/[0.08] bg-transparent text-tx-secondary transition-colors hover:bg-bg-surface hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40"
+            >
+              <Settings className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+          </div>
         </header>
 
         {/* Workspace body */}
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-4 lg:px-7 lg:py-5">
           {catalogError ? (
-            <div className="rounded-xl border border-[#e5484d]/30 bg-[#e5484d]/[0.08] p-5 text-[14px] text-[#f3b0b2]">
+            <div className="rounded-xl border border-danger/30 bg-danger/[0.08] p-5 text-[14px] text-danger-soft">
               {catalogError}
             </div>
           ) : catalogLoading || !detail ? (
-            <div className="flex flex-1 items-center justify-center text-[13px] text-[#85858b]">
+            <div className="flex flex-1 items-center justify-center text-[13px] text-tx-muted">
               Loading problem catalog...
             </div>
           ) : (
@@ -653,16 +703,16 @@ export function App() {
               {/* Dual-Mode Submission Panel */}
               <section
                 aria-label="Solution workspace"
-                className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-[#ededed]/[0.08] bg-[#19191b]"
+                className="flex min-h-[420px] flex-1 flex-col overflow-hidden rounded-xl border border-tx-primary/[0.08] bg-bg-surface"
               >
                 {/* Submission Mode Bar + Actions */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ededed]/[0.08] px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-tx-primary/[0.08] px-4 py-3">
                   {/* Segmented Mode Switch */}
                   <div className="flex flex-wrap items-center gap-3">
                     <div
                       role="tablist"
                       aria-label="Submission source mode"
-                      className="inline-flex rounded-lg bg-[#141415] p-1"
+                      className="inline-flex rounded-lg bg-bg-base p-1"
                     >
                       <button
                         type="button"
@@ -671,8 +721,8 @@ export function App() {
                         onClick={() => setMode('local')}
                         className={`inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium transition-colors whitespace-nowrap ${
                           mode === 'local'
-                            ? 'bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                            : 'text-[#85858b] hover:text-[#ededed]'
+                            ? 'bg-bg-elevated text-tx-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                            : 'text-tx-muted hover:text-tx-primary'
                         }`}
                       >
                         <FolderSync className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -685,8 +735,8 @@ export function App() {
                         onClick={() => setMode('web')}
                         className={`inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium transition-colors whitespace-nowrap ${
                           mode === 'web'
-                            ? 'bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                            : 'text-[#85858b] hover:text-[#ededed]'
+                            ? 'bg-bg-elevated text-tx-primary shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+                            : 'text-tx-muted hover:text-tx-primary'
                         }`}
                       >
                         <Code2 className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -696,7 +746,7 @@ export function App() {
 
                     {/* Synced relative path + Copy button */}
                     {solution && (
-                      <div className="flex items-center gap-1.5 font-mono text-[12px] text-[#a1a1a6]">
+                      <div className="flex items-center gap-1.5 font-mono text-[12px] text-tx-secondary">
                         <span className="truncate max-w-[260px] sm:max-w-[360px]">
                           {solution.relativePath}
                         </span>
@@ -704,12 +754,12 @@ export function App() {
                           type="button"
                           onClick={handleCopyPath}
                           aria-label="Copy solution path"
-                          className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed] whitespace-nowrap"
+                          className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] text-tx-muted transition-colors hover:bg-bg-elevated hover:text-tx-primary whitespace-nowrap"
                         >
                           {copiedPath ? (
                             <>
-                              <Check className="h-3 w-3 text-[#4cc38a]" strokeWidth={2} />
-                              <span className="text-[#4cc38a]">Copied</span>
+                              <Check className="h-3 w-3 text-accent" strokeWidth={2} />
+                              <span className="text-accent">Copied</span>
                             </>
                           ) : (
                             <>
@@ -728,9 +778,9 @@ export function App() {
                       <button
                         type="button"
                         onClick={handleManualRefreshDisk}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] font-medium text-[#d4d4d8] transition-colors hover:bg-[#2b2b2e] hover:text-[#ededed] whitespace-nowrap shrink-0"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-bg-elevated px-3 text-[12px] font-medium text-tx-strong transition-colors hover:bg-bg-hover hover:text-tx-primary whitespace-nowrap shrink-0"
                       >
-                        <RefreshCw className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+                        <RefreshCw className="h-3.5 w-3.5 text-tx-secondary" strokeWidth={1.5} />
                         <span>Reload disk</span>
                       </button>
                     ) : (
@@ -746,9 +796,9 @@ export function App() {
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] font-medium text-[#d4d4d8] transition-colors hover:bg-[#2b2b2e] hover:text-[#ededed] whitespace-nowrap shrink-0"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-bg-elevated px-3 text-[12px] font-medium text-tx-strong transition-colors hover:bg-bg-hover hover:text-tx-primary whitespace-nowrap shrink-0"
                         >
-                          <Upload className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+                          <Upload className="h-3.5 w-3.5 text-tx-secondary" strokeWidth={1.5} />
                           <span>Upload</span>
                         </button>
 
@@ -756,35 +806,35 @@ export function App() {
                           type="button"
                           onClick={handleSaveEditor}
                           disabled={saving || !dirty}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-[#232325] px-3 text-[12px] font-medium text-[#d4d4d8] transition-colors hover:bg-[#2b2b2e] hover:text-[#ededed] disabled:opacity-45 whitespace-nowrap shrink-0"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-bg-elevated px-3 text-[12px] font-medium text-tx-strong transition-colors hover:bg-bg-hover hover:text-tx-primary disabled:opacity-45 whitespace-nowrap shrink-0"
                         >
                           {savedToast ? (
                             <>
-                              <Check className="h-3.5 w-3.5 text-[#4cc38a]" strokeWidth={2} />
-                              <span className="text-[#4cc38a]">Saved</span>
+                              <Check className="h-3.5 w-3.5 text-accent" strokeWidth={2} />
+                              <span className="text-accent">Saved</span>
                             </>
                           ) : (
                             <>
-                              <Save className="h-3.5 w-3.5 text-[#a1a1a6]" strokeWidth={1.5} />
+                              <Save className="h-3.5 w-3.5 text-tx-secondary" strokeWidth={1.5} />
                               <span>{dirty ? 'Save*' : 'Saved'}</span>
                             </>
                           )}
                         </button>
 
                         {confirmReset ? (
-                          <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#e5484d]/30 bg-[#e5484d]/10 px-2.5 py-1 text-[12px]">
-                            <span className="text-[#f3b0b2]">Reset file?</span>
+                          <div className="inline-flex items-center gap-1.5 rounded-lg border border-danger/30 bg-danger/10 px-2.5 py-1 text-[12px]">
+                            <span className="text-danger-soft">Reset file?</span>
                             <button
                               type="button"
                               onClick={handleResetStarter}
-                              className="rounded bg-[#e5484d] px-2 py-0.5 font-medium text-white hover:bg-[#d63e43]"
+                              className="rounded bg-danger px-2 py-0.5 font-medium text-bg-deep hover:opacity-90"
                             >
                               Confirm
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmReset(false)}
-                              className="px-1 text-[#a1a1a6] hover:text-[#ededed]"
+                              className="px-1 text-tx-secondary hover:text-tx-primary"
                             >
                               Cancel
                             </button>
@@ -794,7 +844,7 @@ export function App() {
                             type="button"
                             onClick={() => setConfirmReset(true)}
                             aria-label="Reset to starter code"
-                            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#ededed]/[0.08] bg-transparent px-3 text-[12px] text-[#85858b] transition-colors hover:bg-[#232325] hover:text-[#ededed] whitespace-nowrap shrink-0"
+                            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-transparent px-3 text-[12px] text-tx-muted transition-colors hover:bg-bg-elevated hover:text-tx-primary whitespace-nowrap shrink-0"
                           >
                             <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
                             <span className="hidden sm:inline">Reset</span>
@@ -808,7 +858,7 @@ export function App() {
                       type="button"
                       onClick={handleGrade}
                       disabled={Boolean(liveState) || workspaceLoading}
-                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#ededed] px-4 text-[13px] font-medium text-[#0f0f10] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-colors hover:bg-white active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4cc38a] whitespace-nowrap shrink-0"
+                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-cta-bg px-4 text-[13px] font-medium text-cta-text shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors hover:bg-cta-hover active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap shrink-0"
                     >
                       <Play className="h-3.5 w-3.5 fill-current" strokeWidth={1.5} />
                       <span>
@@ -818,7 +868,7 @@ export function App() {
                             ? 'Grade local solution'
                             : 'Submit from browser'}
                       </span>
-                      <kbd className="hidden rounded bg-[#0f0f10]/12 px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#0f0f10]/70 sm:inline">
+                      <kbd className="hidden rounded bg-cta-text/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-cta-text/75 sm:inline">
                         ⌘↵
                       </kbd>
                     </button>
@@ -826,24 +876,24 @@ export function App() {
                 </div>
 
                 {/* Sub-bar context info */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ededed]/[0.06] bg-[#141415] px-4 py-2 text-[12px] text-[#85858b]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-tx-primary/[0.06] bg-bg-base px-4 py-2 text-[12px] text-tx-muted">
                   <div className="flex flex-wrap items-center gap-2">
                     {mode === 'local' ? (
                       <span>
                         Auto-synced with disk every 2.5s · Edit{' '}
-                        <code className="text-[#a1a1a6]">{solution?.relativePath}</code> in your IDE
+                        <code className="text-tx-secondary">{solution?.relativePath}</code> in your IDE
                       </span>
                     ) : (
                       <span>
                         Submitting writes directly to{' '}
-                        <code className="text-[#a1a1a6]">{solution?.relativePath}</code> and compiles
-                        with <code className="text-[#a1a1a6]">g++ -std=c++17 -O3</code>
+                        <code className="text-tx-secondary">{solution?.relativePath}</code> and compiles
+                        with <code className="text-tx-secondary">g++ -std=c++17 -O3</code>
                       </span>
                     )}
                     {detail.archetype === 'STUDENT_HEADER' && detail.headerAliases.length > 1 && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="font-mono text-[11px] text-[#85858b]">
+                        <span className="font-mono text-[11px] text-tx-muted">
                           Aliased as {detail.headerAliases.join(', ')}
                         </span>
                       </>
@@ -854,7 +904,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => setMode('web')}
-                      className="text-[12px] text-[#a1a1a6] transition-colors hover:text-[#ededed]"
+                      className="text-[12px] text-tx-secondary transition-colors hover:text-tx-primary"
                     >
                       Edit in browser
                     </button>
@@ -863,7 +913,7 @@ export function App() {
 
                 {/* Code Preview / Interactive Editor */}
                 {workspaceLoading ? (
-                  <div className="flex flex-1 items-center justify-center bg-[#141415] text-[13px] text-[#85858b]">
+                  <div className="flex flex-1 items-center justify-center bg-bg-base text-[13px] text-tx-muted">
                     Scaffolding workspace...
                   </div>
                 ) : mode === 'local' ? (
@@ -887,7 +937,7 @@ export function App() {
                 )}
 
                 {/* Quiet Editor Status Footer */}
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#ededed]/[0.06] bg-[#141415] px-4 py-1.5 font-mono text-[11px] tabular-nums text-[#76767d]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-tx-primary/[0.06] bg-bg-base px-4 py-1.5 font-mono text-[11px] tabular-nums text-tx-faint">
                   <div className="flex items-center gap-3">
                     <span>
                       {mode === 'web'
@@ -900,12 +950,12 @@ export function App() {
                     <button
                       type="button"
                       onClick={handleCopyCode}
-                      className="inline-flex items-center gap-1 text-[#85858b] transition-colors hover:text-[#ededed]"
+                      className="inline-flex items-center gap-1 text-tx-muted transition-colors hover:text-tx-primary"
                     >
                       {copiedCode ? (
                         <>
-                          <Check className="h-3 w-3 text-[#4cc38a]" strokeWidth={2} />
-                          <span className="text-[#4cc38a]">Copied code</span>
+                          <Check className="h-3 w-3 text-accent" strokeWidth={2} />
+                          <span className="text-accent">Copied code</span>
                         </>
                       ) : (
                         <>
@@ -920,6 +970,8 @@ export function App() {
                     <span>⌘K Jump</span>
                     <span aria-hidden="true">·</span>
                     <span>⌘B Sidebar</span>
+                    <span aria-hidden="true">·</span>
+                    <span>⌘, Settings</span>
                     {mode === 'web' && (
                       <>
                         <span aria-hidden="true">·</span>
@@ -948,7 +1000,19 @@ export function App() {
         onOpenStatement={() => {
           if (detail?.hasStatement) setStatementOpen(true);
         }}
+        onOpenSettings={() => setSettingsOpen(true)}
         onClose={() => setPaletteOpen(false)}
+      />
+
+      {/* Minimal Settings Modal (⌘,) */}
+      <SettingsModal
+        open={settingsOpen}
+        soundEnabled={soundEnabled}
+        theme={theme}
+        onToggleSound={toggleSoundEnabled}
+        onTestSound={playSoundPreview}
+        onSelectTheme={handleSelectTheme}
+        onClose={() => setSettingsOpen(false)}
       />
 
       {/* Modals */}

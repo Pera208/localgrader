@@ -13,12 +13,12 @@ const LEVELS: ProblemDifficulty[] = [1, 2, 3, 4, 5];
 
 function getToneClasses(difficulty: ProblemDifficulty): { bar: string; text: string } {
   if (difficulty <= 2) {
-    return { bar: 'bg-[#4cc38a]', text: 'text-[#4cc38a]' };
+    return { bar: 'bg-accent', text: 'text-accent' };
   }
   if (difficulty === 3) {
-    return { bar: 'bg-[#e5a03c]', text: 'text-[#e5a03c]' };
+    return { bar: 'bg-warning', text: 'text-warning' };
   }
-  return { bar: 'bg-[#e5484d]', text: 'text-[#e5484d]' };
+  return { bar: 'bg-danger', text: 'text-danger' };
 }
 
 export const DifficultyMeter: React.FC<DifficultyMeterProps> = ({
@@ -42,7 +42,7 @@ export const DifficultyMeter: React.FC<DifficultyMeterProps> = ({
           <span
             key={lvl}
             className={`rounded-[1px] ${barSize} ${
-              lvl <= difficulty ? tone.bar : 'bg-[#ededed]/[0.12]'
+              lvl <= difficulty ? tone.bar : 'bg-tx-primary/[0.12]'
             }`}
           />
         ))}
@@ -51,13 +51,13 @@ export const DifficultyMeter: React.FC<DifficultyMeterProps> = ({
         <span
           className={`font-mono tabular-nums ${
             size === 'md' ? 'text-[12px]' : 'text-[10.5px]'
-          } text-[#a1a1a6]`}
+          } text-tx-secondary`}
         >
           <span className={tone.text}>{difficulty}</span>/5
         </span>
       )}
       {showLabel && (
-        <span className="text-[12px] text-[#85858b]">{label}</span>
+        <span className="text-[12px] text-tx-muted">{label}</span>
       )}
     </span>
   );
