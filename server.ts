@@ -5,6 +5,7 @@ import express from 'express';
 import { createServer as createViteServer } from 'vite';
 import { ProblemRegistry } from './server/registry';
 import { LocalStateStore } from './server/state';
+import { syncIdeWorkspaceConfig } from './server/ideConfig';
 import { gradeProblem } from './server/grader';
 import { computeSideBySideDiff } from './server/normalize';
 import type { DiffResponse, ProblemSummary } from './src/types/grader';
@@ -28,6 +29,11 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 
 const registry = new ProblemRegistry(PROBLEMS_ROOT);
 const store = new LocalStateStore(WORKSPACE_ROOT);
+
+// Ensure already-scaffolded solutions/ folders have supporting attachment headers/drivers
+// and keep solutions/compile_commands.json + .vscode/c_cpp_properties.json in sync.
+store.syncExistingSolutionAttachments(registry.getAll());
+syncIdeWorkspaceConfig(WORKSPACE_ROOT, registry.getAll());
 
 const MAX_INPUT_PREVIEW_BYTES = 128 * 1024;
 
@@ -130,6 +136,9 @@ export function createApp() {
       return;
     }
     const sol = store.ensureSolutionScaffolded(entry);
+    if (sol.scaffolded) {
+      syncIdeWorkspaceConfig(WORKSPACE_ROOT, registry.getAll());
+    }
     res.json(sol);
   });
 

@@ -1,7 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { GradeResult, SolveStatus, SolutionResponse, TestcaseResult } from '../src/types/grader';
-import { getDefaultStarterTemplate, type CatalogEntry } from './registry';
+import {
+  collectFilesRecursive,
+  getDefaultStarterTemplate,
+  isSourceFile,
+  type CatalogEntry,
+} from './registry';
 
 export interface ProblemPersistedState {
   status: SolveStatus;
@@ -74,6 +79,50 @@ export class LocalStateStore {
     return updated;
   }
 
+  /**
+   * Copies supporting attachment source files (main.cpp, list.h, map_bst.h, etc.)
+   * into solutions/<code>/ if they do not already exist, so students get full
+   * IDE IntelliSense and can compile/run locally without ever overwriting edits.
+   */
+  scaffoldSupportingAttachments(entry: CatalogEntry): string[] {
+    if (entry.archetype !== 'STUDENT_HEADER') return [];
+    const attDir = path.join(entry.problemDir, 'attachment');
+    if (!fs.existsSync(attDir)) return [];
+
+    const solDir = path.join(this.solutionsRoot, entry.code);
+    fs.mkdirSync(solDir, { recursive: true });
+
+    const copied: string[] = [];
+    const starterBase = path.basename(entry.starterFilename);
+
+    for (const rel of collectFilesRecursive(attDir)) {
+      if (!isSourceFile(rel)) continue;
+      const base = path.basename(rel);
+      if (base === starterBase) continue;
+      const destPath = path.join(solDir, base);
+      if (!fs.existsSync(destPath)) {
+        fs.copyFileSync(path.join(attDir, rel), destPath);
+        copied.push(base);
+      }
+    }
+
+    return copied;
+  }
+
+  /**
+   * Backfills missing attachment support files for any solutions/<code>/ folders
+   * that already exist on disk (non-destructive: never overwrites existing files).
+   */
+  syncExistingSolutionAttachments(entries: CatalogEntry[]): number {
+    let copiedCount = 0;
+    for (const entry of entries) {
+      const solDir = path.join(this.solutionsRoot, entry.code);
+      if (!fs.existsSync(solDir)) continue;
+      copiedCount += this.scaffoldSupportingAttachments(entry).length;
+    }
+    return copiedCount;
+  }
+
   ensureSolutionScaffolded(entry: CatalogEntry): SolutionResponse {
     const solDir = path.join(this.solutionsRoot, entry.code);
     const targetFile = path.join(solDir, entry.starterFilename);
@@ -81,6 +130,11 @@ export class LocalStateStore {
 
     if (!fs.existsSync(solDir)) {
       fs.mkdirSync(solDir, { recursive: true });
+    }
+
+    const copiedAttachments = this.scaffoldSupportingAttachments(entry);
+    if (copiedAttachments.length > 0) {
+      scaffolded = true;
     }
 
     if (!fs.existsSync(targetFile)) {
@@ -107,6 +161,7 @@ export class LocalStateStore {
     const safeName = filename ? path.basename(filename) : entry.starterFilename;
     const solDir = path.join(this.solutionsRoot, entry.code);
     fs.mkdirSync(solDir, { recursive: true });
+    this.scaffoldSupportingAttachments(entry);
     const targetFile = path.join(solDir, safeName);
     fs.writeFileSync(targetFile, code, 'utf-8');
     const stat = fs.statSync(targetFile);
@@ -123,6 +178,7 @@ export class LocalStateStore {
   }
 
   resetSolution(entry: CatalogEntry): SolutionResponse {
+    this.scaffoldSupportingAttachments(entry);
     const starter = getDefaultStarterTemplate(entry);
     return this.writeSolution(entry, starter, entry.starterFilename);
   }
