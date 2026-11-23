@@ -1,8 +1,0 @@
-7
-AB
-AC
-BA
-BC
-CA
-CB
-CC

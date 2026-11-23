@@ -1,78 +1,83 @@
 # AGENTS.md: CEDT Local Grader Web App
 
 ## 1. Project Overview
-`localgrader` is an offline, full-stack local judge and grading web application built for CEDT Data Structures exam preparation. It allows students to solve, test, and debug 37 CEDT problems locally with an experience mimicking the Nattee Cafe Grader (real-time `[ P P P P - P T P ]` verdicts, score cards, and side-by-side diffs).
-
-Refer to [`SPEC.md`](SPEC.md) for detailed UI/API specifications and problem archetypes.
+`localgrader` is an offline, full-stack local judge and grading web application built for CEDT Data Structures exam preparation. It allows students to solve, test, and debug 109 CEDT problems locally with an experience mimicking the Nattee Cafe Grader (real-time `[ P P P P - P T P ]` verdicts, score cards, and side-by-side diffs).
 
 ---
 
 ## 2. Tech Stack & Directory Structure
-* **Frontend**: Next.js (React, Tailwind CSS)
-* **Backend**: Python 3.10+ (FastAPI, Uvicorn)
-* **Compiler & Sandbox**: `g++ -std=c++17 -O3` on Linux
-* **Design Guidelines**: Use dark mode. Build the UI using the `ui-ux-pro-max` skill in `.agents/skills/ui-ux-pro-max/` as the foundational design system, then run `unslop` in `.agents/skills/unslop/` as a finishing pass to eliminate AI slop and ensure clean, high-craft aesthetics.
+* **Frontend**: React 19, Vite, Tailwind CSS, Lucide icons, Monaco editor, PDF.js
+* **Backend**: Node.js, Express, TypeScript, tsx / Vitest
+* **Compiler & Sandbox**: `g++ -std=c++17 -O3` on Linux (process isolation with timeout and SIGKILL)
+* **Design Guidelines**: Dark mode first, high-craft matte aesthetic (see `DESIGN.md`), avoiding generic AI slop.
 
 ### Directory Layout
-* `backend/` — FastAPI application (grading engine, compiler, runner, testcase evaluator)
-* `frontend/` — Next.js application (problem explorer, PDF statement viewer, code submission, live verdict visualizer, diff modal)
-* `problems/` — Master dataset of 37 problems (statements, attachments, managers, testcases). **Strictly Read-Only**.
-* `solutions/` — Local student code directory (synced with the web app for easy IDE editing).
+* `server.ts` & `server/` — Express backend (grading engine, compiler, testcase runner, diff calculator, official grader sync)
+* `src/` — React application (problem explorer, PDF statement viewer, in-browser editor, live verdict visualizer, diff modal)
+* `problems/` — Master dataset of 109 problems (statements, attachments, managers, and `testcases.zip`).
+* `solutions/` — Local student code directory (synced with the web app for easy local IDE editing).
 
 ---
 
-## 3. Essential Commands
+## 3. Testcase Storage & Web IDE Protection Architecture
 
-### Backend (FastAPI)
-```bash
-cd backend
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
+### The Problem
+Contest problems have massive inputs (e.g. $N=100,000$ operations across 20 testcases, resulting in 400,000+ lines per file and over 14,000,000 lines total). Storing these as raw text in Git causes web-based IDEs (like Google AI Studio Build Mode, GitHub web editor) to completely freeze and crash due to memory exhaustion while computing diffs or indexing files.
 
-### Frontend (Next.js)
+### The Solution: Compressed Binary Archives (`testcases.zip`)
+1. **Per-Problem Archives**: Every problem stores its testcase inputs (`.in`) and expected outputs (`.sol`) in `problems/<problem_id>/testcases.zip`.
+2. **Git Tracking Policy**:
+   * `problems/**/testcases/` is strictly **gitignored**. Raw testcase text files are NEVER committed to Git.
+   * `problems/<problem_id>/testcases.zip` is tracked by Git (binary files, each problem typically < 1MB, largest is ~34MB, well under GitHub's 100MB limit).
+3. **Auto-Extraction on Demand & Startup**:
+   * `server/testcases.ts` provides `ensureProblemTestcases(problemDir)` and `ensureAllTestcases(problemsRoot)`.
+   * When the server boots or when a problem is graded / diffed, if `problems/<id>/testcases/` does not exist, the server automatically unzips `testcases.zip`.
+4. **Contest-Scale Inputs Preserved**:
+   * Testcase data is NEVER downscaled or truncated. Full $N$ is retained so $O(N^2)$ algorithms properly receive Time Limit Exceeded (`T`) verdicts against $O(N \log N)$ expected solutions.
+
+---
+
+## 4. Essential Commands
+
+### Development Server (Unified Frontend + Backend)
 ```bash
-cd frontend
 npm install
 npm run dev
 ```
+Starts Express API on `http://localhost:3000` (serving API endpoints and proxying/serving Vite frontend).
 
-### Automated Testing
+### Running Tests
 ```bash
-pytest backend/tests/
+npm test
+```
+
+### Type Checking & Build
+```bash
+npm run lint    # runs tsc --noEmit
+npm run build   # builds Vite frontend bundle
 ```
 
 ---
 
-## 4. Key Workflows & Features
-1. **Problem Catalog**: Filter and browse all 37 problems grouped by date/topic (11 Nov, 12 Nov, Midterms, Graphs) with solve status tracking.
-2. **Dual-Mode Submission (Option C)**:
-   * **Local Sync**: Grade directly from `solutions/<code_name>/` so students can write code in their favorite IDE.
-   * **Web Submission**: Paste code into an in-browser editor or upload files directly.
+## 5. Key Workflows & Features
+1. **Problem Catalog (109 Problems)**: Filter and browse all 109 problems grouped by section/topic (Intro, Vector, Stack/Queue, Map/Set, Priority Queue, Midterms, Brute Force, Divide & Conquer, Dynamic Programming, Graphs, Finals) with difficulty ratings (1–5) and solve status tracking.
+2. **Dual-Mode Submission**:
+   * **Local Sync**: Grade directly from `solutions/<code_name>/` so students can write code in their favorite IDE (VS Code, Neovim, CLion).
+   * **Web Submission**: Paste code into the Monaco web editor or upload files directly.
 3. **Real-Time Grading & Feedback**:
    * Animated Cafe Grader verdicts (`P`, `-`, `T`, `x`, `C`, `M`) streamed or polled.
    * Execution time and memory metrics per testcase.
 4. **Visual Diff Viewer**: Interactive side-by-side comparison modal for failed testcases (`WA`).
 5. **Statement Viewer**: Embedded viewer for `statement.pdf` within the problem workspace.
+6. **Official Grader Sync**: One-click sync to push verified local solutions to Nattee Cafe Grader (`cedt-grader.nattee.net`).
 
 ---
 
-## 5. Strict Guardrails (What NOT to Touch)
-* **`problems/` is Ground Truth**: All 444 testcases, attachments, statements, and `problems_index.json` are frozen and verified. **Never** modify, regenerate, or delete files in `problems/`.
-* **Clean Build Isolation**: Stage student compilation in a temporary or gitignored `.build/` workspace.
-
----
-
-## 6. Critical Domain Gotchas
+## 6. Strict Guardrails
+* **`problems/` is Ground Truth**: Problem statements, attachments, managers, and `testcases.zip` are frozen and verified.
+* **Do NOT track raw testcase text**: Keep `problems/**/testcases/` in `.gitignore`.
+* **Clean Build Isolation**: Student compilation is staged in a temporary or gitignored `.build/` workspace.
 * **Manager Overlay Priority**: Files in `problems/<id>/managers/` (e.g. `main_grader.cpp`) MUST take precedence over files in `problems/<id>/attachment/`.
-* **Header Aliasing**: Several problem drivers include `"student.h"` while the attachment originally used custom names (`replace.h`, `shift.h`, `densegraph.h`, `sparsegraph.h`). Always alias or link the student file to both names in the build directory.
-* **Process Sandboxing**: Always enforce a 1.0s timeout with `SIGKILL` cleanup to prevent runaway student loops from hanging the server.
-* **Output Normalization**: Normalize `\r\n` to `\n`, strip trailing line whitespace, and strip trailing empty lines before diffing.
-
----
-
-## 7. Definition of Done
-The project is complete when:
-1. `http://localhost:3000` lets users browse all 37 problems and view their PDF statements.
-2. Students can submit code (via local folder or browser editor) and receive color-coded Cafe Grader verdicts with scores (e.g., `100/100`).
-3. Clicking on any failed testcase opens a clear side-by-side diff of expected vs. actual output.
+* **Header Aliasing**: Several problem drivers include `"student.h"` while the attachment originally used custom names (`replace.h`, `shift.h`, `densegraph.h`, `sparsegraph.h`). The build system automatically aliases or links the student file to both names in the build directory.
+* **Process Sandboxing**: Always enforce timeout (1.0s default, or problem-specific) with `SIGKILL` cleanup to prevent runaway student loops from hanging the server.
+* **Output Normalization**: Normalize `\r\n` to `\n`, strip trailing whitespace and trailing newlines before diffing.

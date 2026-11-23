@@ -1,3 +1,0 @@
-AABB
-BBAA
-DONE

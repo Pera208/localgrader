@@ -12,6 +12,9 @@ template <typename KeyT,
 typename CP::map_bst<KeyT,MappedT,CompareT>::iterator CP::map_bst<KeyT,MappedT,CompareT>::recursive(node* n,CP::map_bst<KeyT,MappedT,CompareT>::iterator p, CP::map_bst<KeyT,MappedT,CompareT>::iterator q) const
 {
     // You may need this function
+    if (p->first > n->data.first && q->first > n->data.first) return recursive(n->right, p , q);
+    else if (p->first < n->data.first && q->first < n->data.first) return recursive(n->left, p, q);
+    else return n;
 }
 
 
@@ -21,6 +24,7 @@ template <typename KeyT,
 typename CP::map_bst<KeyT,MappedT,CompareT>::iterator CP::map_bst<KeyT,MappedT,CompareT>::lca(CP::map_bst<KeyT,MappedT,CompareT>::iterator p, CP::map_bst<KeyT,MappedT,CompareT>::iterator q) const
 {
     // Write your code here
+    return recursive(mRoot, p, q);
 }
 
 #endif

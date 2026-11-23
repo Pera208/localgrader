@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ProblemArchetype, ProblemDetail, ProblemDifficulty } from '../src/types/grader';
+import { ensureProblemTestcases } from './testcases';
 
 export interface CatalogEntry {
   id: string;
@@ -294,6 +295,9 @@ export function collectFilesRecursive(baseDir: string): string[] {
 }
 
 export function listTestcaseNumbers(testcasesDir: string): string[] {
+  if (!fs.existsSync(testcasesDir)) {
+    ensureProblemTestcases(path.dirname(testcasesDir));
+  }
   if (!fs.existsSync(testcasesDir)) return [];
   const files = fs.readdirSync(testcasesDir);
   const inNums = new Set<string>();
@@ -337,7 +341,7 @@ export function resolveProblemSpec(
 
   const attDir = path.join(problemDir, 'attachment');
   const mgrDir = path.join(problemDir, 'managers');
-  const tcDir = path.join(problemDir, 'testcases');
+  const tcDir = ensureProblemTestcases(problemDir);
 
   const attFilesAll = collectFilesRecursive(attDir);
   const mgrFilesAll = collectFilesRecursive(mgrDir);

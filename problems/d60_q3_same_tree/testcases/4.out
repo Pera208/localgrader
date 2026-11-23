@@ -1,7 +1,0 @@
-False
-True
-True
-True
-False
-False
-False

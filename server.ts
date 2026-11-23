@@ -9,6 +9,7 @@ import { syncIdeWorkspaceConfig } from './server/ideConfig';
 import { gradeProblem } from './server/grader';
 import { computeSideBySideDiff } from './server/normalize';
 import { syncSolvedSubmissions } from './server/officialSync';
+import { ensureAllTestcases, ensureProblemTestcases } from './server/testcases';
 import type { DiffResponse, ProblemSummary } from './src/types/grader';
 
 function readCliArg(flag: string): string | undefined {
@@ -23,6 +24,8 @@ function readCliArg(flag: string): string | undefined {
 
 const WORKSPACE_ROOT = process.cwd();
 const PROBLEMS_ROOT = path.join(WORKSPACE_ROOT, 'problems');
+ensureAllTestcases(PROBLEMS_ROOT);
+
 const CLI_PORT = Number(readCliArg('--port'));
 const PORT = Number.isFinite(CLI_PORT) && CLI_PORT > 0 ? CLI_PORT : Number(process.env.PORT || 3000);
 const HOST = readCliArg('--host') || '0.0.0.0';
@@ -277,8 +280,9 @@ export function createApp() {
       return;
     }
 
-    const inPath = path.join(entry.problemDir, 'testcases', `${caseNum}.in`);
-    const solPath = path.join(entry.problemDir, 'testcases', `${caseNum}.sol`);
+    const tcDir = ensureProblemTestcases(entry.problemDir);
+    const inPath = path.join(tcDir, `${caseNum}.in`);
+    const solPath = path.join(tcDir, `${caseNum}.sol`);
 
     const inBuf = fs.readFileSync(inPath);
     const inputTruncated = inBuf.byteLength > MAX_INPUT_PREVIEW_BYTES;

@@ -1,2 +1,0 @@
-B C A D 
-D A C B 

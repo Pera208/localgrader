@@ -1,8 +1,0 @@
-NO
-YES
-YES
-NO
-YES
-YES
-YES
-YES

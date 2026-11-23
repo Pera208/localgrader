@@ -1,4 +1,0 @@
-ABB
-BAB
-BBA
-DONE

@@ -16,6 +16,7 @@ import {
 } from './normalize';
 import { checkProblemOutput } from './checkers';
 import { collectFilesRecursive, isSourceFile, type CatalogEntry } from './registry';
+import { ensureProblemTestcases } from './testcases';
 import type { LocalStateStore } from './state';
 
 interface RunnerJsonOutput {
@@ -212,10 +213,11 @@ export async function gradeProblem(
     let totalTimeMs = 0;
     let maxMemoryKb = 0;
 
+    const tcDir = ensureProblemTestcases(entry.problemDir);
     for (let idx = 0; idx < entry.testcaseNumbers.length; idx++) {
       const caseNum = entry.testcaseNumbers[idx];
-      const inPath = path.join(entry.problemDir, 'testcases', `${caseNum}.in`);
-      const solPath = path.join(entry.problemDir, 'testcases', `${caseNum}.sol`);
+      const inPath = path.join(tcDir, `${caseNum}.in`);
+      const solPath = path.join(tcDir, `${caseNum}.sol`);
       const expected = fs.readFileSync(solPath, 'utf-8');
 
       const runRes = await runCommandWithTimeout(
