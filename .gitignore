@@ -3,6 +3,8 @@ __MACOSX/
 *.swp
 *~
 *.bak
+.env
+.env*.local
 node_modules/
 dist/
 .build/

@@ -29,6 +29,15 @@ function readCliArg(flag: string): string | undefined {
 }
 
 const WORKSPACE_ROOT = process.cwd();
+const envFilePath = path.join(WORKSPACE_ROOT, '.env');
+if (typeof process.loadEnvFile === 'function' && fs.existsSync(envFilePath)) {
+  try {
+    process.loadEnvFile(envFilePath);
+  } catch {
+    // ignore malformed .env gracefully
+  }
+}
+
 const PROBLEMS_ROOT = path.join(WORKSPACE_ROOT, 'problems');
 ensureAllTestcases(PROBLEMS_ROOT);
 
