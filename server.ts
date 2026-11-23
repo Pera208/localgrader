@@ -8,7 +8,13 @@ import { LocalStateStore } from './server/state';
 import { syncIdeWorkspaceConfig } from './server/ideConfig';
 import { gradeProblem } from './server/grader';
 import { computeSideBySideDiff } from './server/normalize';
-import { syncSolvedSubmissions } from './server/officialSync';
+import {
+  getOfficialGraderConfig,
+  previewOfficialSync,
+  pullOfficialSolvedStatus,
+  syncSolvedSubmissions,
+  type OfficialGraderClientOptions,
+} from './server/officialSync';
 import { ensureAllTestcases, ensureProblemTestcases } from './server/testcases';
 import type { DiffResponse, ProblemSummary } from './src/types/grader';
 
@@ -313,14 +319,110 @@ export function createApp() {
   });
 
   // 5.4 Official Grader Sync
-  app.post('/api/official/sync', async (_req, res) => {
+  const parseOfficialCredentials = (body: unknown): OfficialGraderClientOptions => {
+    if (!body || typeof body !== 'object') return {};
+    const record = body as Record<string, unknown>;
+    const username =
+      typeof record.username === 'string' && record.username.trim().length > 0
+        ? record.username.trim()
+        : undefined;
+    const password =
+      typeof record.password === 'string' && record.password.trim().length > 0
+        ? record.password.trim()
+        : undefined;
+    return { username, password };
+  };
+
+  const parseSyncRunBody = (body: unknown): { problemIds?: string[]; forceResubmit: boolean } => {
+    if (!body || typeof body !== 'object') {
+      return { forceResubmit: false };
+    }
+    const record = body as Record<string, unknown>;
+    const problemIds = Array.isArray(record.problemIds)
+      ? record.problemIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+      : undefined;
+    const forceResubmit = record.forceResubmit === true;
+    return { problemIds, forceResubmit };
+  };
+
+  app.get('/api/official/config', (_req, res) => {
+    res.json(getOfficialGraderConfig());
+  });
+
+  app.post('/api/official/preview', async (req, res) => {
     try {
-      const summary = await syncSolvedSubmissions(WORKSPACE_ROOT, registry, store);
+      const creds = parseOfficialCredentials(req.body);
+      const preview = await previewOfficialSync(WORKSPACE_ROOT, registry, store, creds);
+      res.json(preview);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to inspect official grader status',
+      });
+    }
+  });
+
+  app.post('/api/official/pull', async (req, res) => {
+    try {
+      const creds = parseOfficialCredentials(req.body);
+      const pulled = await pullOfficialSolvedStatus(registry, store, creds);
+      res.json(pulled);
+    } catch (err) {
+      res.status(400).json({
+        error: err instanceof Error ? err.message : 'Failed to import official grader status',
+      });
+    }
+  });
+
+  app.post('/api/official/sync', async (req, res) => {
+    try {
+      const creds = parseOfficialCredentials(req.body);
+      const runOpts = parseSyncRunBody(req.body);
+      const summary = await syncSolvedSubmissions(WORKSPACE_ROOT, registry, store, creds, runOpts);
       res.json(summary);
     } catch (err) {
-      res.status(500).json({
+      res.status(400).json({
         error: err instanceof Error ? err.message : 'Official grader sync failed',
       });
+    }
+  });
+
+  app.post('/api/official/sync/stream', async (req, res) => {
+    const creds = parseOfficialCredentials(req.body);
+    const runOpts = parseSyncRunBody(req.body);
+
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    const abortController = new AbortController();
+    req.on('close', () => {
+      if (!res.writableEnded) {
+        abortController.abort();
+      }
+    });
+
+    const sendEvent = (payload: unknown) => {
+      if (!res.writableEnded) {
+        res.write(`data: ${JSON.stringify(payload)}\n\n`);
+      }
+    };
+
+    try {
+      await syncSolvedSubmissions(WORKSPACE_ROOT, registry, store, creds, {
+        ...runOpts,
+        onEvent: sendEvent,
+        signal: abortController.signal,
+      });
+    } catch (err) {
+      sendEvent({
+        type: 'error',
+        message: err instanceof Error ? err.message : 'Official grader sync failed',
+      });
+    } finally {
+      if (!res.writableEnded) {
+        res.end();
+      }
     }
   });
 

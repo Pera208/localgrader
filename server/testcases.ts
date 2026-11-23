@@ -1,42 +1,106 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
+
+const EOCD_SIGNATURE = 0x06054b50;
 
 /**
- * Ensures testcase files for a problem exist on disk.
- * If problems/<id>/testcases/ does not exist or is empty,
- * unpacks problems/<id>/testcases.zip into problems/<id>/testcases/.
+ * Reads the total entry count from a zip file's End of Central Directory (EOCD)
+ * record in O(1) without spawning an external process.
+ * Returns null if the file cannot be parsed cleanly.
+ */
+export function readZipEntryCount(zipPath: string): number | null {
+  try {
+    const stat = fs.statSync(zipPath);
+    if (!stat.isFile() || stat.size < 22) return null;
+    const readSize = Math.min(stat.size, 1024);
+    const buf = Buffer.allocUnsafe(readSize);
+    const fd = fs.openSync(zipPath, 'r');
+    try {
+      fs.readSync(fd, buf, 0, readSize, stat.size - readSize);
+    } finally {
+      fs.closeSync(fd);
+    }
+    for (let i = readSize - 22; i >= 0; i--) {
+      if (buf.readUInt32LE(i) === EOCD_SIGNATURE) {
+        return buf.readUInt16LE(i + 10);
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function isExtractedTestcasesComplete(tcDir: string, tcZip: string): boolean {
+  if (!fs.existsSync(tcDir)) return false;
+  let files: string[];
+  try {
+    files = fs.readdirSync(tcDir);
+  } catch {
+    return false;
+  }
+
+  const inBases = new Set<string>();
+  const solBases = new Set<string>();
+  for (const f of files) {
+    if (f.endsWith('.in')) inBases.add(f.slice(0, -3));
+    else if (f.endsWith('.sol')) solBases.add(f.slice(0, -4));
+  }
+
+  if (inBases.size === 0 || inBases.size !== solBases.size) {
+    return false;
+  }
+  for (const base of inBases) {
+    if (!solBases.has(base)) return false;
+  }
+
+  // Verify extracted pair count covers every .in/.sol entry inside testcases.zip
+  const zipEntries = readZipEntryCount(tcZip);
+  if (zipEntries !== null && inBases.size * 2 < zipEntries) {
+    return false;
+  }
+
+  return true;
+}
+
+function extractZip(zipPath: string, destDir: string): void {
+  fs.mkdirSync(destDir, { recursive: true });
+
+  const unzipRes = spawnSync('unzip', ['-q', '-o', zipPath, '-d', destDir], {
+    stdio: 'ignore',
+  });
+  if (unzipRes.status === 0) return;
+
+  const pyScript = 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])';
+  for (const pyBin of ['python3', 'python']) {
+    const pyRes = spawnSync(pyBin, ['-c', pyScript, zipPath, destDir], {
+      stdio: 'ignore',
+    });
+    if (pyRes.status === 0) return;
+  }
+
+  console.error(`Failed to unpack ${zipPath}: neither unzip nor python zipfile succeeded`);
+}
+
+/**
+ * Ensures testcase files for a problem exist and are complete on disk.
+ * If problems/<id>/testcases.zip exists and problems/<id>/testcases/ is missing,
+ * empty, or partial (e.g. stray single file or missing cases), unpacks testcases.zip.
  */
 export function ensureProblemTestcases(problemDir: string): string {
   const tcDir = path.join(problemDir, 'testcases');
-  if (fs.existsSync(tcDir)) {
-    try {
-      const files = fs.readdirSync(tcDir);
-      if (files.some((f) => f.endsWith('.in') || f.endsWith('.sol'))) {
-        return tcDir;
-      }
-    } catch {
-      // Fall through to unpack
-    }
-  }
-
   const tcZip = path.join(problemDir, 'testcases.zip');
-  if (fs.existsSync(tcZip)) {
-    fs.mkdirSync(tcDir, { recursive: true });
-    try {
-      execSync(`unzip -q -o "${tcZip}" -d "${tcDir}"`, { stdio: 'ignore' });
-    } catch {
-      try {
-        execSync(
-          `python3 -c "import zipfile; zipfile.ZipFile('${tcZip}').extractall('${tcDir}')"`,
-          { stdio: 'ignore' }
-        );
-      } catch (err) {
-        console.error(`Failed to unpack ${tcZip}:`, err);
-      }
-    }
+
+  if (!fs.existsSync(tcZip)) {
+    return tcDir;
   }
 
+  if (isExtractedTestcasesComplete(tcDir, tcZip)) {
+    return tcDir;
+  }
+
+  extractZip(tcZip, tcDir);
   return tcDir;
 }
 

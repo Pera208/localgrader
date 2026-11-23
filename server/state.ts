@@ -52,6 +52,30 @@ export class LocalStateStore {
     return this.state[id];
   }
 
+  getAllStates(): Record<string, ProblemPersistedState> {
+    return { ...this.state };
+  }
+
+  markRemoteSolved(problemId: string, remoteScore = 100): boolean {
+    const prev = this.state[problemId];
+    if (prev && prev.status === 'solved' && (prev.bestScore ?? 0) >= 100) {
+      return false;
+    }
+
+    const score = Math.min(100, Math.max(0, Math.round(remoteScore)));
+    this.state[problemId] = {
+      status: score >= 100 ? 'solved' : 'attempted',
+      bestScore: prev?.bestScore != null ? Math.max(prev.bestScore, score) : score,
+      lastScore: prev?.lastScore ?? score,
+      lastVerdictString: prev?.lastVerdictString ?? (score >= 100 ? '[ Official 100/100 ]' : null),
+      lastTotalTimeMs: prev?.lastTotalTimeMs ?? null,
+      lastGradedAt: prev?.lastGradedAt ?? new Date().toISOString(),
+      lastResult: prev?.lastResult ?? null,
+    };
+    this.save();
+    return true;
+  }
+
   recordGradeResult(result: GradeResult): ProblemPersistedState {
     const prev = this.state[result.problemId];
     const bestScore =

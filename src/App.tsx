@@ -26,11 +26,11 @@ import {
   resetSolution,
   saveSolution,
   streamGrade,
-  syncOfficialGrader,
 } from './api/client';
 import { CommandPalette } from './components/CommandPalette';
 import { CppCodeEditor, CppCodePreview } from './components/CppCodeView';
 import { DifficultyMeter } from './components/DifficultyMeter';
+import { OfficialSyncModal } from './components/OfficialSyncModal';
 import { ProblemSidebar } from './components/ProblemSidebar';
 import { SettingsModal } from './components/SettingsModal';
 import { StatementModal } from './components/StatementModal';
@@ -134,7 +134,7 @@ export function App() {
     readStoredBool(SOUND_STORAGE_KEY, true)
   );
   const [theme, setTheme] = useState<ThemeId>(() => readStoredTheme());
-  const [syncing, setSyncing] = useState(false);
+  const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'info' | 'success' | 'error' } | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -149,35 +149,12 @@ export function App() {
     }, 4500);
   }, []);
 
-  const handleSyncOfficial = useCallback(async () => {
-    if (syncing) return;
+  const handleOpenSyncModal = useCallback(() => {
     if (soundEnabled) playSwitchClick(true);
-    setSyncing(true);
-    try {
-      const res = await syncOfficialGrader();
-      if (res.totalSolved === 0) {
-        showToast('No solved problems found in local state to sync.', 'info');
-      } else if (res.failedCount > 0) {
-        showToast(
-          `Synced ${res.syncedCount}/${res.totalSolved} solved problems (${res.failedCount} failed, ${res.skippedCount} skipped)`,
-          'error'
-        );
-      } else {
-        const skippedMsg = res.skippedCount > 0 ? ` (${res.skippedCount} mock exam problems skipped)` : '';
-        showToast(
-          `Successfully synced ${res.syncedCount}/${res.totalSolved} solved problems to official grader${skippedMsg}`,
-          'success'
-        );
-      }
-    } catch (err) {
-      showToast(
-        `Sync failed: ${err instanceof Error ? err.message : 'Unknown error'}`,
-        'error'
-      );
-    } finally {
-      setSyncing(false);
-    }
-  }, [syncing, soundEnabled, showToast]);
+    setPaletteOpen(false);
+    setSettingsOpen(false);
+    setSyncModalOpen(true);
+  }, [soundEnabled]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -548,7 +525,7 @@ export function App() {
         return;
       }
 
-      if (paletteOpen || settingsOpen || inspectCaseNum || statementOpen) return;
+      if (paletteOpen || settingsOpen || syncModalOpen || inspectCaseNum || statementOpen) return;
 
       if (e.altKey && !e.metaKey && !e.ctrlKey && e.key === '[') {
         if (prevProblemId) {
@@ -579,6 +556,7 @@ export function App() {
     inspectCaseNum,
     statementOpen,
     settingsOpen,
+    syncModalOpen,
     paletteOpen,
     toggleSidebarCollapsed,
     prevProblemId,
@@ -742,17 +720,13 @@ export function App() {
             {/* Minimal Official Grader Sync Button */}
             <button
               type="button"
-              onClick={handleSyncOfficial}
-              disabled={syncing}
-              title="Sync solved problems to official grader (cedt-grader.nattee.net)"
+              onClick={handleOpenSyncModal}
+              title="Compare and sync solved problems with official grader (cedt-grader.nattee.net)"
               aria-label="Sync solved problems to official grader"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-transparent px-2.5 text-[13px] text-tx-secondary transition-colors hover:bg-bg-surface hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-transparent px-2.5 text-[13px] text-tx-secondary transition-colors hover:bg-bg-surface hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40 shrink-0"
             >
-              <RefreshCw
-                className={`h-4 w-4 ${syncing ? 'animate-spin text-tx-primary' : ''}`}
-                strokeWidth={1.5}
-              />
-              <span className="hidden sm:inline">{syncing ? 'Syncing...' : 'Sync'}</span>
+              <RefreshCw className="h-4 w-4" strokeWidth={1.5} />
+              <span className="hidden sm:inline">Sync</span>
             </button>
 
             {/* Minimal Settings Button */}
@@ -1092,8 +1066,18 @@ export function App() {
         onOpenStatement={() => {
           if (detail?.hasStatement) setStatementOpen(true);
         }}
+        onOpenSync={handleOpenSyncModal}
         onOpenSettings={() => setSettingsOpen(true)}
         onClose={() => setPaletteOpen(false)}
+      />
+
+      {/* Official Grader Smart Sync Modal */}
+      <OfficialSyncModal
+        open={syncModalOpen}
+        localSolvedCount={solvedCount}
+        onCatalogUpdated={loadCatalog}
+        onSyncCompleteToast={showToast}
+        onClose={() => setSyncModalOpen(false)}
       />
 
       {/* Minimal Settings Modal (⌘,) */}

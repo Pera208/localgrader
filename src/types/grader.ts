@@ -119,11 +119,52 @@ export type GradeStreamEvent =
   | { type: 'done'; result: GradeResult }
   | { type: 'error'; message: string };
 
+export type OfficialSyncSkipReason =
+  | 'already_perfect'
+  | 'not_hosted'
+  | 'not_selected'
+  | 'not_in_registry';
+
+export interface OfficialGraderConfig {
+  configured: boolean;
+  host: string;
+  usernameHint: string | null;
+}
+
+export interface OfficialSyncPreviewItem {
+  problemId: string;
+  code: string;
+  title: string;
+  numericId?: string;
+  filename: string;
+  localScore: number;
+  remoteScore: number | null;
+  remoteTries: number;
+  latestSubmissionId?: string;
+  action: 'submit' | 'already_perfect' | 'not_hosted' | 'missing_file';
+  reason: string;
+}
+
+export interface OfficialSyncPreviewResponse {
+  graderHost: string;
+  totalLocalSolved: number;
+  toSubmitCount: number;
+  alreadyPerfectCount: number;
+  notHostedCount: number;
+  missingFileCount: number;
+  remoteOnlySolvedCodes: string[];
+  items: OfficialSyncPreviewItem[];
+}
+
 export interface OfficialSyncProblemResult {
   problemId: string;
   numericId?: string;
   filename: string;
   status: 'synced' | 'skipped' | 'failed';
+  skipReason?: OfficialSyncSkipReason;
+  remoteScore?: number | null;
+  submissionId?: string;
+  submissionUrl?: string;
   message?: string;
 }
 
@@ -131,6 +172,21 @@ export interface OfficialSyncResponse {
   totalSolved: number;
   syncedCount: number;
   skippedCount: number;
+  alreadyPerfectCount: number;
   failedCount: number;
   results: OfficialSyncProblemResult[];
 }
+
+export type OfficialSyncStreamEvent =
+  | { type: 'phase'; phase: 'authenticating' | 'checking_remote' | 'submitting'; message: string; totalToSubmit?: number }
+  | { type: 'submitting'; index: number; total: number; problemId: string; filename: string }
+  | { type: 'item'; index: number; total: number; result: OfficialSyncProblemResult }
+  | { type: 'done'; summary: OfficialSyncResponse }
+  | { type: 'error'; message: string };
+
+export interface OfficialPullStatusResponse {
+  remoteSolvedTotal: number;
+  newlyMarkedCount: number;
+  newlyMarkedCodes: string[];
+}
+

@@ -6,6 +6,7 @@ import {
   FileText,
   PanelLeft,
   Play,
+  RefreshCw,
   Search,
   Settings,
   X,
@@ -31,6 +32,7 @@ interface CommandPaletteProps {
   onToggleSidebar: () => void;
   onToggleMode: () => void;
   onOpenStatement: () => void;
+  onOpenSync: () => void;
   onOpenSettings: () => void;
   onClose: () => void;
 }
@@ -44,6 +46,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   onToggleSidebar,
   onToggleMode,
   onOpenStatement,
+  onOpenSync,
   onOpenSettings,
   onClose,
 }) => {
@@ -92,6 +95,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         },
       },
       {
+        id: 'action-sync',
+        label: 'Sync with official grader',
+        icon: <RefreshCw className="h-3.5 w-3.5 text-tx-secondary" strokeWidth={1.5} />,
+        run: () => {
+          onClose();
+          onOpenSync();
+        },
+      },
+      {
         id: 'action-settings',
         label: 'Open settings (Theme & Sound)',
         shortcut: '⌘,',
@@ -106,7 +118,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     const q = query.trim().toLowerCase();
     if (!q) return all;
     return all.filter((a) => a.label.toLowerCase().includes(q));
-  }, [query, onClose, onGrade, onToggleSidebar, onToggleMode, onOpenStatement, onOpenSettings]);
+  }, [query, onClose, onGrade, onToggleSidebar, onToggleMode, onOpenStatement, onOpenSync, onOpenSettings]);
 
   const matchedProblems = useMemo(
     () => filterProblems(problems, query, 'all'),
