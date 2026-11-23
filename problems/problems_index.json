@@ -3512,5 +3512,3573 @@
     ],
     "category_section": "Mock Exam (20 Nov)",
     "category_tag": "Mock Exam · DataAlgo"
+  },
+  {
+    "problem_id": "2038",
+    "code": "da69_m_rotate_data",
+    "title": "Rotate Data",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "da69_m_rotate_data_attachment/main.cpp",
+      "da69_m_rotate_data_attachment/student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "da69 Midterm Quiz",
+    "category_tag": "da69 Midterm Quiz"
+  },
+  {
+    "problem_id": "2036",
+    "code": "da69_m_front_check",
+    "title": "Front Check",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "queue.h",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "da69 Midterm Quiz",
+    "category_tag": "da69 Midterm Quiz"
+  },
+  {
+    "problem_id": "2035",
+    "code": "da69_m_future_parent",
+    "title": "Future Parent",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "map_bst.h",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "da69 Midterm Quiz",
+    "category_tag": "da69 Midterm Quiz"
+  },
+  {
+    "problem_id": "2037",
+    "code": "da69_m_separate_twins",
+    "title": "Separate Twins",
+    "statement_downloaded": true,
+    "attachment_downloaded": true,
+    "attachment_files": [
+      "main.cpp",
+      "vector.h",
+      "student.h"
+    ],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "da69 Midterm Quiz",
+    "category_tag": "da69 Midterm Quiz"
+  },
+  {
+    "problem_id": "1490",
+    "code": "a64_q1_permu_before",
+    "title": "Permutation with Constraint",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 4,
+        "output_len": 216
+      },
+      {
+        "num": "2",
+        "input_len": 4,
+        "output_len": 2048
+      },
+      {
+        "num": "3",
+        "input_len": 12,
+        "output_len": 54
+      },
+      {
+        "num": "4",
+        "input_len": 16,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 21,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 39,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 49,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 62,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 61,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 61,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "6. Brute Force & Sort (16–17 Nov)",
+    "category_tag": "16 Nov · บ่าย · Brute Force"
+  },
+  {
+    "problem_id": "1585",
+    "code": "ex00e4",
+    "title": "Gen Barcode",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 3,
+        "output_len": 60
+      },
+      {
+        "num": "2",
+        "input_len": 3,
+        "output_len": 6
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 12
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 280
+      },
+      {
+        "num": "6",
+        "input_len": 5,
+        "output_len": 21
+      },
+      {
+        "num": "7",
+        "input_len": 4,
+        "output_len": 21
+      },
+      {
+        "num": "8",
+        "input_len": 5,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 4,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 5,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "6. Brute Force & Sort (16–17 Nov)",
+    "category_tag": "16 Nov · บ่าย · Brute Force"
+  },
+  {
+    "problem_id": "1491",
+    "code": "ex00e5",
+    "title": "Consecutive Ones",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 4,
+        "output_len": 48
+      },
+      {
+        "num": "2",
+        "input_len": 4,
+        "output_len": 441
+      },
+      {
+        "num": "3",
+        "input_len": 4,
+        "output_len": 376
+      },
+      {
+        "num": "4",
+        "input_len": 4,
+        "output_len": 9
+      },
+      {
+        "num": "5",
+        "input_len": 5,
+        "output_len": 220
+      },
+      {
+        "num": "6",
+        "input_len": 5,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 5,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 6,
+        "output_len": 13
+      },
+      {
+        "num": "9",
+        "input_len": 6,
+        "output_len": 280
+      },
+      {
+        "num": "10",
+        "input_len": 5,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "6. Brute Force & Sort (16–17 Nov)",
+    "category_tag": "16 Nov · บ่าย · Brute Force"
+  },
+  {
+    "problem_id": "1653",
+    "code": "a66_q1a_day_cover",
+    "title": "Day Cover",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 2048,
+        "output_len": 1
+      },
+      {
+        "num": "2",
+        "input_len": 2048,
+        "output_len": 1
+      },
+      {
+        "num": "3",
+        "input_len": 50,
+        "output_len": 1
+      },
+      {
+        "num": "4",
+        "input_len": 99,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 126,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 1
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 1
+      },
+      {
+        "num": "8",
+        "input_len": 60,
+        "output_len": 1
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 1
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 1
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 1
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 2
+      }
+    ],
+    "category_section": "6. Brute Force & Sort (16–17 Nov)",
+    "category_tag": "16 Nov · การบ้าน · Brute Force"
+  },
+  {
+    "problem_id": "1528",
+    "code": "da66_f1_map_walk",
+    "title": "Map Walk",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 7,
+        "output_len": 6
+      },
+      {
+        "num": "2",
+        "input_len": 7,
+        "output_len": 6
+      },
+      {
+        "num": "3",
+        "input_len": 21,
+        "output_len": 57
+      },
+      {
+        "num": "4",
+        "input_len": 15,
+        "output_len": 16
+      },
+      {
+        "num": "5",
+        "input_len": 15,
+        "output_len": 8
+      },
+      {
+        "num": "6",
+        "input_len": 21,
+        "output_len": 14
+      },
+      {
+        "num": "7",
+        "input_len": 21,
+        "output_len": 14
+      },
+      {
+        "num": "8",
+        "input_len": 64,
+        "output_len": 44
+      },
+      {
+        "num": "9",
+        "input_len": 99,
+        "output_len": 56
+      },
+      {
+        "num": "10",
+        "input_len": 135,
+        "output_len": 154
+      },
+      {
+        "num": "11",
+        "input_len": 173,
+        "output_len": 38
+      },
+      {
+        "num": "12",
+        "input_len": 155,
+        "output_len": 68
+      },
+      {
+        "num": "13",
+        "input_len": 106,
+        "output_len": 2048
+      },
+      {
+        "num": "14",
+        "input_len": 103,
+        "output_len": 284
+      },
+      {
+        "num": "15",
+        "input_len": 92,
+        "output_len": 312
+      },
+      {
+        "num": "16",
+        "input_len": 94,
+        "output_len": 2048
+      },
+      {
+        "num": "17",
+        "input_len": 216,
+        "output_len": 2048
+      },
+      {
+        "num": "18",
+        "input_len": 152,
+        "output_len": 2048
+      },
+      {
+        "num": "19",
+        "input_len": 175,
+        "output_len": 2048
+      },
+      {
+        "num": "20",
+        "input_len": 216,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "6. Brute Force & Sort (16–17 Nov)",
+    "category_tag": "16 Nov · การบ้าน · Brute Force"
+  },
+  {
+    "problem_id": "1586",
+    "code": "a66_q2a_insertion_count",
+    "title": "Insertion Sort Count",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "6. Brute Force & Sort (16–17 Nov)",
+    "category_tag": "17 Nov · บ่าย · Sort"
+  },
+  {
+    "problem_id": "1587",
+    "code": "a65_q2a_huge_array",
+    "title": "Huge Array",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "6. Brute Force & Sort (16–17 Nov)",
+    "category_tag": "17 Nov · บ่าย · Sort"
+  },
+  {
+    "problem_id": "1495",
+    "code": "a62_q1a_recur",
+    "title": "Recursive Matrix",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 5,
+        "output_len": 4
+      },
+      {
+        "num": "2",
+        "input_len": 4,
+        "output_len": 11
+      },
+      {
+        "num": "3",
+        "input_len": 5,
+        "output_len": 13
+      },
+      {
+        "num": "4",
+        "input_len": 5,
+        "output_len": 47
+      },
+      {
+        "num": "5",
+        "input_len": 4,
+        "output_len": 158
+      },
+      {
+        "num": "6",
+        "input_len": 5,
+        "output_len": 691
+      },
+      {
+        "num": "7",
+        "input_len": 5,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 4,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 5,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 6,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "8. Divide & Conquer (23 Nov)",
+    "category_tag": "23 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1493",
+    "code": "a62_q1b_virus",
+    "title": "ตรวจจับไวรัส",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 45,
+        "output_len": 39
+      },
+      {
+        "num": "2",
+        "input_len": 85,
+        "output_len": 36
+      },
+      {
+        "num": "3",
+        "input_len": 165,
+        "output_len": 38
+      },
+      {
+        "num": "4",
+        "input_len": 325,
+        "output_len": 36
+      },
+      {
+        "num": "5",
+        "input_len": 645,
+        "output_len": 34
+      },
+      {
+        "num": "6",
+        "input_len": 1285,
+        "output_len": 36
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 35
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 32
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 35
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 35
+      }
+    ],
+    "category_section": "8. Divide & Conquer (23 Nov)",
+    "category_tag": "23 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1501",
+    "code": "ex01e3",
+    "title": "Binary Search 2",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 5,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 89,
+        "output_len": 55
+      },
+      {
+        "num": "2",
+        "input_len": 1128,
+        "output_len": 748
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "8. Divide & Conquer (23 Nov)",
+    "category_tag": "23 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1594",
+    "code": "a63_q1b_virus2",
+    "title": "Virus 2",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "8. Divide & Conquer (23 Nov)",
+    "category_tag": "23 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1593",
+    "code": "ex02e3_bs",
+    "title": "Binary Search 3",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "8. Divide & Conquer (23 Nov)",
+    "category_tag": "23 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1507",
+    "code": "a64_q2_table_no_11",
+    "title": "Table without 11",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 2,
+        "output_len": 3
+      },
+      {
+        "num": "2",
+        "input_len": 2,
+        "output_len": 4
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 7
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 9
+      },
+      {
+        "num": "6",
+        "input_len": 4,
+        "output_len": 9
+      },
+      {
+        "num": "7",
+        "input_len": 5,
+        "output_len": 9
+      },
+      {
+        "num": "8",
+        "input_len": 6,
+        "output_len": 9
+      },
+      {
+        "num": "9",
+        "input_len": 7,
+        "output_len": 9
+      },
+      {
+        "num": "10",
+        "input_len": 7,
+        "output_len": 9
+      }
+    ],
+    "category_section": "9. Dynamic Programming (24 Nov)",
+    "category_tag": "24 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1502",
+    "code": "ex02e1_fibo",
+    "title": "Fibonacci Number",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 8,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 3,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 3,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 5
+      },
+      {
+        "num": "6",
+        "input_len": 4,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 3,
+        "output_len": 10
+      },
+      {
+        "num": "8",
+        "input_len": 4,
+        "output_len": 11
+      }
+    ],
+    "category_section": "9. Dynamic Programming (24 Nov)",
+    "category_tag": "24 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1503",
+    "code": "ex02e2_cnk",
+    "title": "Binomial Coefficient",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 8,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 5,
+        "output_len": 3
+      },
+      {
+        "num": "2",
+        "input_len": 5,
+        "output_len": 4
+      },
+      {
+        "num": "3",
+        "input_len": 5,
+        "output_len": 4
+      },
+      {
+        "num": "4",
+        "input_len": 6,
+        "output_len": 5
+      },
+      {
+        "num": "5",
+        "input_len": 5,
+        "output_len": 8
+      },
+      {
+        "num": "6",
+        "input_len": 5,
+        "output_len": 7
+      },
+      {
+        "num": "7",
+        "input_len": 6,
+        "output_len": 10
+      },
+      {
+        "num": "8",
+        "input_len": 5,
+        "output_len": 5
+      }
+    ],
+    "category_section": "9. Dynamic Programming (24 Nov)",
+    "category_tag": "24 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1498",
+    "code": "a64_q1_lawn_mowing",
+    "title": "Lawn Mowing",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 279,
+        "output_len": 54
+      },
+      {
+        "num": "2",
+        "input_len": 1667,
+        "output_len": 62
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 68
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "9. Dynamic Programming (24 Nov)",
+    "category_tag": "24 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1497",
+    "code": "a60_q1_matmod",
+    "title": "Matrix Modulo",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 11,
+        "output_len": 8
+      },
+      {
+        "num": "2",
+        "input_len": 15,
+        "output_len": 12
+      },
+      {
+        "num": "3",
+        "input_len": 13,
+        "output_len": 12
+      },
+      {
+        "num": "4",
+        "input_len": 12,
+        "output_len": 8
+      },
+      {
+        "num": "5",
+        "input_len": 17,
+        "output_len": 12
+      },
+      {
+        "num": "6",
+        "input_len": 21,
+        "output_len": 13
+      },
+      {
+        "num": "7",
+        "input_len": 21,
+        "output_len": 16
+      },
+      {
+        "num": "8",
+        "input_len": 22,
+        "output_len": 19
+      },
+      {
+        "num": "9",
+        "input_len": 21,
+        "output_len": 15
+      },
+      {
+        "num": "10",
+        "input_len": 21,
+        "output_len": 11
+      }
+    ],
+    "category_section": "9. Dynamic Programming (24 Nov)",
+    "category_tag": "24 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1505",
+    "code": "a60b_q1_diagsum",
+    "title": "Diagonal Sum",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 109,
+        "output_len": 5
+      },
+      {
+        "num": "2",
+        "input_len": 438,
+        "output_len": 5
+      },
+      {
+        "num": "3",
+        "input_len": 1787,
+        "output_len": 5
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 6
+      }
+    ],
+    "category_section": "9. Dynamic Programming (24 Nov)",
+    "category_tag": "24 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1506",
+    "code": "a62_q1b_chocolate",
+    "title": "แบ่งช็อกโกแลต",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 9,
+        "output_len": 4
+      },
+      {
+        "num": "2",
+        "input_len": 9,
+        "output_len": 4
+      },
+      {
+        "num": "3",
+        "input_len": 13,
+        "output_len": 6
+      },
+      {
+        "num": "4",
+        "input_len": 13,
+        "output_len": 6
+      },
+      {
+        "num": "5",
+        "input_len": 16,
+        "output_len": 6
+      },
+      {
+        "num": "6",
+        "input_len": 14,
+        "output_len": 7
+      },
+      {
+        "num": "7",
+        "input_len": 20,
+        "output_len": 7
+      },
+      {
+        "num": "8",
+        "input_len": 26,
+        "output_len": 7
+      },
+      {
+        "num": "9",
+        "input_len": 14,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 24,
+        "output_len": 7
+      }
+    ],
+    "category_section": "9. Dynamic Programming (24 Nov)",
+    "category_tag": "24 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1592",
+    "code": "ex02m1_triangle",
+    "title": "Number Triangles",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 26,
+        "output_len": 5
+      },
+      {
+        "num": "2",
+        "input_len": 83,
+        "output_len": 5
+      },
+      {
+        "num": "3",
+        "input_len": 216,
+        "output_len": 5
+      },
+      {
+        "num": "4",
+        "input_len": 407,
+        "output_len": 5
+      },
+      {
+        "num": "5",
+        "input_len": 816,
+        "output_len": 6
+      },
+      {
+        "num": "6",
+        "input_len": 1820,
+        "output_len": 6
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 6
+      }
+    ],
+    "category_section": "9. Dynamic Programming (24 Nov)",
+    "category_tag": "24 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1595",
+    "code": "a65_q0_degrees",
+    "title": "Degree in Graph",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 5,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 2048,
+        "output_len": 548
+      },
+      {
+        "num": "2",
+        "input_len": 2048,
+        "output_len": 534
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 556
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 564
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 574
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "25 Nov · บ่าย · Graph 1"
+  },
+  {
+    "problem_id": "1513",
+    "code": "ex05m1_cycle",
+    "title": "Detecting Cycle",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 114,
+        "output_len": 19
+      },
+      {
+        "num": "2",
+        "input_len": 313,
+        "output_len": 33
+      },
+      {
+        "num": "3",
+        "input_len": 783,
+        "output_len": 33
+      },
+      {
+        "num": "4",
+        "input_len": 1406,
+        "output_len": 36
+      },
+      {
+        "num": "5",
+        "input_len": 1874,
+        "output_len": 34
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 39
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 36
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 35
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 39
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 37
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "25 Nov · บ่าย · Graph 1"
+  },
+  {
+    "problem_id": "1508",
+    "code": "a60a_q3_component",
+    "title": "Connected Component",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 3,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 18,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 31,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 28,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 24,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 591,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 495,
+        "output_len": 3
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 4
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "25 Nov · บ่าย · Graph 1"
+  },
+  {
+    "problem_id": "1510",
+    "code": "ex05m2_connection",
+    "title": "Connection",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 88,
+        "output_len": 3
+      },
+      {
+        "num": "2",
+        "input_len": 203,
+        "output_len": 3
+      },
+      {
+        "num": "3",
+        "input_len": 578,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 690,
+        "output_len": 3
+      },
+      {
+        "num": "5",
+        "input_len": 1056,
+        "output_len": 3
+      },
+      {
+        "num": "6",
+        "input_len": 1177,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 4
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "25 Nov · การบ้าน · Graph 1"
+  },
+  {
+    "problem_id": "1509",
+    "code": "a62_q2a_line_graph",
+    "title": "กราฟเส้นตรง",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 28,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 46,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 5,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 110,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 119,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 68,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 4
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "25 Nov · การบ้าน · Graph 1"
+  },
+  {
+    "problem_id": "1511",
+    "code": "a59_q3_cycle",
+    "title": "Cycle in Tree",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 15,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 22,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 43,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 227,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 582,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 3
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "25 Nov · การบ้าน · Graph 1"
+  },
+  {
+    "problem_id": "1512",
+    "code": "a62_q2a_pandemic",
+    "title": "Pandemic",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 36,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 54,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "5",
+        "input_len": 208,
+        "output_len": 3
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 6
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "25 Nov · การบ้าน · Graph 1"
+  },
+  {
+    "problem_id": "1514",
+    "code": "ex06e1_cable",
+    "title": "Cable Company",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 180,
+        "output_len": 5
+      },
+      {
+        "num": "2",
+        "input_len": 1695,
+        "output_len": 5
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 4
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "26 Nov · บ่าย · MST"
+  },
+  {
+    "problem_id": "1517",
+    "code": "a60a_q3_xor_road",
+    "title": "XOR Road",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 11,
+        "output_len": 3
+      },
+      {
+        "num": "2",
+        "input_len": 26,
+        "output_len": 5
+      },
+      {
+        "num": "3",
+        "input_len": 41,
+        "output_len": 5
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 13
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 14
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 14
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 13
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 14
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 14
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 13
+      }
+    ],
+    "category_section": "10. Graph 1 & MST (25–26 Nov)",
+    "category_tag": "26 Nov · บ่าย · MST"
+  },
+  {
+    "problem_id": "1523",
+    "code": "a61_q2_farthest",
+    "title": "เมืองไกลสุด",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 78,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 373,
+        "output_len": 6
+      },
+      {
+        "num": "3",
+        "input_len": 1605,
+        "output_len": 6
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 6
+      }
+    ],
+    "category_section": "11. Shortest Path (30 Nov)",
+    "category_tag": "30 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1521",
+    "code": "ex06e2_shortest",
+    "title": "Shortest Path with Negative Edge",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 164,
+        "output_len": 17
+      },
+      {
+        "num": "2",
+        "input_len": 1279,
+        "output_len": 54
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 85
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 163
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 215
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 241
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 275
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 339
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 3
+      }
+    ],
+    "category_section": "11. Shortest Path (30 Nov)",
+    "category_tag": "30 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1522",
+    "code": "ex06m2_exchange",
+    "title": "Exchange",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 47,
+        "output_len": 7
+      },
+      {
+        "num": "2",
+        "input_len": 38,
+        "output_len": 7
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 134
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 86
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 188
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 142
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 149
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 78
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 40
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 93
+      }
+    ],
+    "category_section": "11. Shortest Path (30 Nov)",
+    "category_tag": "30 Nov · บ่าย"
+  },
+  {
+    "problem_id": "1520",
+    "code": "ex06e3_columbia",
+    "title": "Columbia",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 394,
+        "output_len": 502
+      },
+      {
+        "num": "2",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "11. Shortest Path (30 Nov)",
+    "category_tag": "30 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1524",
+    "code": "a58_q3_p3a_hacking",
+    "title": "Hacking",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 129,
+        "output_len": 5
+      },
+      {
+        "num": "2",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 9
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 5
+      }
+    ],
+    "category_section": "11. Shortest Path (30 Nov)",
+    "category_tag": "30 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1525",
+    "code": "a65_q3a_expressway",
+    "title": "Expressway",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 61,
+        "output_len": 13
+      },
+      {
+        "num": "2",
+        "input_len": 2048,
+        "output_len": 1700
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 202
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 1402
+      },
+      {
+        "num": "5",
+        "input_len": 736,
+        "output_len": 76
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 404
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 1511
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 1917
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "11. Shortest Path (30 Nov)",
+    "category_tag": "30 Nov · การบ้าน"
+  },
+  {
+    "problem_id": "1526",
+    "code": "da66_f1_linear_recurrence",
+    "title": "Linear Recurrence",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 20,
+        "output_len": 6
+      },
+      {
+        "num": "2",
+        "input_len": 20,
+        "output_len": 6
+      },
+      {
+        "num": "3",
+        "input_len": 21,
+        "output_len": 6
+      },
+      {
+        "num": "4",
+        "input_len": 19,
+        "output_len": 5
+      },
+      {
+        "num": "5",
+        "input_len": 22,
+        "output_len": 6
+      },
+      {
+        "num": "6",
+        "input_len": 35,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 28,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 27,
+        "output_len": 6
+      },
+      {
+        "num": "9",
+        "input_len": 28,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 28,
+        "output_len": 6
+      },
+      {
+        "num": "11",
+        "input_len": 29,
+        "output_len": 6
+      },
+      {
+        "num": "12",
+        "input_len": 115,
+        "output_len": 5
+      },
+      {
+        "num": "13",
+        "input_len": 76,
+        "output_len": 6
+      },
+      {
+        "num": "14",
+        "input_len": 238,
+        "output_len": 6
+      },
+      {
+        "num": "15",
+        "input_len": 61,
+        "output_len": 4
+      },
+      {
+        "num": "16",
+        "input_len": 69,
+        "output_len": 6
+      },
+      {
+        "num": "17",
+        "input_len": 148,
+        "output_len": 5
+      },
+      {
+        "num": "18",
+        "input_len": 225,
+        "output_len": 5
+      },
+      {
+        "num": "19",
+        "input_len": 82,
+        "output_len": 6
+      },
+      {
+        "num": "20",
+        "input_len": 78,
+        "output_len": 5
+      }
+    ],
+    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_tag": "1 Dec"
+  },
+  {
+    "problem_id": "1529",
+    "code": "da66_f1_buffet_flight",
+    "title": "Buffet Flight",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 48,
+        "output_len": 13
+      },
+      {
+        "num": "2",
+        "input_len": 46,
+        "output_len": 9
+      },
+      {
+        "num": "3",
+        "input_len": 120,
+        "output_len": 46
+      },
+      {
+        "num": "4",
+        "input_len": 1353,
+        "output_len": 492
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 170
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 216
+      },
+      {
+        "num": "9",
+        "input_len": 1867,
+        "output_len": 420
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 447
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 425
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 466
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 481
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_tag": "1 Dec"
+  },
+  {
+    "problem_id": "1527",
+    "code": "da66_f1_sea_bridge",
+    "title": "Sea Bridge",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 38,
+        "output_len": 1
+      },
+      {
+        "num": "2",
+        "input_len": 114,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 114,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 114,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 114,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 114,
+        "output_len": 2
+      },
+      {
+        "num": "7",
+        "input_len": 114,
+        "output_len": 2
+      },
+      {
+        "num": "8",
+        "input_len": 114,
+        "output_len": 1
+      },
+      {
+        "num": "9",
+        "input_len": 114,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 104,
+        "output_len": 1
+      },
+      {
+        "num": "11",
+        "input_len": 114,
+        "output_len": 1
+      },
+      {
+        "num": "12",
+        "input_len": 111,
+        "output_len": 1
+      },
+      {
+        "num": "13",
+        "input_len": 114,
+        "output_len": 2
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 4
+      }
+    ],
+    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_tag": "1 Dec"
+  },
+  {
+    "problem_id": "1534",
+    "code": "da66_f2_grid_loop",
+    "title": "Grid Loop",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 11,
+        "output_len": 4
+      },
+      {
+        "num": "2",
+        "input_len": 21,
+        "output_len": 4
+      },
+      {
+        "num": "3",
+        "input_len": 5,
+        "output_len": 4
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "11",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "12",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "13",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "14",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 6
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 8
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 7
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 7
+      }
+    ],
+    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_tag": "1 Dec"
+  },
+  {
+    "problem_id": "1535",
+    "code": "da66_f2_new_game_plus",
+    "title": "New Game Plus",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 20,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 16,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 22,
+        "output_len": 3
+      },
+      {
+        "num": "3",
+        "input_len": 45,
+        "output_len": 4
+      },
+      {
+        "num": "4",
+        "input_len": 73,
+        "output_len": 5
+      },
+      {
+        "num": "5",
+        "input_len": 85,
+        "output_len": 6
+      },
+      {
+        "num": "6",
+        "input_len": 206,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 165,
+        "output_len": 5
+      },
+      {
+        "num": "8",
+        "input_len": 318,
+        "output_len": 6
+      },
+      {
+        "num": "9",
+        "input_len": 654,
+        "output_len": 7
+      },
+      {
+        "num": "10",
+        "input_len": 405,
+        "output_len": 5
+      },
+      {
+        "num": "11",
+        "input_len": 149,
+        "output_len": 6
+      },
+      {
+        "num": "12",
+        "input_len": 806,
+        "output_len": 8
+      },
+      {
+        "num": "13",
+        "input_len": 1256,
+        "output_len": 9
+      },
+      {
+        "num": "14",
+        "input_len": 1256,
+        "output_len": 9
+      },
+      {
+        "num": "15",
+        "input_len": 2048,
+        "output_len": 9
+      },
+      {
+        "num": "16",
+        "input_len": 2048,
+        "output_len": 9
+      },
+      {
+        "num": "17",
+        "input_len": 2048,
+        "output_len": 9
+      },
+      {
+        "num": "18",
+        "input_len": 2048,
+        "output_len": 9
+      },
+      {
+        "num": "19",
+        "input_len": 2048,
+        "output_len": 9
+      },
+      {
+        "num": "20",
+        "input_len": 2048,
+        "output_len": 9
+      }
+    ],
+    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_tag": "1 Dec"
+  },
+  {
+    "problem_id": "1732",
+    "code": "da68_f2_sackknap",
+    "title": "SackKnap",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1731",
+    "code": "da68_f2_zero_one_subset_sum",
+    "title": "Zero-one Subset Sum",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1660",
+    "code": "da68_f_abcd_permutation",
+    "title": "ABCD Permutation",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · Brute, DataAlgo"
+  },
+  {
+    "problem_id": "1661",
+    "code": "da68_f_game_of_trades",
+    "title": "Game of Trades",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1662",
+    "code": "da68_f_hidden_palindrome",
+    "title": "Hidden Palindrome",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DP, DataAlgo"
+  },
+  {
+    "problem_id": "1664",
+    "code": "da68_f_internet_provider",
+    "title": "Internet Provider",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · MST, DataAlgo"
+  },
+  {
+    "problem_id": "1663",
+    "code": "da68_f_k_connected_city",
+    "title": "K Connected City",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · Graph, DFS, BFS, DataAlgo"
+  },
+  {
+    "problem_id": "1596",
+    "code": "da67_f_abc_permutation",
+    "title": "ABC Permutation",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1598",
+    "code": "da67_f_border_extend",
+    "title": "Border Extend",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1597",
+    "code": "da67_f_one_two_apart",
+    "title": "One Two Apart",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1599",
+    "code": "da67_f_travelling_tourist",
+    "title": "Travelling Tourist",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1519",
+    "code": "a58_m_p4",
+    "title": "Interval Selection",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 0,
+    "testcases_restricted": false,
+    "testcase_details": [],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1515",
+    "code": "a60b_mid_p1_buffet",
+    "title": "Buffet",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 17,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 59,
+        "output_len": 3
+      },
+      {
+        "num": "3",
+        "input_len": 10,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 15,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 22,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 488,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 34,
+        "output_len": 2
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 503,
+        "output_len": 3
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1518",
+    "code": "ex04e1_interval",
+    "title": "Interval Selection",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 45,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 598,
+        "output_len": 3
+      },
+      {
+        "num": "3",
+        "input_len": 595,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 3
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 4
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1516",
+    "code": "ex04e2_fknapsack",
+    "title": "Fractional Knapsack",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 6,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 145,
+        "output_len": 10
+      },
+      {
+        "num": "2",
+        "input_len": 146,
+        "output_len": 9
+      },
+      {
+        "num": "3",
+        "input_len": 1379,
+        "output_len": 10
+      },
+      {
+        "num": "4",
+        "input_len": 1400,
+        "output_len": 11
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 14
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 13
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1504",
+    "code": "ex03e1_lcs",
+    "title": "Longest Common Subsequence",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 22,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 67,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 420,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 569,
+        "output_len": 3
+      },
+      {
+        "num": "5",
+        "input_len": 323,
+        "output_len": 3
+      },
+      {
+        "num": "6",
+        "input_len": 590,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 467,
+        "output_len": 3
+      },
+      {
+        "num": "8",
+        "input_len": 474,
+        "output_len": 3
+      },
+      {
+        "num": "9",
+        "input_len": 462,
+        "output_len": 3
+      },
+      {
+        "num": "10",
+        "input_len": 1002,
+        "output_len": 4
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DP, DataAlgo"
+  },
+  {
+    "problem_id": "1494",
+    "code": "ex01m3",
+    "title": "Larger Restaurant",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 37,
+        "output_len": 34
+      },
+      {
+        "num": "2",
+        "input_len": 54,
+        "output_len": 49
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 295
+      },
+      {
+        "num": "4",
+        "input_len": 2048,
+        "output_len": 277
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 200
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 1206
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 2048
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 2048
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · D&C, DataAlgo"
+  },
+  {
+    "problem_id": "1489",
+    "code": "a64_q4_path_sum",
+    "title": "Path Sum",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 60,
+        "output_len": 28
+      },
+      {
+        "num": "2",
+        "input_len": 68,
+        "output_len": 28
+      },
+      {
+        "num": "3",
+        "input_len": 170,
+        "output_len": 29
+      },
+      {
+        "num": "4",
+        "input_len": 277,
+        "output_len": 30
+      },
+      {
+        "num": "5",
+        "input_len": 359,
+        "output_len": 29
+      },
+      {
+        "num": "6",
+        "input_len": 709,
+        "output_len": 31
+      },
+      {
+        "num": "7",
+        "input_len": 725,
+        "output_len": 31
+      },
+      {
+        "num": "8",
+        "input_len": 878,
+        "output_len": 30
+      },
+      {
+        "num": "9",
+        "input_len": 882,
+        "output_len": 31
+      },
+      {
+        "num": "10",
+        "input_len": 1316,
+        "output_len": 30
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1487",
+    "code": "a65_q1_tower_defense",
+    "title": "Tower Defense",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 73,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 70,
+        "output_len": 3
+      },
+      {
+        "num": "3",
+        "input_len": 89,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 44,
+        "output_len": 4
+      },
+      {
+        "num": "5",
+        "input_len": 46,
+        "output_len": 5
+      },
+      {
+        "num": "6",
+        "input_len": 49,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 93,
+        "output_len": 5
+      },
+      {
+        "num": "8",
+        "input_len": 103,
+        "output_len": 5
+      },
+      {
+        "num": "9",
+        "input_len": 105,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 104,
+        "output_len": 5
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · Brute, DataAlgo"
+  },
+  {
+    "problem_id": "1492",
+    "code": "ex04m1_sort",
+    "title": "3 Values Sort",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 16,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 106,
+        "output_len": 3
+      },
+      {
+        "num": "3",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "4",
+        "input_len": 1945,
+        "output_len": 4
+      },
+      {
+        "num": "5",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "6",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "8",
+        "input_len": 2048,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 2048,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 2048,
+        "output_len": 5
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1485",
+    "code": "ex07e1_nqueen",
+    "title": "N Queen",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 2,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 2,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 2,
+        "output_len": 3
+      },
+      {
+        "num": "4",
+        "input_len": 2,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 2,
+        "output_len": 3
+      },
+      {
+        "num": "6",
+        "input_len": 2,
+        "output_len": 3
+      },
+      {
+        "num": "7",
+        "input_len": 2,
+        "output_len": 4
+      },
+      {
+        "num": "8",
+        "input_len": 3,
+        "output_len": 4
+      },
+      {
+        "num": "9",
+        "input_len": 3,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 3,
+        "output_len": 6
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1486",
+    "code": "ex07e2_iss",
+    "title": "Increasing Sequence Sum",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 2,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 3,
+        "output_len": 3
+      },
+      {
+        "num": "3",
+        "input_len": 3,
+        "output_len": 4
+      },
+      {
+        "num": "4",
+        "input_len": 3,
+        "output_len": 4
+      },
+      {
+        "num": "5",
+        "input_len": 3,
+        "output_len": 5
+      },
+      {
+        "num": "6",
+        "input_len": 3,
+        "output_len": 5
+      },
+      {
+        "num": "7",
+        "input_len": 3,
+        "output_len": 6
+      },
+      {
+        "num": "8",
+        "input_len": 3,
+        "output_len": 6
+      },
+      {
+        "num": "9",
+        "input_len": 3,
+        "output_len": 7
+      },
+      {
+        "num": "10",
+        "input_len": 3,
+        "output_len": 7
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
+  },
+  {
+    "problem_id": "1488",
+    "code": "ex07e3_coloring",
+    "title": "Graph Coloring",
+    "statement_downloaded": true,
+    "attachment_downloaded": false,
+    "attachment_files": [],
+    "testcase_count": 10,
+    "testcases_restricted": false,
+    "testcase_details": [
+      {
+        "num": "1",
+        "input_len": 28,
+        "output_len": 2
+      },
+      {
+        "num": "2",
+        "input_len": 5,
+        "output_len": 2
+      },
+      {
+        "num": "3",
+        "input_len": 263,
+        "output_len": 2
+      },
+      {
+        "num": "4",
+        "input_len": 415,
+        "output_len": 2
+      },
+      {
+        "num": "5",
+        "input_len": 243,
+        "output_len": 2
+      },
+      {
+        "num": "6",
+        "input_len": 424,
+        "output_len": 2
+      },
+      {
+        "num": "7",
+        "input_len": 298,
+        "output_len": 2
+      },
+      {
+        "num": "8",
+        "input_len": 43,
+        "output_len": 2
+      },
+      {
+        "num": "9",
+        "input_len": 324,
+        "output_len": 2
+      },
+      {
+        "num": "10",
+        "input_len": 147,
+        "output_len": 2
+      }
+    ],
+    "category_section": "14. Extra — Algorithms (23)",
+    "category_tag": "Extra · DataAlgo"
   }
 ]

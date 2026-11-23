@@ -1,0 +1,64 @@
+{
+  "problem_id": "1515",
+  "code": "a60b_mid_p1_buffet",
+  "title": "Buffet",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 17,
+      "output_len": 2
+    },
+    {
+      "num": "2",
+      "input_len": 59,
+      "output_len": 3
+    },
+    {
+      "num": "3",
+      "input_len": 10,
+      "output_len": 2
+    },
+    {
+      "num": "4",
+      "input_len": 15,
+      "output_len": 2
+    },
+    {
+      "num": "5",
+      "input_len": 22,
+      "output_len": 2
+    },
+    {
+      "num": "6",
+      "input_len": 488,
+      "output_len": 3
+    },
+    {
+      "num": "7",
+      "input_len": 34,
+      "output_len": 2
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 4
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "10",
+      "input_len": 503,
+      "output_len": 3
+    }
+  ],
+  "category_section": "14. Extra — Algorithms (23)",
+  "category_tag": "Extra · DataAlgo"
+}

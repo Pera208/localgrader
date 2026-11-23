@@ -1,0 +1,114 @@
+{
+  "problem_id": "1653",
+  "code": "a66_q1a_day_cover",
+  "title": "Day Cover",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 20,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 2048,
+      "output_len": 1
+    },
+    {
+      "num": "2",
+      "input_len": 2048,
+      "output_len": 1
+    },
+    {
+      "num": "3",
+      "input_len": 50,
+      "output_len": 1
+    },
+    {
+      "num": "4",
+      "input_len": 99,
+      "output_len": 2
+    },
+    {
+      "num": "5",
+      "input_len": 126,
+      "output_len": 2
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 1
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 1
+    },
+    {
+      "num": "8",
+      "input_len": 60,
+      "output_len": 1
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 1
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 1
+    },
+    {
+      "num": "11",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "12",
+      "input_len": 2048,
+      "output_len": 1
+    },
+    {
+      "num": "13",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "14",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "15",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "16",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "17",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "18",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "19",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "20",
+      "input_len": 2048,
+      "output_len": 2
+    }
+  ],
+  "category_section": "6. Brute Force & Sort (16–17 Nov)",
+  "category_tag": "16 Nov · การบ้าน · Brute Force"
+}

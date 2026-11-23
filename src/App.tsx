@@ -26,6 +26,7 @@ import {
   resetSolution,
   saveSolution,
   streamGrade,
+  syncOfficialGrader,
 } from './api/client';
 import { CommandPalette } from './components/CommandPalette';
 import { CppCodeEditor, CppCodePreview } from './components/CppCodeView';
@@ -133,6 +134,50 @@ export function App() {
     readStoredBool(SOUND_STORAGE_KEY, true)
   );
   const [theme, setTheme] = useState<ThemeId>(() => readStoredTheme());
+  const [syncing, setSyncing] = useState(false);
+  const [toast, setToast] = useState<{ message: string; type: 'info' | 'success' | 'error' } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback((message: string, type: 'info' | 'success' | 'error' = 'info') => {
+    if (toastTimerRef.current) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    setToast({ message, type });
+    toastTimerRef.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimerRef.current = null;
+    }, 4500);
+  }, []);
+
+  const handleSyncOfficial = useCallback(async () => {
+    if (syncing) return;
+    if (soundEnabled) playSwitchClick(true);
+    setSyncing(true);
+    try {
+      const res = await syncOfficialGrader();
+      if (res.totalSolved === 0) {
+        showToast('No solved problems found in local state to sync.', 'info');
+      } else if (res.failedCount > 0) {
+        showToast(
+          `Synced ${res.syncedCount}/${res.totalSolved} solved problems (${res.failedCount} failed, ${res.skippedCount} skipped)`,
+          'error'
+        );
+      } else {
+        const skippedMsg = res.skippedCount > 0 ? ` (${res.skippedCount} mock exam problems skipped)` : '';
+        showToast(
+          `Successfully synced ${res.syncedCount}/${res.totalSolved} solved problems to official grader${skippedMsg}`,
+          'success'
+        );
+      }
+    } catch (err) {
+      showToast(
+        `Sync failed: ${err instanceof Error ? err.message : 'Unknown error'}`,
+        'error'
+      );
+    } finally {
+      setSyncing(false);
+    }
+  }, [syncing, soundEnabled, showToast]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -694,6 +739,22 @@ export function App() {
               </>
             )}
 
+            {/* Minimal Official Grader Sync Button */}
+            <button
+              type="button"
+              onClick={handleSyncOfficial}
+              disabled={syncing}
+              title="Sync solved problems to official grader (cedt-grader.nattee.net)"
+              aria-label="Sync solved problems to official grader"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-tx-primary/[0.08] bg-transparent px-2.5 text-[13px] text-tx-secondary transition-colors hover:bg-bg-surface hover:text-tx-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tx-primary/40 disabled:opacity-50 disabled:cursor-not-allowed shrink-0"
+            >
+              <RefreshCw
+                className={`h-4 w-4 ${syncing ? 'animate-spin text-tx-primary' : ''}`}
+                strokeWidth={1.5}
+              />
+              <span className="hidden sm:inline">{syncing ? 'Syncing...' : 'Sync'}</span>
+            </button>
+
             {/* Minimal Settings Button */}
             <button
               type="button"
@@ -1064,6 +1125,24 @@ export function App() {
             onClose={() => setStatementOpen(false)}
           />
         </>
+      )}
+
+      {/* Toast Notification */}
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 right-5 z-50 flex max-w-md items-center gap-2.5 rounded-lg border border-tx-primary/[0.12] bg-bg-elevated px-4 py-3 text-[13px] text-tx-primary shadow-xl backdrop-blur-sm transition-all"
+        >
+          {toast.type === 'success' ? (
+            <Check className="h-4 w-4 shrink-0 text-accent" strokeWidth={2} />
+          ) : toast.type === 'error' ? (
+            <div className="h-2 w-2 shrink-0 rounded-full bg-danger" />
+          ) : (
+            <div className="h-2 w-2 shrink-0 rounded-full bg-tx-muted" />
+          )}
+          <span className="leading-snug">{toast.message}</span>
+        </div>
       )}
     </div>
   );

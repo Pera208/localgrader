@@ -118,3 +118,19 @@ export type GradeStreamEvent =
   | { type: 'case'; index: number; totalCases: number; result: TestcaseResult }
   | { type: 'done'; result: GradeResult }
   | { type: 'error'; message: string };
+
+export interface OfficialSyncProblemResult {
+  problemId: string;
+  numericId?: string;
+  filename: string;
+  status: 'synced' | 'skipped' | 'failed';
+  message?: string;
+}
+
+export interface OfficialSyncResponse {
+  totalSolved: number;
+  syncedCount: number;
+  skippedCount: number;
+  failedCount: number;
+  results: OfficialSyncProblemResult[];
+}

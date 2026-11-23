@@ -1,0 +1,114 @@
+{
+  "problem_id": "1526",
+  "code": "da66_f1_linear_recurrence",
+  "title": "Linear Recurrence",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 20,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 20,
+      "output_len": 6
+    },
+    {
+      "num": "2",
+      "input_len": 20,
+      "output_len": 6
+    },
+    {
+      "num": "3",
+      "input_len": 21,
+      "output_len": 6
+    },
+    {
+      "num": "4",
+      "input_len": 19,
+      "output_len": 5
+    },
+    {
+      "num": "5",
+      "input_len": 22,
+      "output_len": 6
+    },
+    {
+      "num": "6",
+      "input_len": 35,
+      "output_len": 3
+    },
+    {
+      "num": "7",
+      "input_len": 28,
+      "output_len": 6
+    },
+    {
+      "num": "8",
+      "input_len": 27,
+      "output_len": 6
+    },
+    {
+      "num": "9",
+      "input_len": 28,
+      "output_len": 5
+    },
+    {
+      "num": "10",
+      "input_len": 28,
+      "output_len": 6
+    },
+    {
+      "num": "11",
+      "input_len": 29,
+      "output_len": 6
+    },
+    {
+      "num": "12",
+      "input_len": 115,
+      "output_len": 5
+    },
+    {
+      "num": "13",
+      "input_len": 76,
+      "output_len": 6
+    },
+    {
+      "num": "14",
+      "input_len": 238,
+      "output_len": 6
+    },
+    {
+      "num": "15",
+      "input_len": 61,
+      "output_len": 4
+    },
+    {
+      "num": "16",
+      "input_len": 69,
+      "output_len": 6
+    },
+    {
+      "num": "17",
+      "input_len": 148,
+      "output_len": 5
+    },
+    {
+      "num": "18",
+      "input_len": 225,
+      "output_len": 5
+    },
+    {
+      "num": "19",
+      "input_len": 82,
+      "output_len": 6
+    },
+    {
+      "num": "20",
+      "input_len": 78,
+      "output_len": 5
+    }
+  ],
+  "category_section": "12. ซ้อม Final (1 Dec)",
+  "category_tag": "1 Dec"
+}

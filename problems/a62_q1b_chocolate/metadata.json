@@ -1,0 +1,64 @@
+{
+  "problem_id": "1506",
+  "code": "a62_q1b_chocolate",
+  "title": "แบ่งช็อกโกแลต",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 9,
+      "output_len": 4
+    },
+    {
+      "num": "2",
+      "input_len": 9,
+      "output_len": 4
+    },
+    {
+      "num": "3",
+      "input_len": 13,
+      "output_len": 6
+    },
+    {
+      "num": "4",
+      "input_len": 13,
+      "output_len": 6
+    },
+    {
+      "num": "5",
+      "input_len": 16,
+      "output_len": 6
+    },
+    {
+      "num": "6",
+      "input_len": 14,
+      "output_len": 7
+    },
+    {
+      "num": "7",
+      "input_len": 20,
+      "output_len": 7
+    },
+    {
+      "num": "8",
+      "input_len": 26,
+      "output_len": 7
+    },
+    {
+      "num": "9",
+      "input_len": 14,
+      "output_len": 2
+    },
+    {
+      "num": "10",
+      "input_len": 24,
+      "output_len": 7
+    }
+  ],
+  "category_section": "9. Dynamic Programming (24 Nov)",
+  "category_tag": "24 Nov · การบ้าน"
+}

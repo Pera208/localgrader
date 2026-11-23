@@ -1,0 +1,54 @@
+{
+  "problem_id": "1503",
+  "code": "ex02e2_cnk",
+  "title": "Binomial Coefficient",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 8,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 5,
+      "output_len": 3
+    },
+    {
+      "num": "2",
+      "input_len": 5,
+      "output_len": 4
+    },
+    {
+      "num": "3",
+      "input_len": 5,
+      "output_len": 4
+    },
+    {
+      "num": "4",
+      "input_len": 6,
+      "output_len": 5
+    },
+    {
+      "num": "5",
+      "input_len": 5,
+      "output_len": 8
+    },
+    {
+      "num": "6",
+      "input_len": 5,
+      "output_len": 7
+    },
+    {
+      "num": "7",
+      "input_len": 6,
+      "output_len": 10
+    },
+    {
+      "num": "8",
+      "input_len": 5,
+      "output_len": 5
+    }
+  ],
+  "category_section": "9. Dynamic Programming (24 Nov)",
+  "category_tag": "24 Nov · บ่าย"
+}

@@ -1,0 +1,44 @@
+{
+  "problem_id": "1516",
+  "code": "ex04e2_fknapsack",
+  "title": "Fractional Knapsack",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 6,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 145,
+      "output_len": 10
+    },
+    {
+      "num": "2",
+      "input_len": 146,
+      "output_len": 9
+    },
+    {
+      "num": "3",
+      "input_len": 1379,
+      "output_len": 10
+    },
+    {
+      "num": "4",
+      "input_len": 1400,
+      "output_len": 11
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 14
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 13
+    }
+  ],
+  "category_section": "14. Extra — Algorithms (23)",
+  "category_tag": "Extra · DataAlgo"
+}

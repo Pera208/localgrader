@@ -6,7 +6,13 @@ template <typename KeyT,
           typename CompareT>
 size_t CP::map_bst<KeyT,MappedT,CompareT>::process(node* ptr) const {
   //you may write additional code here
-  return 0;
+  if (ptr == nullptr) return 0;
+
+  size_t add = 0;
+  if (ptr->left == nullptr && ptr->right != nullptr) add = 1;
+  else if (ptr->left != nullptr && ptr->right == nullptr) add = 1;
+  
+  return add + process(ptr->left) + process(ptr->right);
 }
 
 template <typename KeyT,
@@ -14,7 +20,7 @@ template <typename KeyT,
           typename CompareT>
 size_t CP::map_bst<KeyT,MappedT,CompareT>::count_unary() const {
   //write your code here
-  return 0;
+  return process(mRoot);
 }
 
 #endif

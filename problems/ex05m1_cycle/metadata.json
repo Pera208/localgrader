@@ -1,0 +1,64 @@
+{
+  "problem_id": "1513",
+  "code": "ex05m1_cycle",
+  "title": "Detecting Cycle",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 114,
+      "output_len": 19
+    },
+    {
+      "num": "2",
+      "input_len": 313,
+      "output_len": 33
+    },
+    {
+      "num": "3",
+      "input_len": 783,
+      "output_len": 33
+    },
+    {
+      "num": "4",
+      "input_len": 1406,
+      "output_len": 36
+    },
+    {
+      "num": "5",
+      "input_len": 1874,
+      "output_len": 34
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 39
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 36
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 35
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 39
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 37
+    }
+  ],
+  "category_section": "10. Graph 1 & MST (25–26 Nov)",
+  "category_tag": "25 Nov · บ่าย · Graph 1"
+}

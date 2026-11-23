@@ -1,0 +1,64 @@
+{
+  "problem_id": "1514",
+  "code": "ex06e1_cable",
+  "title": "Cable Company",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 180,
+      "output_len": 5
+    },
+    {
+      "num": "2",
+      "input_len": 1695,
+      "output_len": 5
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 4
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 4
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 2
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 4
+    }
+  ],
+  "category_section": "10. Graph 1 & MST (25–26 Nov)",
+  "category_tag": "26 Nov · บ่าย · MST"
+}

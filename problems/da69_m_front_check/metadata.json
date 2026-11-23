@@ -1,0 +1,17 @@
+{
+  "problem_id": "2036",
+  "code": "da69_m_front_check",
+  "title": "Front Check",
+  "statement_downloaded": true,
+  "attachment_downloaded": true,
+  "attachment_files": [
+    "main.cpp",
+    "queue.h",
+    "student.h"
+  ],
+  "testcase_count": 0,
+  "testcases_restricted": false,
+  "testcase_details": [],
+  "category_section": "da69 Midterm Quiz",
+  "category_tag": "da69 Midterm Quiz"
+}

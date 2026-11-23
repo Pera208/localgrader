@@ -1,0 +1,64 @@
+{
+  "problem_id": "1521",
+  "code": "ex06e2_shortest",
+  "title": "Shortest Path with Negative Edge",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 164,
+      "output_len": 17
+    },
+    {
+      "num": "2",
+      "input_len": 1279,
+      "output_len": 54
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 85
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 163
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 215
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 241
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 275
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 339
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 3
+    }
+  ],
+  "category_section": "11. Shortest Path (30 Nov)",
+  "category_tag": "30 Nov · บ่าย"
+}

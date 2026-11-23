@@ -2,6 +2,7 @@ import type {
   DiffResponse,
   GradeResult,
   GradeStreamEvent,
+  OfficialSyncResponse,
   ProblemDetail,
   ProblemSummary,
   SolutionResponse,
@@ -141,4 +142,11 @@ export async function streamGrade(
   }
 
   return finalResult;
+}
+
+export async function syncOfficialGrader(): Promise<OfficialSyncResponse> {
+  const res = await fetch('/api/official/sync', {
+    method: 'POST',
+  });
+  return handleJson<OfficialSyncResponse>(res);
 }

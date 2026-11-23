@@ -1,0 +1,64 @@
+{
+  "problem_id": "1489",
+  "code": "a64_q4_path_sum",
+  "title": "Path Sum",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 60,
+      "output_len": 28
+    },
+    {
+      "num": "2",
+      "input_len": 68,
+      "output_len": 28
+    },
+    {
+      "num": "3",
+      "input_len": 170,
+      "output_len": 29
+    },
+    {
+      "num": "4",
+      "input_len": 277,
+      "output_len": 30
+    },
+    {
+      "num": "5",
+      "input_len": 359,
+      "output_len": 29
+    },
+    {
+      "num": "6",
+      "input_len": 709,
+      "output_len": 31
+    },
+    {
+      "num": "7",
+      "input_len": 725,
+      "output_len": 31
+    },
+    {
+      "num": "8",
+      "input_len": 878,
+      "output_len": 30
+    },
+    {
+      "num": "9",
+      "input_len": 882,
+      "output_len": 31
+    },
+    {
+      "num": "10",
+      "input_len": 1316,
+      "output_len": 30
+    }
+  ],
+  "category_section": "14. Extra — Algorithms (23)",
+  "category_tag": "Extra · DataAlgo"
+}

@@ -1,0 +1,114 @@
+{
+  "problem_id": "1528",
+  "code": "da66_f1_map_walk",
+  "title": "Map Walk",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 20,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 7,
+      "output_len": 6
+    },
+    {
+      "num": "2",
+      "input_len": 7,
+      "output_len": 6
+    },
+    {
+      "num": "3",
+      "input_len": 21,
+      "output_len": 57
+    },
+    {
+      "num": "4",
+      "input_len": 15,
+      "output_len": 16
+    },
+    {
+      "num": "5",
+      "input_len": 15,
+      "output_len": 8
+    },
+    {
+      "num": "6",
+      "input_len": 21,
+      "output_len": 14
+    },
+    {
+      "num": "7",
+      "input_len": 21,
+      "output_len": 14
+    },
+    {
+      "num": "8",
+      "input_len": 64,
+      "output_len": 44
+    },
+    {
+      "num": "9",
+      "input_len": 99,
+      "output_len": 56
+    },
+    {
+      "num": "10",
+      "input_len": 135,
+      "output_len": 154
+    },
+    {
+      "num": "11",
+      "input_len": 173,
+      "output_len": 38
+    },
+    {
+      "num": "12",
+      "input_len": 155,
+      "output_len": 68
+    },
+    {
+      "num": "13",
+      "input_len": 106,
+      "output_len": 2048
+    },
+    {
+      "num": "14",
+      "input_len": 103,
+      "output_len": 284
+    },
+    {
+      "num": "15",
+      "input_len": 92,
+      "output_len": 312
+    },
+    {
+      "num": "16",
+      "input_len": 94,
+      "output_len": 2048
+    },
+    {
+      "num": "17",
+      "input_len": 216,
+      "output_len": 2048
+    },
+    {
+      "num": "18",
+      "input_len": 152,
+      "output_len": 2048
+    },
+    {
+      "num": "19",
+      "input_len": 175,
+      "output_len": 2048
+    },
+    {
+      "num": "20",
+      "input_len": 216,
+      "output_len": 2048
+    }
+  ],
+  "category_section": "6. Brute Force & Sort (16–17 Nov)",
+  "category_tag": "16 Nov · การบ้าน · Brute Force"
+}

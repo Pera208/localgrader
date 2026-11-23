@@ -33,6 +33,14 @@ const GROUP_ORDER = [
   'DataAlgo (Midterms & Graphs)',
   '18 Nov & 19 Nov',
   'Mock Exam (20 Nov)',
+  'da69 Midterm Quiz',
+  '6. Brute Force & Sort (16–17 Nov)',
+  '8. Divide & Conquer (23 Nov)',
+  '9. Dynamic Programming (24 Nov)',
+  '10. Graph 1 & MST (25–26 Nov)',
+  '11. Shortest Path (30 Nov)',
+  '12. ซ้อม Final (1 Dec)',
+  '14. Extra — Algorithms (23)',
 ];
 
 const SINGLE_FILE_STARTERS: Record<string, string> = {

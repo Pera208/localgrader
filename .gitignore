@@ -2,6 +2,7 @@
 __MACOSX/
 *.swp
 *~
+*.bak
 node_modules/
 dist/
 .build/

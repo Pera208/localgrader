@@ -1,0 +1,64 @@
+{
+  "problem_id": "1522",
+  "code": "ex06m2_exchange",
+  "title": "Exchange",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 47,
+      "output_len": 7
+    },
+    {
+      "num": "2",
+      "input_len": 38,
+      "output_len": 7
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 134
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 86
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 188
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 142
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 149
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 78
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 40
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 93
+    }
+  ],
+  "category_section": "11. Shortest Path (30 Nov)",
+  "category_tag": "30 Nov · บ่าย"
+}

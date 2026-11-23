@@ -1,0 +1,89 @@
+{
+  "problem_id": "1511",
+  "code": "a59_q3_cycle",
+  "title": "Cycle in Tree",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 15,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 22,
+      "output_len": 2
+    },
+    {
+      "num": "2",
+      "input_len": 43,
+      "output_len": 2
+    },
+    {
+      "num": "3",
+      "input_len": 227,
+      "output_len": 2
+    },
+    {
+      "num": "4",
+      "input_len": 582,
+      "output_len": 2
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "11",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "12",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "13",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "14",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "15",
+      "input_len": 2048,
+      "output_len": 3
+    }
+  ],
+  "category_section": "10. Graph 1 & MST (25–26 Nov)",
+  "category_tag": "25 Nov · การบ้าน · Graph 1"
+}

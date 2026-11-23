@@ -1,0 +1,64 @@
+{
+  "problem_id": "1490",
+  "code": "a64_q1_permu_before",
+  "title": "Permutation with Constraint",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 4,
+      "output_len": 216
+    },
+    {
+      "num": "2",
+      "input_len": 4,
+      "output_len": 2048
+    },
+    {
+      "num": "3",
+      "input_len": 12,
+      "output_len": 54
+    },
+    {
+      "num": "4",
+      "input_len": 16,
+      "output_len": 2048
+    },
+    {
+      "num": "5",
+      "input_len": 21,
+      "output_len": 2048
+    },
+    {
+      "num": "6",
+      "input_len": 39,
+      "output_len": 2048
+    },
+    {
+      "num": "7",
+      "input_len": 49,
+      "output_len": 2048
+    },
+    {
+      "num": "8",
+      "input_len": 62,
+      "output_len": 2048
+    },
+    {
+      "num": "9",
+      "input_len": 61,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 61,
+      "output_len": 2048
+    }
+  ],
+  "category_section": "6. Brute Force & Sort (16–17 Nov)",
+  "category_tag": "16 Nov · บ่าย · Brute Force"
+}

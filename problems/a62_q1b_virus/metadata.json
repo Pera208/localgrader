@@ -1,0 +1,64 @@
+{
+  "problem_id": "1493",
+  "code": "a62_q1b_virus",
+  "title": "ตรวจจับไวรัส",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 45,
+      "output_len": 39
+    },
+    {
+      "num": "2",
+      "input_len": 85,
+      "output_len": 36
+    },
+    {
+      "num": "3",
+      "input_len": 165,
+      "output_len": 38
+    },
+    {
+      "num": "4",
+      "input_len": 325,
+      "output_len": 36
+    },
+    {
+      "num": "5",
+      "input_len": 645,
+      "output_len": 34
+    },
+    {
+      "num": "6",
+      "input_len": 1285,
+      "output_len": 36
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 35
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 32
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 35
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 35
+    }
+  ],
+  "category_section": "8. Divide & Conquer (23 Nov)",
+  "category_tag": "23 Nov · บ่าย"
+}

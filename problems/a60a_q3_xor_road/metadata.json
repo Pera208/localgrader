@@ -1,0 +1,64 @@
+{
+  "problem_id": "1517",
+  "code": "a60a_q3_xor_road",
+  "title": "XOR Road",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 11,
+      "output_len": 3
+    },
+    {
+      "num": "2",
+      "input_len": 26,
+      "output_len": 5
+    },
+    {
+      "num": "3",
+      "input_len": 41,
+      "output_len": 5
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 13
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 14
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 14
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 13
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 14
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 14
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 13
+    }
+  ],
+  "category_section": "10. Graph 1 & MST (25–26 Nov)",
+  "category_tag": "26 Nov · บ่าย · MST"
+}

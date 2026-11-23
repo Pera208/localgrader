@@ -1,0 +1,64 @@
+{
+  "problem_id": "1504",
+  "code": "ex03e1_lcs",
+  "title": "Longest Common Subsequence",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 22,
+      "output_len": 2
+    },
+    {
+      "num": "2",
+      "input_len": 67,
+      "output_len": 2
+    },
+    {
+      "num": "3",
+      "input_len": 420,
+      "output_len": 3
+    },
+    {
+      "num": "4",
+      "input_len": 569,
+      "output_len": 3
+    },
+    {
+      "num": "5",
+      "input_len": 323,
+      "output_len": 3
+    },
+    {
+      "num": "6",
+      "input_len": 590,
+      "output_len": 3
+    },
+    {
+      "num": "7",
+      "input_len": 467,
+      "output_len": 3
+    },
+    {
+      "num": "8",
+      "input_len": 474,
+      "output_len": 3
+    },
+    {
+      "num": "9",
+      "input_len": 462,
+      "output_len": 3
+    },
+    {
+      "num": "10",
+      "input_len": 1002,
+      "output_len": 4
+    }
+  ],
+  "category_section": "14. Extra — Algorithms (23)",
+  "category_tag": "Extra · DP, DataAlgo"
+}

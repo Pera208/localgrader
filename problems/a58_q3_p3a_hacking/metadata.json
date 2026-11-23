@@ -1,0 +1,64 @@
+{
+  "problem_id": "1524",
+  "code": "a58_q3_p3a_hacking",
+  "title": "Hacking",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 129,
+      "output_len": 5
+    },
+    {
+      "num": "2",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 9
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 5
+    }
+  ],
+  "category_section": "11. Shortest Path (30 Nov)",
+  "category_tag": "30 Nov · การบ้าน"
+}

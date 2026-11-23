@@ -1,0 +1,64 @@
+{
+  "problem_id": "1509",
+  "code": "a62_q2a_line_graph",
+  "title": "กราฟเส้นตรง",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 28,
+      "output_len": 2
+    },
+    {
+      "num": "2",
+      "input_len": 46,
+      "output_len": 2
+    },
+    {
+      "num": "3",
+      "input_len": 5,
+      "output_len": 3
+    },
+    {
+      "num": "4",
+      "input_len": 110,
+      "output_len": 2
+    },
+    {
+      "num": "5",
+      "input_len": 119,
+      "output_len": 2
+    },
+    {
+      "num": "6",
+      "input_len": 68,
+      "output_len": 3
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 3
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 4
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 4
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 4
+    }
+  ],
+  "category_section": "10. Graph 1 & MST (25–26 Nov)",
+  "category_tag": "25 Nov · การบ้าน · Graph 1"
+}

@@ -1,0 +1,64 @@
+{
+  "problem_id": "1505",
+  "code": "a60b_q1_diagsum",
+  "title": "Diagonal Sum",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 109,
+      "output_len": 5
+    },
+    {
+      "num": "2",
+      "input_len": 438,
+      "output_len": 5
+    },
+    {
+      "num": "3",
+      "input_len": 1787,
+      "output_len": 5
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 5
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 6
+    },
+    {
+      "num": "6",
+      "input_len": 2048,
+      "output_len": 6
+    },
+    {
+      "num": "7",
+      "input_len": 2048,
+      "output_len": 6
+    },
+    {
+      "num": "8",
+      "input_len": 2048,
+      "output_len": 6
+    },
+    {
+      "num": "9",
+      "input_len": 2048,
+      "output_len": 6
+    },
+    {
+      "num": "10",
+      "input_len": 2048,
+      "output_len": 6
+    }
+  ],
+  "category_section": "9. Dynamic Programming (24 Nov)",
+  "category_tag": "24 Nov · การบ้าน"
+}

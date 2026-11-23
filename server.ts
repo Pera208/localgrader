@@ -8,6 +8,7 @@ import { LocalStateStore } from './server/state';
 import { syncIdeWorkspaceConfig } from './server/ideConfig';
 import { gradeProblem } from './server/grader';
 import { computeSideBySideDiff } from './server/normalize';
+import { syncSolvedSubmissions } from './server/officialSync';
 import type { DiffResponse, ProblemSummary } from './src/types/grader';
 
 function readCliArg(flag: string): string | undefined {
@@ -305,6 +306,18 @@ export function createApp() {
     };
 
     res.json(payload);
+  });
+
+  // 5.4 Official Grader Sync
+  app.post('/api/official/sync', async (_req, res) => {
+    try {
+      const summary = await syncSolvedSubmissions(WORKSPACE_ROOT, registry, store);
+      res.json(summary);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Official grader sync failed',
+      });
+    }
   });
 
   return app;

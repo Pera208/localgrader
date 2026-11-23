@@ -1,0 +1,39 @@
+{
+  "problem_id": "1595",
+  "code": "a65_q0_degrees",
+  "title": "Degree in Graph",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 5,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 2048,
+      "output_len": 548
+    },
+    {
+      "num": "2",
+      "input_len": 2048,
+      "output_len": 534
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 556
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 564
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 574
+    }
+  ],
+  "category_section": "10. Graph 1 & MST (25–26 Nov)",
+  "category_tag": "25 Nov · บ่าย · Graph 1"
+}

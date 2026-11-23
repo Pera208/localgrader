@@ -1,0 +1,64 @@
+{
+  "problem_id": "1495",
+  "code": "a62_q1a_recur",
+  "title": "Recursive Matrix",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 10,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 5,
+      "output_len": 4
+    },
+    {
+      "num": "2",
+      "input_len": 4,
+      "output_len": 11
+    },
+    {
+      "num": "3",
+      "input_len": 5,
+      "output_len": 13
+    },
+    {
+      "num": "4",
+      "input_len": 5,
+      "output_len": 47
+    },
+    {
+      "num": "5",
+      "input_len": 4,
+      "output_len": 158
+    },
+    {
+      "num": "6",
+      "input_len": 5,
+      "output_len": 691
+    },
+    {
+      "num": "7",
+      "input_len": 5,
+      "output_len": 2048
+    },
+    {
+      "num": "8",
+      "input_len": 4,
+      "output_len": 2048
+    },
+    {
+      "num": "9",
+      "input_len": 5,
+      "output_len": 2048
+    },
+    {
+      "num": "10",
+      "input_len": 6,
+      "output_len": 2048
+    }
+  ],
+  "category_section": "8. Divide & Conquer (23 Nov)",
+  "category_tag": "23 Nov · บ่าย"
+}

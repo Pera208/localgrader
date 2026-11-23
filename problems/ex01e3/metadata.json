@@ -1,0 +1,39 @@
+{
+  "problem_id": "1501",
+  "code": "ex01e3",
+  "title": "Binary Search 2",
+  "statement_downloaded": true,
+  "attachment_downloaded": false,
+  "attachment_files": [],
+  "testcase_count": 5,
+  "testcases_restricted": false,
+  "testcase_details": [
+    {
+      "num": "1",
+      "input_len": 89,
+      "output_len": 55
+    },
+    {
+      "num": "2",
+      "input_len": 1128,
+      "output_len": 748
+    },
+    {
+      "num": "3",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "4",
+      "input_len": 2048,
+      "output_len": 2048
+    },
+    {
+      "num": "5",
+      "input_len": 2048,
+      "output_len": 2048
+    }
+  ],
+  "category_section": "8. Divide & Conquer (23 Nov)",
+  "category_tag": "23 Nov · บ่าย"
+}
