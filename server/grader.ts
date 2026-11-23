@@ -11,10 +11,10 @@ import type {
 import {
   calculateScore,
   formatVerdictString,
-  outputsMatch,
   parseCompileError,
   verdictLabel,
 } from './normalize';
+import { checkProblemOutput } from './checkers';
 import { collectFilesRecursive, isSourceFile, type CatalogEntry } from './registry';
 import type { LocalStateStore } from './state';
 
@@ -254,7 +254,7 @@ export async function gradeProblem(
       } else if (parsed.status === 'RE') {
         verdict = 'x';
       } else {
-        const matched = outputsMatch(expected, parsed.stdout);
+        const matched = checkProblemOutput(entry.code, inPath, expected, parsed.stdout);
         verdict = matched ? 'P' : '-';
       }
 

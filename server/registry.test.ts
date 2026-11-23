@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { ProblemRegistry } from './registry';
+import { PROBLEM_DIFFICULTIES, ProblemRegistry } from './registry';
 
 const problemsDir = path.join(process.cwd(), 'problems');
 
 test('ProblemRegistry discovers installed problems with correct groups and archetypes', () => {
   const registry = new ProblemRegistry(problemsDir);
   const all = registry.getAll();
-  assert.ok(all.length >= 19, `Expected at least 19 problems, found ${all.length}`);
+  assert.ok(all.length >= 90, `Expected at least 90 problems, found ${all.length}`);
 
   const zuma = registry.get('d57_q3_zuma');
   assert.ok(zuma);
@@ -74,10 +74,28 @@ test('ProblemRegistry discovers installed problems with correct groups and arche
   assert.equal(ds2.difficulty, 3);
   assert.equal(ds3.difficulty, 4);
 
+  // Spot-check newly imported midterm & algorithm problems
+  assert.equal(registry.get('da69_m_front_check')?.difficulty, 3);
+  assert.equal(registry.get('da69_m_future_parent')?.difficulty, 2);
+  assert.equal(registry.get('ex02e1_fibo')?.difficulty, 1);
+  assert.equal(registry.get('a65_q3a_expressway')?.difficulty, 4);
+  assert.equal(registry.get('da66_f2_grid_loop')?.difficulty, 4);
+  assert.equal(registry.get('da67_f_travelling_tourist')?.difficulty, 4);
+  assert.equal(registry.get('a64_q4_path_sum')?.difficulty, 5);
+
   for (const item of all) {
+    assert.ok(
+      Object.prototype.hasOwnProperty.call(PROBLEM_DIFFICULTIES, item.code),
+      `Missing explicit difficulty rating in PROBLEM_DIFFICULTIES for ${item.code}`
+    );
     assert.ok(
       Number.isInteger(item.difficulty) && item.difficulty >= 1 && item.difficulty <= 5,
       `Expected 1-5 difficulty for ${item.code}, got ${item.difficulty}`
     );
+    assert.ok(
+      item.testcaseCount >= 5,
+      `Expected at least 5 testcases for ${item.code}, found ${item.testcaseCount}`
+    );
   }
 });
+

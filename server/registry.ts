@@ -112,6 +112,89 @@ export const PROBLEM_DIFFICULTIES: Record<string, ProblemDifficulty> = {
   '69_DS2': 3,
   '69_DS3': 4,
   '69_DS4': 5,
+
+  // da69 Midterm Quiz
+  da69_m_rotate_data: 2,
+  da69_m_front_check: 3,
+  da69_m_future_parent: 2,
+  da69_m_separate_twins: 2,
+
+  // 6. Brute Force & Sort (16–17 Nov)
+  a64_q1_permu_before: 3,
+  ex00e4: 1,
+  ex00e5: 2,
+  a66_q1a_day_cover: 3,
+  da66_f1_map_walk: 2,
+  a66_q2a_insertion_count: 2,
+  a65_q2a_huge_array: 2,
+
+  // 8. Divide & Conquer (23 Nov)
+  a62_q1a_recur: 2,
+  a62_q1b_virus: 3,
+  ex01e3: 1,
+  a63_q1b_virus2: 2,
+  ex02e3_bs: 1,
+
+  // 9. Dynamic Programming (24 Nov)
+  a64_q2_table_no_11: 2,
+  ex02e1_fibo: 1,
+  ex02e2_cnk: 1,
+  a64_q1_lawn_mowing: 3,
+  a60_q1_matmod: 2,
+  a60b_q1_diagsum: 2,
+  a62_q1b_chocolate: 2,
+  ex02m1_triangle: 1,
+
+  // 10. Graph 1 & MST (25–26 Nov)
+  a65_q0_degrees: 1,
+  ex05m1_cycle: 2,
+  a60a_q3_component: 1,
+  ex05m2_connection: 2,
+  a62_q2a_line_graph: 2,
+  a59_q3_cycle: 3,
+  a62_q2a_pandemic: 2,
+  ex06e1_cable: 2,
+  a60a_q3_xor_road: 3,
+
+  // 11. Shortest Path (30 Nov)
+  a61_q2_farthest: 2,
+  ex06e2_shortest: 2,
+  ex06m2_exchange: 3,
+  ex06e3_columbia: 3,
+  a58_q3_p3a_hacking: 3,
+  a65_q3a_expressway: 4,
+
+  // 12. ซ้อม Final (1 Dec)
+  da66_f1_linear_recurrence: 2,
+  da66_f1_buffet_flight: 3,
+  da66_f1_sea_bridge: 3,
+  da66_f2_grid_loop: 4,
+  da66_f2_new_game_plus: 3,
+
+  // 14. Extra — Algorithms (23)
+  da68_f2_sackknap: 3,
+  da68_f2_zero_one_subset_sum: 2,
+  da68_f_abcd_permutation: 2,
+  da68_f_game_of_trades: 3,
+  da68_f_hidden_palindrome: 3,
+  da68_f_internet_provider: 3,
+  da68_f_k_connected_city: 2,
+  da67_f_abc_permutation: 2,
+  da67_f_border_extend: 2,
+  da67_f_one_two_apart: 3,
+  da67_f_travelling_tourist: 4,
+  a58_m_p4: 2,
+  a60b_mid_p1_buffet: 2,
+  ex04e1_interval: 2,
+  ex04e2_fknapsack: 2,
+  ex03e1_lcs: 2,
+  ex01m3: 3,
+  a64_q4_path_sum: 5,
+  a65_q1_tower_defense: 2,
+  ex04m1_sort: 3,
+  ex07e1_nqueen: 2,
+  ex07e2_iss: 2,
+  ex07e3_coloring: 4,
 };
 
 export function resolveProblemDifficulty(

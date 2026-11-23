@@ -1,10 +1,10 @@
-no
-yes
 yes
 no
 yes
-yes
-no
-no
 no
 yes
+no
+yes
+no
+yes
+no

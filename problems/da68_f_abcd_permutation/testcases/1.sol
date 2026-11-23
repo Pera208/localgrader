@@ -1,0 +1,9 @@
+8
+AA
+AB
+AC
+BA
+BB
+BC
+CA
+CB

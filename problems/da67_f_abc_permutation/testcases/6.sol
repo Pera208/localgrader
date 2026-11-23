@@ -1,0 +1,7 @@
+6
+BBC
+BCB
+BCC
+CBB
+CBC
+CCB
