@@ -70,6 +70,7 @@ npm run build   # builds Vite frontend bundle
 4. **Visual Diff Viewer**: Interactive side-by-side comparison modal for failed testcases (`WA`).
 5. **Statement Viewer**: Embedded viewer for `statement.pdf` within the problem workspace.
 6. **Official Grader Sync**: One-click sync to push verified local solutions to Nattee Cafe Grader (`cedt-grader.nattee.net`).
+7. **Mock Test Disambiguation**: Problems named `69_DS*` (`69_DS1`, `69_DS2`, `69_DS3`, `69_DS4`, `69_DSWARM`) are **mock tests** and are **not** on the Nattee Cafe Grader — the official grader has no such codes or IDs. They live on the separate Data Algo Atlas site (`https://drasogo.github.io/2110328-DATA-ALGO/`).
 
 ---
 
