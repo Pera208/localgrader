@@ -32,6 +32,52 @@ export function readZipEntryCount(zipPath: string): number | null {
   }
 }
 
+/**
+ * Reads every entry name -> size from a zip file by parsing it with Python's
+ * zipfile module. Returns null when the zip can't be parsed (e.g. missing or
+ * unreadable), so callers degrade gracefully instead of forcing a re-extract.
+ */
+export function readZipEntrySizes(zipPath: string): Map<string, number> | null {
+  const pyScript =
+    'import sys, json, zipfile\n' +
+    'try:\n' +
+    '  z = zipfile.ZipFile(sys.argv[1])\n' +
+    '  print(json.dumps({i.filename: i.file_size for i in z.infolist()}))\n' +
+    'except Exception:\n' +
+    '  print("null")';
+  const res = spawnSync('python3', ['-c', pyScript, zipPath], {
+    stdio: ['ignore', 'pipe', 'ignore'],
+  });
+  if (res.status !== 0) return null;
+  const raw = res.stdout.toString('utf-8').trim();
+  try {
+    const parsed = JSON.parse(raw) as Record<string, number> | null;
+    if (parsed === null || typeof parsed !== 'object') return null;
+    // Accept entries that are stored under a leading directory (e.g. "testcases/")
+    // by also indexing their basename, so lookups work against flat layouts.
+    const sizes = new Map<string, number>();
+    for (const [name, size] of Object.entries(parsed)) {
+      sizes.set(name, size);
+      const slash = name.indexOf('/');
+      if (slash >= 0 && !sizes.has(name.slice(slash + 1))) {
+        sizes.set(name.slice(slash + 1), size);
+      }
+    }
+    return sizes;
+  } catch {
+    return null;
+  }
+}
+
+function statSizeOrNull(p: string): number | null {
+  try {
+    const st = fs.statSync(p);
+    return st.isFile() ? st.size : null;
+  } catch {
+    return null;
+  }
+}
+
 function isExtractedTestcasesComplete(tcDir: string, tcZip: string): boolean {
   if (!fs.existsSync(tcDir)) return false;
   let files: string[];
@@ -59,6 +105,20 @@ function isExtractedTestcasesComplete(tcDir: string, tcZip: string): boolean {
   const zipEntries = readZipEntryCount(tcZip);
   if (zipEntries !== null && inBases.size * 2 < zipEntries) {
     return false;
+  }
+
+  // Verify on-disk file sizes match the zip entries. Stale, truncated or
+  // replaced copies on disk must trigger re-extraction instead of being trusted.
+  const zipSizes = readZipEntrySizes(tcZip);
+  if (zipSizes) {
+    for (const base of inBases) {
+      const inSize = statSizeOrNull(path.join(tcDir, `${base}.in`));
+      const solSize = statSizeOrNull(path.join(tcDir, `${base}.sol`));
+      const inZip = zipSizes.get(`${base}.in`);
+      const solZip = zipSizes.get(`${base}.sol`);
+      if (inZip !== undefined && inSize !== null && inZip !== inSize) return false;
+      if (solZip !== undefined && solSize !== null && solZip !== solSize) return false;
+    }
   }
 
   return true;

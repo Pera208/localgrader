@@ -45,6 +45,40 @@ test('ensureProblemTestcases unpacks testcases.zip when testcases dir is missing
   ensureProblemTestcases(tmpProblemDir);
   assert.ok(fs.existsSync(path.join(tmpTcDir, '5.in')));
   assert.ok(fs.existsSync(path.join(tmpTcDir, '5.sol')));
+  fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+});
+
+test('ensureProblemTestcases re-extracts when on-disk files are truncated (size mismatch vs zip)', () => {
+  const tmpProblemDir = path.join(process.cwd(), '.build', 'test_tc_size_mismatch');
+  const tmpTcDir = path.join(tmpProblemDir, 'testcases');
+  fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+  fs.mkdirSync(tmpProblemDir, { recursive: true });
+
+  const sampleZip = path.join(process.cwd(), 'problems', 'ex00e4', 'testcases.zip');
+  assert.ok(fs.existsSync(sampleZip), 'Sample zip must exist');
+  fs.copyFileSync(sampleZip, path.join(tmpProblemDir, 'testcases.zip'));
+
+  const resDir = ensureProblemTestcases(tmpProblemDir);
+  assert.ok(fs.existsSync(tmpTcDir));
+  assert.ok(fs.existsSync(path.join(tmpTcDir, '1.in')));
+
+  const inPath = path.join(tmpTcDir, '1.in');
+  const expectedSize = fs.statSync(inPath).size;
+
+  // Corrupt the on-disk copy so its size no longer matches the zip entry.
+  fs.writeFileSync(inPath, 'CORRUPTED-BY-TEST');
+
+  assert.notEqual(fs.statSync(inPath).size, expectedSize, 'Corruption must change the size');
+  ensureProblemTestcases(tmpProblemDir);
+  assert.equal(
+    fs.statSync(inPath).size,
+    expectedSize,
+    'Mismatched file must be re-extracted back to the zip entry size'
+  );
+
+  // Second call with restored files is a no-op (idempotent).
+  ensureProblemTestcases(tmpProblemDir);
+  assert.equal(fs.statSync(inPath).size, expectedSize);
 
   fs.rmSync(tmpProblemDir, { recursive: true, force: true });
 });
