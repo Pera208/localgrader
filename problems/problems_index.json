@@ -66,7 +66,7 @@
       }
     ],
     "category_section": "11 Nov",
-    "category_tag": "11 Nov · บ่าย"
+    "category_tag": "11 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1468",
@@ -136,7 +136,7 @@
       }
     ],
     "category_section": "11 Nov",
-    "category_tag": "11 Nov · บ่าย"
+    "category_tag": "11 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1466",
@@ -215,7 +215,7 @@
       }
     ],
     "category_section": "11 Nov",
-    "category_tag": "11 Nov · บ่าย"
+    "category_tag": "11 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1469",
@@ -281,7 +281,7 @@
       }
     ],
     "category_section": "11 Nov",
-    "category_tag": "11 Nov · การบ้าน"
+    "category_tag": "11 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1470",
@@ -351,7 +351,7 @@
       }
     ],
     "category_section": "11 Nov",
-    "category_tag": "11 Nov · การบ้าน"
+    "category_tag": "11 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1471",
@@ -420,12 +420,12 @@
       }
     ],
     "category_section": "11 Nov",
-    "category_tag": "11 Nov · การบ้าน"
+    "category_tag": "11 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1472",
     "code": "d60_q3_same_tree",
-    "title": "ต้นไม้เหมือน",
+    "title": "\u0e15\u0e49\u0e19\u0e44\u0e21\u0e49\u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19",
     "statement_downloaded": true,
     "attachment_downloaded": true,
     "attachment_files": [
@@ -488,7 +488,7 @@
       }
     ],
     "category_section": "12 Nov",
-    "category_tag": "12 Nov · บ่าย"
+    "category_tag": "12 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1473",
@@ -560,7 +560,7 @@
       }
     ],
     "category_section": "12 Nov",
-    "category_tag": "12 Nov · บ่าย"
+    "category_tag": "12 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1474",
@@ -629,7 +629,7 @@
       }
     ],
     "category_section": "12 Nov",
-    "category_tag": "12 Nov · บ่าย"
+    "category_tag": "12 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1475",
@@ -699,7 +699,7 @@
       }
     ],
     "category_section": "12 Nov",
-    "category_tag": "12 Nov · การบ้าน"
+    "category_tag": "12 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1476",
@@ -838,7 +838,7 @@
       }
     ],
     "category_section": "12 Nov",
-    "category_tag": "12 Nov · การบ้าน"
+    "category_tag": "12 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1477",
@@ -908,7 +908,7 @@
       }
     ],
     "category_section": "12 Nov",
-    "category_tag": "12 Nov · Optional (AVL — ไม่จำเป็นต้องทำ)"
+    "category_tag": "12 Nov \u00b7 Optional (AVL \u2014 \u0e44\u0e21\u0e48\u0e08\u0e33\u0e40\u0e1b\u0e47\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e17\u0e33)"
   },
   {
     "problem_id": "1478",
@@ -974,7 +974,7 @@
       }
     ],
     "category_section": "12 Nov",
-    "category_tag": "12 Nov · Optional (AVL — ไม่จำเป็นต้องทำ)"
+    "category_tag": "12 Nov \u00b7 Optional (AVL \u2014 \u0e44\u0e21\u0e48\u0e08\u0e33\u0e40\u0e1b\u0e47\u0e19\u0e15\u0e49\u0e2d\u0e07\u0e17\u0e33)"
   },
   {
     "problem_id": "1729",
@@ -1038,7 +1038,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Interesting Events · DataAlgo"
+    "category_tag": "Interesting Events \u00b7 DataAlgo"
   },
   {
     "problem_id": "1728",
@@ -1116,7 +1116,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Ordered Heap Reconstruction · DataAlgo"
+    "category_tag": "Ordered Heap Reconstruction \u00b7 DataAlgo"
   },
   {
     "problem_id": "1730",
@@ -1190,7 +1190,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Vector Range Aggregate · DataAlgo"
+    "category_tag": "Vector Range Aggregate \u00b7 DataAlgo"
   },
   {
     "problem_id": "1656",
@@ -1258,7 +1258,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Compressed Vector · vector, DataAlgo"
+    "category_tag": "Compressed Vector \u00b7 vector, DataAlgo"
   },
   {
     "problem_id": "1658",
@@ -1331,7 +1331,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Heap Child Swap · heap, DataAlgo"
+    "category_tag": "Heap Child Swap \u00b7 heap, DataAlgo"
   },
   {
     "problem_id": "1657",
@@ -1399,7 +1399,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "List Wrong Prev · list, DataAlgo"
+    "category_tag": "List Wrong Prev \u00b7 list, DataAlgo"
   },
   {
     "problem_id": "1655",
@@ -1472,7 +1472,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Stack Of Stack · stack, DataAlgo"
+    "category_tag": "Stack Of Stack \u00b7 stack, DataAlgo"
   },
   {
     "problem_id": "1654",
@@ -1539,7 +1539,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Count Value in Map · stl, DataAlgo"
+    "category_tag": "Count Value in Map \u00b7 stl, DataAlgo"
   },
   {
     "problem_id": "1591",
@@ -1554,28 +1554,13 @@
       "student/student.cbp",
       "student/student.h"
     ],
-    "testcase_count": 12,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
         "num": "1",
-        "input_len": 12,
+        "input_len": 14,
         "output_len": 2
-      },
-      {
-        "num": "10",
-        "input_len": 29,
-        "output_len": 3
-      },
-      {
-        "num": "11",
-        "input_len": 29,
-        "output_len": 3
-      },
-      {
-        "num": "12",
-        "input_len": 23908,
-        "output_len": 5
       },
       {
         "num": "2",
@@ -1584,42 +1569,97 @@
       },
       {
         "num": "3",
-        "input_len": 18,
-        "output_len": 2
+        "input_len": 44,
+        "output_len": 5
       },
       {
         "num": "4",
-        "input_len": 18,
-        "output_len": 2
+        "input_len": 49,
+        "output_len": 5
       },
       {
         "num": "5",
-        "input_len": 17,
-        "output_len": 3
+        "input_len": 47,
+        "output_len": 5
       },
       {
         "num": "6",
-        "input_len": 17,
-        "output_len": 3
+        "input_len": 43,
+        "output_len": 5
       },
       {
         "num": "7",
-        "input_len": 29,
-        "output_len": 3
+        "input_len": 48,
+        "output_len": 5
       },
       {
         "num": "8",
-        "input_len": 29,
-        "output_len": 3
+        "input_len": 49,
+        "output_len": 5
       },
       {
         "num": "9",
-        "input_len": 29,
-        "output_len": 3
+        "input_len": 49,
+        "output_len": 5
+      },
+      {
+        "num": "10",
+        "input_len": 48,
+        "output_len": 5
+      },
+      {
+        "num": "11",
+        "input_len": 48,
+        "output_len": 5
+      },
+      {
+        "num": "12",
+        "input_len": 14679,
+        "output_len": 5
+      },
+      {
+        "num": "13",
+        "input_len": 3472,
+        "output_len": 7
+      },
+      {
+        "num": "14",
+        "input_len": 6928,
+        "output_len": 7
+      },
+      {
+        "num": "15",
+        "input_len": 4921,
+        "output_len": 5
+      },
+      {
+        "num": "16",
+        "input_len": 6922,
+        "output_len": 7
+      },
+      {
+        "num": "17",
+        "input_len": 1183280,
+        "output_len": 4
+      },
+      {
+        "num": "18",
+        "input_len": 1288916,
+        "output_len": 6
+      },
+      {
+        "num": "19",
+        "input_len": 1578070,
+        "output_len": 4
+      },
+      {
+        "num": "20",
+        "input_len": 1972446,
+        "output_len": 5
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "BST Lowest Common Ancestor · DataAlgo"
+    "category_tag": "BST Lowest Common Ancestor \u00b7 DataAlgo"
   },
   {
     "problem_id": "1589",
@@ -1683,7 +1723,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Chocolate Truffle · DataAlgo"
+    "category_tag": "Chocolate Truffle \u00b7 DataAlgo"
   },
   {
     "problem_id": "1590",
@@ -1753,7 +1793,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Count Distinct · DataAlgo"
+    "category_tag": "Count Distinct \u00b7 DataAlgo"
   },
   {
     "problem_id": "1588",
@@ -1823,7 +1863,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Queue Block Insert · DataAlgo"
+    "category_tag": "Queue Block Insert \u00b7 DataAlgo"
   },
   {
     "problem_id": "1479",
@@ -1890,7 +1930,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Dense Graph · .h, DataAlgo"
+    "category_tag": "Dense Graph \u00b7 .h, DataAlgo"
   },
   {
     "problem_id": "1480",
@@ -1958,7 +1998,7 @@
       }
     ],
     "category_section": "DataAlgo (Midterms & Graphs)",
-    "category_tag": "Sparse Graph · .h, DataAlgo"
+    "category_tag": "Sparse Graph \u00b7 .h, DataAlgo"
   },
   {
     "problem_id": "1481",
@@ -2077,7 +2117,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "18 Nov · บ่าย"
+    "category_tag": "18 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1483",
@@ -2191,7 +2231,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "18 Nov · บ่าย"
+    "category_tag": "18 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1482",
@@ -2309,7 +2349,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "18 Nov · บ่าย"
+    "category_tag": "18 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1484",
@@ -2423,7 +2463,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "19 Nov · บ่าย"
+    "category_tag": "19 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1538",
@@ -2491,7 +2531,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "19 Nov · บ่าย"
+    "category_tag": "19 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1539",
@@ -2609,7 +2649,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "19 Nov · บ่าย"
+    "category_tag": "19 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1628",
@@ -2673,7 +2713,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "19 Nov · การบ้าน"
+    "category_tag": "19 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1630",
@@ -2741,7 +2781,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "19 Nov · การบ้าน"
+    "category_tag": "19 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1632",
@@ -2812,7 +2852,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "19 Nov · การบ้าน"
+    "category_tag": "19 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1635",
@@ -2885,7 +2925,7 @@
       }
     ],
     "category_section": "18 Nov & 19 Nov",
-    "category_tag": "19 Nov · การบ้าน"
+    "category_tag": "19 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "192",
@@ -2963,7 +3003,7 @@
       }
     ],
     "category_section": "Mock Exam (20 Nov)",
-    "category_tag": "Mock Exam · DataAlgo"
+    "category_tag": "Mock Exam \u00b7 DataAlgo"
   },
   {
     "problem_id": "186",
@@ -3101,7 +3141,7 @@
       }
     ],
     "category_section": "Mock Exam (20 Nov)",
-    "category_tag": "Mock Exam · DataAlgo"
+    "category_tag": "Mock Exam \u00b7 DataAlgo"
   },
   {
     "problem_id": "191",
@@ -3235,7 +3275,7 @@
       }
     ],
     "category_section": "Mock Exam (20 Nov)",
-    "category_tag": "Mock Exam · DataAlgo"
+    "category_tag": "Mock Exam \u00b7 DataAlgo"
   },
   {
     "problem_id": "189",
@@ -3373,7 +3413,7 @@
       }
     ],
     "category_section": "Mock Exam (20 Nov)",
-    "category_tag": "Mock Exam · DataAlgo"
+    "category_tag": "Mock Exam \u00b7 DataAlgo"
   },
   {
     "problem_id": "190",
@@ -3511,7 +3551,7 @@
       }
     ],
     "category_section": "Mock Exam (20 Nov)",
-    "category_tag": "Mock Exam · DataAlgo"
+    "category_tag": "Mock Exam \u00b7 DataAlgo"
   },
   {
     "problem_id": "2038",
@@ -3641,8 +3681,8 @@
         "output_len": 2048
       }
     ],
-    "category_section": "6. Brute Force & Sort (16–17 Nov)",
-    "category_tag": "16 Nov · บ่าย · Brute Force"
+    "category_section": "6. Brute Force & Sort (16\u201317 Nov)",
+    "category_tag": "16 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 Brute Force"
   },
   {
     "problem_id": "1585",
@@ -3705,8 +3745,8 @@
         "output_len": 2048
       }
     ],
-    "category_section": "6. Brute Force & Sort (16–17 Nov)",
-    "category_tag": "16 Nov · บ่าย · Brute Force"
+    "category_section": "6. Brute Force & Sort (16\u201317 Nov)",
+    "category_tag": "16 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 Brute Force"
   },
   {
     "problem_id": "1491",
@@ -3769,8 +3809,8 @@
         "output_len": 2048
       }
     ],
-    "category_section": "6. Brute Force & Sort (16–17 Nov)",
-    "category_tag": "16 Nov · บ่าย · Brute Force"
+    "category_section": "6. Brute Force & Sort (16\u201317 Nov)",
+    "category_tag": "16 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 Brute Force"
   },
   {
     "problem_id": "1653",
@@ -3883,8 +3923,8 @@
         "output_len": 2
       }
     ],
-    "category_section": "6. Brute Force & Sort (16–17 Nov)",
-    "category_tag": "16 Nov · การบ้าน · Brute Force"
+    "category_section": "6. Brute Force & Sort (16\u201317 Nov)",
+    "category_tag": "16 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19 \u00b7 Brute Force"
   },
   {
     "problem_id": "1528",
@@ -3997,8 +4037,8 @@
         "output_len": 2048
       }
     ],
-    "category_section": "6. Brute Force & Sort (16–17 Nov)",
-    "category_tag": "16 Nov · การบ้าน · Brute Force"
+    "category_section": "6. Brute Force & Sort (16\u201317 Nov)",
+    "category_tag": "16 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19 \u00b7 Brute Force"
   },
   {
     "problem_id": "1586",
@@ -4010,8 +4050,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "6. Brute Force & Sort (16–17 Nov)",
-    "category_tag": "17 Nov · บ่าย · Sort"
+    "category_section": "6. Brute Force & Sort (16\u201317 Nov)",
+    "category_tag": "17 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 Sort"
   },
   {
     "problem_id": "1587",
@@ -4023,8 +4063,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "6. Brute Force & Sort (16–17 Nov)",
-    "category_tag": "17 Nov · บ่าย · Sort"
+    "category_section": "6. Brute Force & Sort (16\u201317 Nov)",
+    "category_tag": "17 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 Sort"
   },
   {
     "problem_id": "1495",
@@ -4088,12 +4128,12 @@
       }
     ],
     "category_section": "8. Divide & Conquer (23 Nov)",
-    "category_tag": "23 Nov · บ่าย"
+    "category_tag": "23 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1493",
     "code": "a62_q1b_virus",
-    "title": "ตรวจจับไวรัส",
+    "title": "\u0e15\u0e23\u0e27\u0e08\u0e08\u0e31\u0e1a\u0e44\u0e27\u0e23\u0e31\u0e2a",
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
@@ -4152,7 +4192,7 @@
       }
     ],
     "category_section": "8. Divide & Conquer (23 Nov)",
-    "category_tag": "23 Nov · บ่าย"
+    "category_tag": "23 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1501",
@@ -4191,7 +4231,7 @@
       }
     ],
     "category_section": "8. Divide & Conquer (23 Nov)",
-    "category_tag": "23 Nov · บ่าย"
+    "category_tag": "23 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1594",
@@ -4204,7 +4244,7 @@
     "testcases_restricted": false,
     "testcase_details": [],
     "category_section": "8. Divide & Conquer (23 Nov)",
-    "category_tag": "23 Nov · การบ้าน"
+    "category_tag": "23 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1593",
@@ -4217,7 +4257,7 @@
     "testcases_restricted": false,
     "testcase_details": [],
     "category_section": "8. Divide & Conquer (23 Nov)",
-    "category_tag": "23 Nov · การบ้าน"
+    "category_tag": "23 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1507",
@@ -4281,7 +4321,7 @@
       }
     ],
     "category_section": "9. Dynamic Programming (24 Nov)",
-    "category_tag": "24 Nov · บ่าย"
+    "category_tag": "24 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1502",
@@ -4335,7 +4375,7 @@
       }
     ],
     "category_section": "9. Dynamic Programming (24 Nov)",
-    "category_tag": "24 Nov · บ่าย"
+    "category_tag": "24 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1503",
@@ -4389,7 +4429,7 @@
       }
     ],
     "category_section": "9. Dynamic Programming (24 Nov)",
-    "category_tag": "24 Nov · บ่าย"
+    "category_tag": "24 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1498",
@@ -4453,7 +4493,7 @@
       }
     ],
     "category_section": "9. Dynamic Programming (24 Nov)",
-    "category_tag": "24 Nov · การบ้าน"
+    "category_tag": "24 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1497",
@@ -4517,7 +4557,7 @@
       }
     ],
     "category_section": "9. Dynamic Programming (24 Nov)",
-    "category_tag": "24 Nov · การบ้าน"
+    "category_tag": "24 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1505",
@@ -4581,12 +4621,12 @@
       }
     ],
     "category_section": "9. Dynamic Programming (24 Nov)",
-    "category_tag": "24 Nov · การบ้าน"
+    "category_tag": "24 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1506",
     "code": "a62_q1b_chocolate",
-    "title": "แบ่งช็อกโกแลต",
+    "title": "\u0e41\u0e1a\u0e48\u0e07\u0e0a\u0e47\u0e2d\u0e01\u0e42\u0e01\u0e41\u0e25\u0e15",
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
@@ -4645,7 +4685,7 @@
       }
     ],
     "category_section": "9. Dynamic Programming (24 Nov)",
-    "category_tag": "24 Nov · การบ้าน"
+    "category_tag": "24 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1592",
@@ -4709,7 +4749,7 @@
       }
     ],
     "category_section": "9. Dynamic Programming (24 Nov)",
-    "category_tag": "24 Nov · การบ้าน"
+    "category_tag": "24 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1595",
@@ -4747,8 +4787,8 @@
         "output_len": 574
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "25 Nov · บ่าย · Graph 1"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "25 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 Graph 1"
   },
   {
     "problem_id": "1513",
@@ -4811,8 +4851,8 @@
         "output_len": 37
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "25 Nov · บ่าย · Graph 1"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "25 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 Graph 1"
   },
   {
     "problem_id": "1508",
@@ -4875,8 +4915,8 @@
         "output_len": 4
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "25 Nov · บ่าย · Graph 1"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "25 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 Graph 1"
   },
   {
     "problem_id": "1510",
@@ -4939,13 +4979,13 @@
         "output_len": 4
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "25 Nov · การบ้าน · Graph 1"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "25 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19 \u00b7 Graph 1"
   },
   {
     "problem_id": "1509",
     "code": "a62_q2a_line_graph",
-    "title": "กราฟเส้นตรง",
+    "title": "\u0e01\u0e23\u0e32\u0e1f\u0e40\u0e2a\u0e49\u0e19\u0e15\u0e23\u0e07",
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
@@ -5003,8 +5043,8 @@
         "output_len": 4
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "25 Nov · การบ้าน · Graph 1"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "25 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19 \u00b7 Graph 1"
   },
   {
     "problem_id": "1511",
@@ -5092,8 +5132,8 @@
         "output_len": 3
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "25 Nov · การบ้าน · Graph 1"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "25 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19 \u00b7 Graph 1"
   },
   {
     "problem_id": "1512",
@@ -5156,8 +5196,8 @@
         "output_len": 6
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "25 Nov · การบ้าน · Graph 1"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "25 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19 \u00b7 Graph 1"
   },
   {
     "problem_id": "1514",
@@ -5220,8 +5260,8 @@
         "output_len": 4
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "26 Nov · บ่าย · MST"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "26 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 MST"
   },
   {
     "problem_id": "1517",
@@ -5284,13 +5324,13 @@
         "output_len": 13
       }
     ],
-    "category_section": "10. Graph 1 & MST (25–26 Nov)",
-    "category_tag": "26 Nov · บ่าย · MST"
+    "category_section": "10. Graph 1 & MST (25\u201326 Nov)",
+    "category_tag": "26 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22 \u00b7 MST"
   },
   {
     "problem_id": "1523",
     "code": "a61_q2_farthest",
-    "title": "เมืองไกลสุด",
+    "title": "\u0e40\u0e21\u0e37\u0e2d\u0e07\u0e44\u0e01\u0e25\u0e2a\u0e38\u0e14",
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
@@ -5349,7 +5389,7 @@
       }
     ],
     "category_section": "11. Shortest Path (30 Nov)",
-    "category_tag": "30 Nov · บ่าย"
+    "category_tag": "30 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1521",
@@ -5413,7 +5453,7 @@
       }
     ],
     "category_section": "11. Shortest Path (30 Nov)",
-    "category_tag": "30 Nov · บ่าย"
+    "category_tag": "30 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1522",
@@ -5477,7 +5517,7 @@
       }
     ],
     "category_section": "11. Shortest Path (30 Nov)",
-    "category_tag": "30 Nov · บ่าย"
+    "category_tag": "30 Nov \u00b7 \u0e1a\u0e48\u0e32\u0e22"
   },
   {
     "problem_id": "1520",
@@ -5541,7 +5581,7 @@
       }
     ],
     "category_section": "11. Shortest Path (30 Nov)",
-    "category_tag": "30 Nov · การบ้าน"
+    "category_tag": "30 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1524",
@@ -5605,7 +5645,7 @@
       }
     ],
     "category_section": "11. Shortest Path (30 Nov)",
-    "category_tag": "30 Nov · การบ้าน"
+    "category_tag": "30 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1525",
@@ -5669,7 +5709,7 @@
       }
     ],
     "category_section": "11. Shortest Path (30 Nov)",
-    "category_tag": "30 Nov · การบ้าน"
+    "category_tag": "30 Nov \u00b7 \u0e01\u0e32\u0e23\u0e1a\u0e49\u0e32\u0e19"
   },
   {
     "problem_id": "1526",
@@ -5782,7 +5822,7 @@
         "output_len": 5
       }
     ],
-    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_section": "12. \u0e0b\u0e49\u0e2d\u0e21 Final (1 Dec)",
     "category_tag": "1 Dec"
   },
   {
@@ -5896,7 +5936,7 @@
         "output_len": 2048
       }
     ],
-    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_section": "12. \u0e0b\u0e49\u0e2d\u0e21 Final (1 Dec)",
     "category_tag": "1 Dec"
   },
   {
@@ -6010,7 +6050,7 @@
         "output_len": 4
       }
     ],
-    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_section": "12. \u0e0b\u0e49\u0e2d\u0e21 Final (1 Dec)",
     "category_tag": "1 Dec"
   },
   {
@@ -6124,7 +6164,7 @@
         "output_len": 7
       }
     ],
-    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_section": "12. \u0e0b\u0e49\u0e2d\u0e21 Final (1 Dec)",
     "category_tag": "1 Dec"
   },
   {
@@ -6238,7 +6278,7 @@
         "output_len": 9
       }
     ],
-    "category_section": "12. ซ้อม Final (1 Dec)",
+    "category_section": "12. \u0e0b\u0e49\u0e2d\u0e21 Final (1 Dec)",
     "category_tag": "1 Dec"
   },
   {
@@ -6251,8 +6291,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1731",
@@ -6264,8 +6304,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1660",
@@ -6277,8 +6317,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · Brute, DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 Brute, DataAlgo"
   },
   {
     "problem_id": "1661",
@@ -6290,8 +6330,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1662",
@@ -6303,8 +6343,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DP, DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DP, DataAlgo"
   },
   {
     "problem_id": "1664",
@@ -6316,8 +6356,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · MST, DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 MST, DataAlgo"
   },
   {
     "problem_id": "1663",
@@ -6329,8 +6369,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · Graph, DFS, BFS, DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 Graph, DFS, BFS, DataAlgo"
   },
   {
     "problem_id": "1596",
@@ -6342,8 +6382,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1598",
@@ -6355,8 +6395,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1597",
@@ -6368,8 +6408,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1599",
@@ -6381,8 +6421,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1519",
@@ -6394,8 +6434,8 @@
     "testcase_count": 0,
     "testcases_restricted": false,
     "testcase_details": [],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1515",
@@ -6458,8 +6498,8 @@
         "output_len": 3
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1518",
@@ -6522,8 +6562,8 @@
         "output_len": 4
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1516",
@@ -6566,8 +6606,8 @@
         "output_len": 13
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1504",
@@ -6630,8 +6670,8 @@
         "output_len": 4
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DP, DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DP, DataAlgo"
   },
   {
     "problem_id": "1494",
@@ -6694,8 +6734,8 @@
         "output_len": 2048
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · D&C, DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 D&C, DataAlgo"
   },
   {
     "problem_id": "1489",
@@ -6758,8 +6798,8 @@
         "output_len": 30
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1487",
@@ -6822,8 +6862,8 @@
         "output_len": 5
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · Brute, DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 Brute, DataAlgo"
   },
   {
     "problem_id": "1492",
@@ -6886,8 +6926,8 @@
         "output_len": 5
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1485",
@@ -6950,8 +6990,8 @@
         "output_len": 6
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1486",
@@ -7014,8 +7054,8 @@
         "output_len": 7
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   },
   {
     "problem_id": "1488",
@@ -7078,7 +7118,7 @@
         "output_len": 2
       }
     ],
-    "category_section": "14. Extra — Algorithms (23)",
-    "category_tag": "Extra · DataAlgo"
+    "category_section": "14. Extra \u2014 Algorithms (23)",
+    "category_tag": "Extra \u00b7 DataAlgo"
   }
 ]

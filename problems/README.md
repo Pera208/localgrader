@@ -38,7 +38,7 @@ Scraped from [CEDT Grader](https://cedt-grader.nattee.net).
 | 19 | [`da68_m_list_wrog_prev`](da68_m_list_wrog_prev/) | List Wrong Prev | List Wrong Prev · list, DataAlgo | [PDF](da68_m_list_wrog_prev/statement.pdf) | 3 files | 10 TCs |
 | 20 | [`da68_m_stack_of_stack`](da68_m_stack_of_stack/) | Stack Of Stack | Stack Of Stack · stack, DataAlgo | [PDF](da68_m_stack_of_stack/statement.pdf) | 8 files | 10 TCs |
 | 21 | [`da68_m_count_value`](da68_m_count_value/) | Count Value in Map | Count Value in Map · stl, DataAlgo | [PDF](da68_m_count_value/statement.pdf) | 2 files | 10 TCs |
-| 22 | [`da67_m_bst_lca`](da67_m_bst_lca/) | BST Lowest Common Ancestor | BST Lowest Common Ancestor · DataAlgo | [PDF](da67_m_bst_lca/statement.pdf) | 5 files | 12 TCs |
+| 22 | [`da67_m_bst_lca`](da67_m_bst_lca/) | BST Lowest Common Ancestor | BST Lowest Common Ancestor · DataAlgo | [PDF](da67_m_bst_lca/statement.pdf) | 5 files | 20 TCs |
 | 23 | [`da67_m_chocolate_truffle`](da67_m_chocolate_truffle/) | Chocolate Truffle | Chocolate Truffle · DataAlgo | [PDF](da67_m_chocolate_truffle/statement.pdf) | - | 10 TCs |
 | 24 | [`da67_m_count_distinct`](da67_m_count_distinct/) | Count Distinct | Count Distinct · DataAlgo | [PDF](da67_m_count_distinct/statement.pdf) | 5 files | 10 TCs |
 | 25 | [`da67_m_queue_block_insert`](da67_m_queue_block_insert/) | Queue Block Insert | Queue Block Insert · DataAlgo | [PDF](da67_m_queue_block_insert/statement.pdf) | 5 files | 10 TCs |
