@@ -9,7 +9,7 @@
     "main.cpp",
     "student.h"
   ],
-  "testcase_count": 10,
+  "testcase_count": 40,
   "testcases_restricted": true,
   "testcase_details": [
     {
@@ -62,5 +62,7 @@
       "input_len": 30,
       "output_len": 2
     }
-  ]
+  ],
+  "points_per_testcase": 2.5,
+  "testcases_restructured": true
 }

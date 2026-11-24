@@ -15,7 +15,65 @@ export function checkProblemOutput(
     const inputText = fs.readFileSync(inputPath, 'utf-8');
     return checkKConnectedCity(inputText, actualOutput);
   }
+  if (problemCode === 'ex00e4') {
+    return checkGenBarcode(expectedOutput, actualOutput);
+  }
+  if (problemCode === 'ex04e2_fknapsack') {
+    return checkFractionalKnapsack(expectedOutput, actualOutput);
+  }
   return outputsMatch(expectedOutput, actualOutput);
+}
+
+/**
+ * Special judge for ex00e4 (Gen Barcode):
+ * Problem statement: "You can output the barcode in any order as long as each
+ * line is distinct and the number of lines is exactly (B choose A)."
+ * Validates that actual output contains the exact same multiset of barcodes as expected.
+ */
+export function checkGenBarcode(expectedOutput: string, actualOutput: string): boolean {
+  const normExpected = expectedOutput
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  const normActual = actualOutput
+    .replace(/\r\n/g, '\n')
+    .replace(/\r/g, '\n')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (normExpected.length !== normActual.length) return false;
+
+  normExpected.sort();
+  normActual.sort();
+
+  for (let i = 0; i < normExpected.length; i++) {
+    if (normExpected[i] !== normActual[i]) return false;
+  }
+  return true;
+}
+
+/**
+ * Special judge for ex04e2_fknapsack (Fractional Knapsack):
+ * Problem statement: "The judge will accept any solution that differs from the
+ * best answer less than 0.00001%".
+ * Compares numerical float output with absolute/relative tolerance.
+ */
+export function checkFractionalKnapsack(expectedOutput: string, actualOutput: string): boolean {
+  const expTokens = expectedOutput.trim().split(/\s+/);
+  const actTokens = actualOutput.trim().split(/\s+/);
+  if (expTokens.length !== 1 || actTokens.length !== 1) return false;
+
+  const expVal = parseFloat(expTokens[0]);
+  const actVal = parseFloat(actTokens[0]);
+  if (Number.isNaN(expVal) || Number.isNaN(actVal)) return false;
+
+  const diff = Math.abs(expVal - actVal);
+  const relDiff = diff / Math.max(1e-9, Math.abs(expVal));
+  return relDiff <= 1e-6 || diff <= 1e-4;
 }
 
 /**

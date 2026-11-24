@@ -305,7 +305,29 @@ export function createApp() {
 
     const expected = fs.readFileSync(solPath, 'utf-8');
     const actual = store.readCaseOutput(entry.id, caseNum) ?? '';
-    const diff = computeSideBySideDiff(expected, actual, 400);
+
+    let expForDiff = expected;
+    let actForDiff = actual;
+    if (entry.code === 'ex00e4') {
+      expForDiff = expected
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .sort()
+        .join('\n');
+      actForDiff = actual
+        .replace(/\r\n/g, '\n')
+        .replace(/\r/g, '\n')
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .sort()
+        .join('\n');
+    }
+
+    const diff = computeSideBySideDiff(expForDiff, actForDiff, 400);
     const caseResult = store.getLastCaseResult(entry.id, caseNum);
 
     const payload: DiffResponse = {

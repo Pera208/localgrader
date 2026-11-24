@@ -983,7 +983,7 @@
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1051,7 +1051,7 @@
       "priority_queue.h",
       "student.h"
     ],
-    "testcase_count": 12,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1130,7 +1130,7 @@
       "student/main.cpp",
       "student/student.h"
     ],
-    "testcase_count": 11,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1203,7 +1203,7 @@
       "main.cpp",
       "student.h"
     ],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1271,7 +1271,7 @@
       "priority_queue.h",
       "student.h"
     ],
-    "testcase_count": 11,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1344,7 +1344,7 @@
       "main.cpp",
       "student.h"
     ],
-    "testcase_count": 10,
+    "testcase_count": 40,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1417,7 +1417,7 @@
       "student/student.h",
       "__MACOSX/student/._student.h"
     ],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1484,7 +1484,7 @@
       "main.cpp",
       "student.h"
     ],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1668,7 +1668,7 @@
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1738,7 +1738,7 @@
       "da67-m-count-distinct/student.h",
       "da67-m-count-distinct/vector.h"
     ],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -1808,7 +1808,7 @@
       "da67_m_queue_block_insert/queue.h",
       "da67_m_queue_block_insert/student.h"
     ],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -2658,7 +2658,7 @@
     "statement_downloaded": true,
     "attachment_downloaded": false,
     "attachment_files": [],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -2726,7 +2726,7 @@
       "main.cpp",
       "queue.h"
     ],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -2797,7 +2797,7 @@
       "student.h",
       "__MACOSX/._student.h"
     ],
-    "testcase_count": 10,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {
@@ -2865,7 +2865,7 @@
       "map_bst.h",
       "student.h"
     ],
-    "testcase_count": 11,
+    "testcase_count": 20,
     "testcases_restricted": true,
     "testcase_details": [
       {

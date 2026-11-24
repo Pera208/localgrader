@@ -11,7 +11,7 @@
     "da67_m_queue_block_insert/queue.h",
     "da67_m_queue_block_insert/student.h"
   ],
-  "testcase_count": 10,
+  "testcase_count": 20,
   "testcases_restricted": true,
   "testcase_details": [
     {

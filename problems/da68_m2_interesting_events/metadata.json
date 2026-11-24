@@ -5,7 +5,7 @@
   "statement_downloaded": true,
   "attachment_downloaded": false,
   "attachment_files": [],
-  "testcase_count": 10,
+  "testcase_count": 20,
   "testcases_restricted": true,
   "testcase_details": [
     {
@@ -58,5 +58,7 @@
       "input_len": 168,
       "output_len": 20
     }
-  ]
+  ],
+  "points_per_testcase": 5.0,
+  "testcases_restructured": true
 }

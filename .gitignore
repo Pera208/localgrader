@@ -13,4 +13,5 @@ solutions/.grader_state.json
 solutions/compile_commands.json
 solutions/**/*.out
 solutions/**/*.exe
+solutions/**/main
 problems/**/testcases/
