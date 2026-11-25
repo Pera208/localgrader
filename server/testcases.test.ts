@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
+  cleanupLegacyWorkspaceTestcases,
   clearProblemTestcaseCache,
   ensureProblemTestcases,
   getProblemTestcaseCacheDir,
@@ -132,5 +133,41 @@ test('ensureProblemTestcases falls back to raw testcases/ folder when testcases.
     assert.deepEqual(listProblemTestcaseNumbers(tmpProblemDir), ['1']);
   } finally {
     fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+  }
+});
+
+test('cleanupLegacyWorkspaceTestcases deletes raw testcases/ only when a valid testcases.zip exists', () => {
+  const tmpProblemsRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'cedt-tc-cleanup-'));
+  try {
+    const sampleZip = path.join(process.cwd(), 'problems', 'ex00e4', 'testcases.zip');
+
+    // 1. Problem with valid testcases.zip AND legacy testcases/ -> should delete legacy testcases/
+    const withZipDir = path.join(tmpProblemsRoot, 'prob_with_zip');
+    fs.mkdirSync(path.join(withZipDir, 'testcases'), { recursive: true });
+    fs.copyFileSync(sampleZip, path.join(withZipDir, 'testcases.zip'));
+    fs.writeFileSync(path.join(withZipDir, 'testcases', '1.in'), 'stale\n');
+
+    // 2. Problem with ONLY raw testcases/ (no zip) -> must preserve
+    const rawOnlyDir = path.join(tmpProblemsRoot, 'prob_raw_only');
+    fs.mkdirSync(path.join(rawOnlyDir, 'testcases'), { recursive: true });
+    fs.writeFileSync(path.join(rawOnlyDir, 'testcases', '1.in'), 'keep\n');
+
+    // 3. Problem with corrupt/invalid testcases.zip -> must preserve
+    const badZipDir = path.join(tmpProblemsRoot, 'prob_bad_zip');
+    fs.mkdirSync(path.join(badZipDir, 'testcases'), { recursive: true });
+    fs.writeFileSync(path.join(badZipDir, 'testcases.zip'), 'not-a-valid-zip');
+    fs.writeFileSync(path.join(badZipDir, 'testcases', '1.in'), 'keep-bad\n');
+
+    const removed = cleanupLegacyWorkspaceTestcases(tmpProblemsRoot);
+    assert.equal(removed, 1);
+    assert.equal(fs.existsSync(path.join(withZipDir, 'testcases')), false);
+    assert.equal(fs.existsSync(path.join(withZipDir, 'testcases.zip')), true);
+    assert.equal(fs.existsSync(path.join(rawOnlyDir, 'testcases', '1.in')), true);
+    assert.equal(fs.existsSync(path.join(badZipDir, 'testcases', '1.in')), true);
+
+    // Second run is a clean no-op
+    assert.equal(cleanupLegacyWorkspaceTestcases(tmpProblemsRoot), 0);
+  } finally {
+    fs.rmSync(tmpProblemsRoot, { recursive: true, force: true });
   }
 });

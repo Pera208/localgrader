@@ -15,7 +15,11 @@ import {
   syncSolvedSubmissions,
   type OfficialGraderClientOptions,
 } from './server/officialSync';
-import { ensureProblemTestcases, warmupProblemTestcases } from './server/testcases';
+import {
+  cleanupLegacyWorkspaceTestcases,
+  ensureProblemTestcases,
+  warmupProblemTestcases,
+} from './server/testcases';
 import type { DiffResponse, ProblemSummary } from './src/types/grader';
 
 function readCliArg(flag: string): string | undefined {
@@ -547,6 +551,13 @@ export function createHotContext() {
 `;
 
 async function startServer() {
+  const cleanedLegacyDirs = cleanupLegacyWorkspaceTestcases(PROBLEMS_ROOT);
+  if (cleanedLegacyDirs > 0) {
+    console.log(
+      `Cleaned ${cleanedLegacyDirs} legacy workspace testcases/ director${cleanedLegacyDirs === 1 ? 'y' : 'ies'} (now extracted lazily to OS temp)`
+    );
+  }
+
   const app = createApp();
 
   if (!IS_PROD) {

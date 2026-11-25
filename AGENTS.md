@@ -8,7 +8,7 @@
 ## 2. Tech Stack & Directory Structure
 * **Frontend**: React 19, Vite, Tailwind CSS, Lucide icons, Monaco editor, PDF.js
 * **Backend**: Node.js, Express, TypeScript, tsx / Vitest
-* **Compiler & Sandbox**: `g++ -std=c++17 -O3` on Linux (process isolation with timeout and SIGKILL)
+* **Compiler & Sandbox**: `g++ -std=c++17 -O2` on Linux (per-grade batch runner, source-hash binary cache, process isolation with timeout and SIGKILL)
 * **Design Guidelines**: Dark mode first, high-craft matte aesthetic (see `DESIGN.md`), avoiding generic AI slop.
 
 ### Directory Layout
@@ -29,9 +29,10 @@ Contest problems have massive inputs (e.g. $N=100,000$ operations across 20 test
 2. **Git Tracking Policy**:
    * `problems/**/testcases/` is strictly **gitignored**. Raw testcase text files are NEVER committed to Git.
    * `problems/<problem_id>/testcases.zip` is tracked by Git (binary files, each problem typically < 1MB, largest is ~34MB, well under GitHub's 100MB limit).
-3. **Auto-Extraction on Demand & Startup**:
-   * `server/testcases.ts` provides `ensureProblemTestcases(problemDir)` and `ensureAllTestcases(problemsRoot)`.
-   * When the server boots or when a problem is graded / diffed, if `problems/<id>/testcases/` does not exist, the server automatically unzips `testcases.zip`.
+3. **Lazy Extraction to OS Temp & Catalog Inspection**:
+   * `server/testcases.ts` reads testcase listings directly from each `testcases.zip` Central Directory in pure Node.js (zero boot-time unzipping).
+   * When a problem is opened, graded, or diffed, `warmupProblemTestcases` / `ensureProblemTestcases` lazily unpacks `testcases.zip` into the OS temp cache (`/tmp/cedt-localgrader-testcases/`), keeping raw `.in`/`.sol` files out of the workspace.
+   * On startup, `cleanupLegacyWorkspaceTestcases` safely removes any stale `problems/<id>/testcases/` directories when a valid `testcases.zip` exists alongside them.
 4. **Contest-Scale Inputs Preserved**:
    * Testcase data is NEVER downscaled or truncated. Full $N$ is retained so $O(N^2)$ algorithms properly receive Time Limit Exceeded (`T`) verdicts against $O(N \log N)$ expected solutions.
 
@@ -77,7 +78,7 @@ npm run build   # builds Vite frontend bundle
 ## 6. Strict Guardrails
 * **`problems/` is Ground Truth**: Problem statements, attachments, managers, and `testcases.zip` are frozen and verified.
 * **Do NOT track raw testcase text**: Keep `problems/**/testcases/` in `.gitignore`.
-* **Clean Build Isolation**: Student compilation is staged in a temporary or gitignored `.build/` workspace.
+* **Clean Build Isolation**: Student compilation is staged in OS temp (`/tmp/cedt-localgrader-build/` and `/tmp/cedt-localgrader-bin/` source-hash cache) outside the git workspace.
 * **Manager Overlay Priority**: Files in `problems/<id>/managers/` (e.g. `main_grader.cpp`) MUST take precedence over files in `problems/<id>/attachment/`.
 * **Header Aliasing**: Several problem drivers include `"student.h"` while the attachment originally used custom names (`replace.h`, `shift.h`, `densegraph.h`, `sparsegraph.h`). The build system automatically aliases or links the student file to both names in the build directory.
 * **Process Sandboxing**: Always enforce timeout (1.0s default, or problem-specific) with `SIGKILL` cleanup to prevent runaway student loops from hanging the server.

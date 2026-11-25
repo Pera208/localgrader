@@ -498,3 +498,43 @@ export function ensureAllTestcases(problemsRoot: string): void {
     console.error('Failed to unpack problem testcases:', err);
   }
 }
+
+/**
+ * Removes legacy extracted `problems/<id>/testcases/` directories left behind
+ * from older versions ONLY when a valid `problems/<id>/testcases.zip` archive
+ * with at least one `.in`/`.sol` pair exists alongside it.
+ * Returns the number of legacy directories removed.
+ */
+export function cleanupLegacyWorkspaceTestcases(problemsRoot: string): number {
+  if (!fs.existsSync(problemsRoot)) return 0;
+  let removed = 0;
+  try {
+    const dirs = fs.readdirSync(problemsRoot, { withFileTypes: true });
+    for (const d of dirs) {
+      if (!d.isDirectory() || d.name.startsWith('.')) continue;
+      const problemDir = path.join(problemsRoot, d.name);
+      const legacyDir = path.join(problemDir, 'testcases');
+      if (!fs.existsSync(legacyDir)) continue;
+
+      const tcZip = path.join(problemDir, 'testcases.zip');
+      if (!fs.existsSync(tcZip)) continue;
+
+      const zipSizes = readZipEntrySizes(tcZip);
+      if (!zipSizes || extractValidCaseNumbersFromNames(zipSizes.keys()).length === 0) {
+        continue;
+      }
+
+      try {
+        if (fs.statSync(legacyDir).isDirectory()) {
+          fs.rmSync(legacyDir, { recursive: true, force: true });
+          removed += 1;
+        }
+      } catch {
+        // ignore individual cleanup errors
+      }
+    }
+  } catch (err) {
+    console.error('Failed to clean legacy workspace testcases:', err);
+  }
+  return removed;
+}

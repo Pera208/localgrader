@@ -119,20 +119,21 @@ test('batch runner reports accurate per-case peak RSS via os.wait4 (no high-wate
 
     // Use 2 testcases: case 1 allocates ~32MB, case 2 allocates tiny memory
     const twoCaseEntry = { ...entry, testcaseCount: 2, testcaseNumbers: ['1', '2'] };
-    const memTestCode = `#include <iostream>
+    const memTestCode = `#include <cstddef>
+#include <iostream>
 #include <vector>
 using namespace std;
 int main() {
   int a, b;
   if (!(cin >> a >> b)) return 0;
-  // ex00e4 case 1 has small a (<= 5); case 2 has different input — key off input values
   if (a == 1 && b == 1) {
-    vector<char> big(32 * 1024 * 1024, 1);
-    volatile char sink = big[big.size() - 1];
-    (void)sink;
-  } else if (a + b <= 6) {
-    vector<char> big(32 * 1024 * 1024, 1);
-    volatile char sink = big[big.size() - 1];
+    constexpr size_t kBytes = 32 * 1024 * 1024;
+    vector<char> big(kBytes);
+    volatile char* p = big.data();
+    for (size_t i = 0; i < kBytes; i += 4096) {
+      p[i] = static_cast<char>((i >> 12) & 0x7f);
+    }
+    volatile char sink = static_cast<char>(p[0] ^ p[kBytes - 4096]);
     (void)sink;
   }
   cout << "ok\\n";
