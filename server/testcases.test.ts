@@ -1,84 +1,136 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { ensureProblemTestcases, readZipEntryCount } from './testcases';
+import {
+  clearProblemTestcaseCache,
+  ensureProblemTestcases,
+  getProblemTestcaseCacheDir,
+  listProblemTestcaseNumbers,
+  readZipEntryCount,
+  readZipEntrySizes,
+  warmupProblemTestcases,
+} from './testcases';
 
-test('ensureProblemTestcases unpacks testcases.zip when testcases dir is missing or partial', () => {
-  const tmpProblemDir = path.join(process.cwd(), '.build', 'test_tc_unpack');
-  const tmpTcDir = path.join(tmpProblemDir, 'testcases');
-  fs.rmSync(tmpProblemDir, { recursive: true, force: true });
-  fs.mkdirSync(tmpProblemDir, { recursive: true });
+test('pure Node ZIP reader parses flat and nested testcases.zip without extracting', () => {
+  const flatZip = path.join(process.cwd(), 'problems', 'ex00e4', 'testcases.zip');
+  assert.ok(fs.existsSync(flatZip));
+  assert.equal(readZipEntryCount(flatZip), 20);
+  const flatSizes = readZipEntrySizes(flatZip);
+  assert.ok(flatSizes && flatSizes.size === 20);
+  assert.ok((flatSizes.get('1.in') ?? 0) > 0);
+  assert.ok((flatSizes.get('1.sol') ?? 0) > 0);
 
-  const sampleZip = path.join(process.cwd(), 'problems', 'ex00e4', 'testcases.zip');
-  assert.ok(fs.existsSync(sampleZip), 'Sample zip must exist');
-  const zipPath = path.join(tmpProblemDir, 'testcases.zip');
-  fs.copyFileSync(sampleZip, zipPath);
-
-  const entryCount = readZipEntryCount(zipPath);
-  assert.equal(entryCount, 20);
-  assert.equal(fs.existsSync(tmpTcDir), false);
-
-  const resDir = ensureProblemTestcases(tmpProblemDir);
-  assert.equal(resDir, tmpTcDir);
-  assert.ok(fs.existsSync(tmpTcDir));
-
-  const files = fs.readdirSync(tmpTcDir);
-  assert.ok(files.includes('1.in'));
-  assert.ok(files.includes('1.sol'));
-  assert.equal(files.filter((f) => f.endsWith('.in')).length, 10);
-
-  // Idempotent when already complete
-  const resDir2 = ensureProblemTestcases(tmpProblemDir);
-  assert.equal(resDir2, tmpTcDir);
-
-  // Regression: partial dir with a stray .sol (like d58_q3_list_replace) must still unpack full zip
-  fs.rmSync(tmpTcDir, { recursive: true, force: true });
-  fs.mkdirSync(tmpTcDir, { recursive: true });
-  fs.writeFileSync(path.join(tmpTcDir, '9.sol'), 'stray');
-  ensureProblemTestcases(tmpProblemDir);
-  assert.equal(fs.readdirSync(tmpTcDir).filter((f) => f.endsWith('.in')).length, 10);
-
-  // Regression: partial matched subset (like da66_m2_furthest_distance missing 5..9) must unpack rest
-  fs.unlinkSync(path.join(tmpTcDir, '5.in'));
-  fs.unlinkSync(path.join(tmpTcDir, '5.sol'));
-  ensureProblemTestcases(tmpProblemDir);
-  assert.ok(fs.existsSync(path.join(tmpTcDir, '5.in')));
-  assert.ok(fs.existsSync(path.join(tmpTcDir, '5.sol')));
-  fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+  // Nested zip layout (entries stored under testcases/1.in)
+  const nestedDir = path.join(process.cwd(), 'problems', '69_DS4');
+  const nestedZip = path.join(nestedDir, 'testcases.zip');
+  assert.ok(fs.existsSync(nestedZip));
+  const nestedNums = listProblemTestcaseNumbers(nestedDir);
+  assert.equal(nestedNums.length, 20);
+  assert.equal(nestedNums[0], '1');
+  assert.equal(nestedNums[19], '20');
 });
 
-test('ensureProblemTestcases re-extracts when on-disk files are truncated (size mismatch vs zip)', () => {
-  const tmpProblemDir = path.join(process.cwd(), '.build', 'test_tc_size_mismatch');
-  const tmpTcDir = path.join(tmpProblemDir, 'testcases');
-  fs.rmSync(tmpProblemDir, { recursive: true, force: true });
-  fs.mkdirSync(tmpProblemDir, { recursive: true });
+test('ensureProblemTestcases unpacks into OS temp cache outside workspace and recovers from missing/partial files', () => {
+  const tmpProblemDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cedt-tc-unpack-'));
+  const expectedCacheDir = getProblemTestcaseCacheDir(tmpProblemDir);
+  try {
+    const sampleZip = path.join(process.cwd(), 'problems', 'ex00e4', 'testcases.zip');
+    assert.ok(fs.existsSync(sampleZip), 'Sample zip must exist');
+    fs.copyFileSync(sampleZip, path.join(tmpProblemDir, 'testcases.zip'));
 
-  const sampleZip = path.join(process.cwd(), 'problems', 'ex00e4', 'testcases.zip');
-  assert.ok(fs.existsSync(sampleZip), 'Sample zip must exist');
-  fs.copyFileSync(sampleZip, path.join(tmpProblemDir, 'testcases.zip'));
+    // Listing testcase numbers does not extract anything
+    const nums = listProblemTestcaseNumbers(tmpProblemDir);
+    assert.equal(nums.length, 10);
+    assert.equal(fs.existsSync(path.join(tmpProblemDir, 'testcases')), false);
+    assert.equal(fs.existsSync(expectedCacheDir), false);
 
-  const resDir = ensureProblemTestcases(tmpProblemDir);
-  assert.ok(fs.existsSync(tmpTcDir));
-  assert.ok(fs.existsSync(path.join(tmpTcDir, '1.in')));
+    // First ensure extracts into OS temp cache, leaving workspace problemDir clean
+    const resDir = ensureProblemTestcases(tmpProblemDir);
+    assert.equal(resDir, expectedCacheDir);
+    assert.equal(fs.existsSync(path.join(tmpProblemDir, 'testcases')), false);
+    assert.ok(fs.existsSync(expectedCacheDir));
 
-  const inPath = path.join(tmpTcDir, '1.in');
-  const expectedSize = fs.statSync(inPath).size;
+    const files = fs.readdirSync(expectedCacheDir);
+    assert.ok(files.includes('1.in'));
+    assert.ok(files.includes('1.sol'));
+    assert.equal(files.filter((f) => f.endsWith('.in')).length, 10);
 
-  // Corrupt the on-disk copy so its size no longer matches the zip entry.
-  fs.writeFileSync(inPath, 'CORRUPTED-BY-TEST');
+    // Idempotent when already complete
+    assert.equal(ensureProblemTestcases(tmpProblemDir), expectedCacheDir);
 
-  assert.notEqual(fs.statSync(inPath).size, expectedSize, 'Corruption must change the size');
-  ensureProblemTestcases(tmpProblemDir);
-  assert.equal(
-    fs.statSync(inPath).size,
-    expectedSize,
-    'Mismatched file must be re-extracted back to the zip entry size'
-  );
+    // Partial/stray file recovery
+    fs.rmSync(expectedCacheDir, { recursive: true, force: true });
+    fs.mkdirSync(expectedCacheDir, { recursive: true });
+    fs.writeFileSync(path.join(expectedCacheDir, '9.sol'), 'stray');
+    ensureProblemTestcases(tmpProblemDir);
+    assert.equal(fs.readdirSync(expectedCacheDir).filter((f) => f.endsWith('.in')).length, 10);
 
-  // Second call with restored files is a no-op (idempotent).
-  ensureProblemTestcases(tmpProblemDir);
-  assert.equal(fs.statSync(inPath).size, expectedSize);
+    // Missing pair recovery
+    fs.unlinkSync(path.join(expectedCacheDir, '5.in'));
+    fs.unlinkSync(path.join(expectedCacheDir, '5.sol'));
+    ensureProblemTestcases(tmpProblemDir);
+    assert.ok(fs.existsSync(path.join(expectedCacheDir, '5.in')));
+    assert.ok(fs.existsSync(path.join(expectedCacheDir, '5.sol')));
+  } finally {
+    clearProblemTestcaseCache(tmpProblemDir);
+    fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+  }
+});
 
-  fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+test('ensureProblemTestcases re-extracts when cached files are corrupted (size mismatch vs zip)', () => {
+  const tmpProblemDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cedt-tc-mismatch-'));
+  try {
+    const sampleZip = path.join(process.cwd(), 'problems', 'ex00e4', 'testcases.zip');
+    fs.copyFileSync(sampleZip, path.join(tmpProblemDir, 'testcases.zip'));
+
+    const cacheDir = ensureProblemTestcases(tmpProblemDir);
+    const inPath = path.join(cacheDir, '1.in');
+    const expectedSize = fs.statSync(inPath).size;
+
+    fs.writeFileSync(inPath, 'CORRUPTED-BY-TEST');
+    assert.notEqual(fs.statSync(inPath).size, expectedSize);
+
+    ensureProblemTestcases(tmpProblemDir);
+    assert.equal(fs.statSync(inPath).size, expectedSize);
+  } finally {
+    clearProblemTestcaseCache(tmpProblemDir);
+    fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+  }
+});
+
+test('ensureProblemTestcases flattens nested testcases.zip archives (e.g. 69_DS4) and warmupProblemTestcases deduplicates', async () => {
+  const tmpProblemDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cedt-tc-nested-'));
+  try {
+    const nestedZip = path.join(process.cwd(), 'problems', '69_DS4', 'testcases.zip');
+    fs.copyFileSync(nestedZip, path.join(tmpProblemDir, 'testcases.zip'));
+
+    // Run two concurrent warmups
+    const [dirA, dirB] = await Promise.all([
+      warmupProblemTestcases(tmpProblemDir),
+      warmupProblemTestcases(tmpProblemDir),
+    ]);
+    assert.equal(dirA, dirB);
+    assert.ok(fs.existsSync(path.join(dirA, '1.in')));
+    assert.ok(fs.existsSync(path.join(dirA, '20.sol')));
+  } finally {
+    clearProblemTestcaseCache(tmpProblemDir);
+    fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+  }
+});
+
+test('ensureProblemTestcases falls back to raw testcases/ folder when testcases.zip is absent', () => {
+  const tmpProblemDir = fs.mkdtempSync(path.join(os.tmpdir(), 'cedt-tc-raw-'));
+  try {
+    const rawDir = path.join(tmpProblemDir, 'testcases');
+    fs.mkdirSync(rawDir, { recursive: true });
+    fs.writeFileSync(path.join(rawDir, '1.in'), '5\n');
+    fs.writeFileSync(path.join(rawDir, '1.sol'), '5\n');
+
+    assert.equal(ensureProblemTestcases(tmpProblemDir), rawDir);
+    assert.deepEqual(listProblemTestcaseNumbers(tmpProblemDir), ['1']);
+  } finally {
+    fs.rmSync(tmpProblemDir, { recursive: true, force: true });
+  }
 });

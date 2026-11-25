@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { ProblemArchetype, ProblemDetail, ProblemDifficulty } from '../src/types/grader';
-import { ensureProblemTestcases } from './testcases';
+import { listProblemTestcaseNumbers } from './testcases';
 
 export interface CatalogEntry {
   id: string;
@@ -296,9 +296,8 @@ export function collectFilesRecursive(baseDir: string): string[] {
 
 export function listTestcaseNumbers(testcasesDir: string): string[] {
   if (!fs.existsSync(testcasesDir)) {
-    ensureProblemTestcases(path.dirname(testcasesDir));
+    return listProblemTestcaseNumbers(path.dirname(testcasesDir));
   }
-  if (!fs.existsSync(testcasesDir)) return [];
   const files = fs.readdirSync(testcasesDir);
   const inNums = new Set<string>();
   const solNums = new Set<string>();
@@ -341,14 +340,13 @@ export function resolveProblemSpec(
 
   const attDir = path.join(problemDir, 'attachment');
   const mgrDir = path.join(problemDir, 'managers');
-  const tcDir = ensureProblemTestcases(problemDir);
 
   const attFilesAll = collectFilesRecursive(attDir);
   const mgrFilesAll = collectFilesRecursive(mgrDir);
   const attSourceFiles = attFilesAll.filter((f) => isSourceFile(f));
   const mgrSourceFiles = mgrFilesAll.filter((f) => isSourceFile(f));
 
-  const testcaseNumbers = listTestcaseNumbers(tcDir);
+  const testcaseNumbers = listProblemTestcaseNumbers(problemDir);
 
   let archetype: ProblemArchetype;
   let starterFilename: string;
@@ -467,9 +465,10 @@ export class ProblemRegistry {
     const list: CatalogEntry[] = [];
     for (const code of dirs) {
       const pDir = path.join(this.problemsRoot, code);
-      // Verify it's a valid problem folder (has metadata.json or testcases/)
+      // Verify it's a valid problem folder (has metadata.json, testcases.zip, or testcases/)
       if (
         !fs.existsSync(path.join(pDir, 'metadata.json')) &&
+        !fs.existsSync(path.join(pDir, 'testcases.zip')) &&
         !fs.existsSync(path.join(pDir, 'testcases'))
       ) {
         continue;

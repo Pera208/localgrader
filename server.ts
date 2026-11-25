@@ -15,7 +15,7 @@ import {
   syncSolvedSubmissions,
   type OfficialGraderClientOptions,
 } from './server/officialSync';
-import { ensureAllTestcases, ensureProblemTestcases } from './server/testcases';
+import { ensureProblemTestcases, warmupProblemTestcases } from './server/testcases';
 import type { DiffResponse, ProblemSummary } from './src/types/grader';
 
 function readCliArg(flag: string): string | undefined {
@@ -39,7 +39,6 @@ if (typeof process.loadEnvFile === 'function' && fs.existsSync(envFilePath)) {
 }
 
 const PROBLEMS_ROOT = path.join(WORKSPACE_ROOT, 'problems');
-ensureAllTestcases(PROBLEMS_ROOT);
 
 const CLI_PORT = Number(readCliArg('--port'));
 const PORT = Number.isFinite(CLI_PORT) && CLI_PORT > 0 ? CLI_PORT : Number(process.env.PORT || 3000);
@@ -103,6 +102,8 @@ export function createApp() {
       return;
     }
     const persisted = store.getProblemState(entry.id);
+    // Warm up this single problem's testcases in OS temp cache while user reads statement
+    void warmupProblemTestcases(entry.problemDir).catch(() => {});
     res.json(
       registry.toDetail(entry, {
         status: persisted?.status ?? 'unsolved',
