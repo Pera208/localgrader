@@ -16,6 +16,7 @@ import {
   Save,
   Search,
   Settings,
+  Square,
   Upload,
 } from 'lucide-react';
 import {
@@ -404,6 +405,10 @@ export function App() {
     reader.readAsText(file);
     e.target.value = '';
   };
+
+  const handleCancelGrade = useCallback(() => {
+    abortRef.current?.abort();
+  }, []);
 
   const handleGrade = useCallback(async () => {
     if (!selectedId || !detail || liveState) return;
@@ -919,25 +924,33 @@ export function App() {
                       </>
                     )}
 
-                    {/* Primary Grade Action */}
-                    <button
-                      type="button"
-                      onClick={handleGrade}
-                      disabled={Boolean(liveState) || workspaceLoading}
-                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-cta-bg px-4 text-[13px] font-medium text-cta-text shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors hover:bg-cta-hover active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap shrink-0"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-current" strokeWidth={1.5} />
-                      <span>
-                        {liveState
-                          ? 'Grading...'
-                          : mode === 'local'
-                            ? 'Grade local solution'
-                            : 'Submit from browser'}
-                      </span>
-                      <kbd className="hidden rounded bg-cta-text/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-cta-text/75 sm:inline">
-                        ⌘↵
-                      </kbd>
-                    </button>
+                    {/* Primary Grade / Stop Action */}
+                    {liveState ? (
+                      <button
+                        type="button"
+                        onClick={handleCancelGrade}
+                        aria-label="Stop grading"
+                        className="inline-flex h-9 items-center gap-2 rounded-lg border border-danger/35 bg-danger/15 px-4 text-[13px] font-medium text-danger transition-colors hover:bg-danger/25 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger whitespace-nowrap shrink-0"
+                      >
+                        <Square className="h-3 w-3 fill-current" strokeWidth={1.5} />
+                        <span>Stop grading</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleGrade}
+                        disabled={workspaceLoading}
+                        className="inline-flex h-9 items-center gap-2 rounded-lg bg-cta-bg px-4 text-[13px] font-medium text-cta-text shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] transition-colors hover:bg-cta-hover active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent whitespace-nowrap shrink-0"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" strokeWidth={1.5} />
+                        <span>
+                          {mode === 'local' ? 'Grade local solution' : 'Submit from browser'}
+                        </span>
+                        <kbd className="hidden rounded bg-cta-text/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-cta-text/75 sm:inline">
+                          ⌘↵
+                        </kbd>
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -953,7 +966,7 @@ export function App() {
                       <span>
                         Submitting writes directly to{' '}
                         <code className="text-tx-secondary">{solution?.relativePath}</code> and compiles
-                        with <code className="text-tx-secondary">g++ -std=c++17 -O3</code>
+                        with <code className="text-tx-secondary">g++ -std=c++17 -O2</code>
                       </span>
                     )}
                     {detail.archetype === 'STUDENT_HEADER' && detail.headerAliases.length > 1 && (

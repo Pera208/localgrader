@@ -124,7 +124,7 @@ export const CompilerOutputModal: React.FC<CompilerOutputModalProps> = ({
 
         {/* Footer */}
         <div className="flex shrink-0 items-center justify-between border-t border-tx-primary/[0.06] bg-bg-surface px-5 py-2 font-mono text-[11px] text-tx-muted">
-          <span>g++ -std=c++17 -O3 -Wall -Wextra</span>
+          <span>g++ -std=c++17 -O2 -Wall -Wextra</span>
           <span>Esc close</span>
         </div>
       </div>

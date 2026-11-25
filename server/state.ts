@@ -1,4 +1,6 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { GradeResult, SolveStatus, SolutionResponse, TestcaseResult } from '../src/types/grader';
 import {
@@ -28,7 +30,12 @@ export class LocalStateStore {
 
   constructor(workspaceRoot: string) {
     this.solutionsRoot = path.join(workspaceRoot, 'solutions');
-    this.buildRoot = path.join(workspaceRoot, '.build');
+    const wsHash = crypto
+      .createHash('sha256')
+      .update(path.resolve(workspaceRoot))
+      .digest('hex')
+      .slice(0, 10);
+    this.buildRoot = path.join(os.tmpdir(), 'cedt-localgrader-build', wsHash);
     this.stateFilePath = path.join(this.solutionsRoot, '.grader_state.json');
     this.load();
   }
@@ -211,10 +218,17 @@ export class LocalStateStore {
     return path.join(this.buildRoot, 'last_runs', problemId);
   }
 
-  saveCaseOutput(problemId: string, caseNum: string, actualStdout: string): void {
+  saveCaseOutput(
+    problemId: string,
+    caseNum: string,
+    actualStdout: string,
+    maxBytes = 2 * 1024 * 1024
+  ): void {
     const dir = this.getLastRunOutputDir(problemId);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, `${caseNum}.out`), actualStdout, 'utf-8');
+    const capped =
+      actualStdout.length > maxBytes ? actualStdout.slice(0, maxBytes) : actualStdout;
+    fs.writeFileSync(path.join(dir, `${caseNum}.out`), capped, 'utf-8');
   }
 
   clearLastRunOutputs(problemId: string): void {

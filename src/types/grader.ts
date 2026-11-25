@@ -100,10 +100,6 @@ export interface DiffResponse {
   caseNum: string;
   input: string;
   inputTruncated: boolean;
-  expected: string;
-  actual: string;
-  expectedNormalized: string;
-  actualNormalized: string;
   lines: DiffLine[];
   totalLines: number;
   truncated: boolean;

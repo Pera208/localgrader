@@ -182,7 +182,7 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
                 <span className="inline-flex items-center gap-1.5 text-tx-primary">
                   <Loader2 className="h-3.5 w-3.5 animate-spin text-accent" strokeWidth={1.75} />
                   {liveState.phase === 'compiling'
-                    ? 'Compiling with g++ -std=c++17 -O3'
+                    ? 'Compiling with g++ -std=c++17 -O2'
                     : `Running ${liveState.completedCases.length}/${liveState.totalCases} testcases`}
                 </span>
               </>
@@ -401,7 +401,9 @@ export const VerdictBar: React.FC<VerdictBarProps> = ({
             </span>
             <span aria-hidden="true">·</span>
             <span className="font-mono tabular-nums">
-              Compiled in {formatTimeMs(result.compileTimeMs)}
+              {result.compileTimeMs === 0
+                ? 'Cached binary'
+                : `Compiled in ${formatTimeMs(result.compileTimeMs)}`}
             </span>
             <span aria-hidden="true" className="hidden md:inline">
               ·

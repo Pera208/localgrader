@@ -6,7 +6,7 @@ import { createServer as createViteServer } from 'vite';
 import { ProblemRegistry } from './server/registry';
 import { LocalStateStore } from './server/state';
 import { syncIdeWorkspaceConfig } from './server/ideConfig';
-import { gradeProblem } from './server/grader';
+import { GradeAbortedError, gradeProblem } from './server/grader';
 import { computeSideBySideDiff } from './server/normalize';
 import {
   getOfficialGraderConfig,
@@ -54,6 +54,27 @@ store.syncExistingSolutionAttachments(registry.getAll());
 syncIdeWorkspaceConfig(WORKSPACE_ROOT, registry.getAll());
 
 const MAX_INPUT_PREVIEW_BYTES = 128 * 1024;
+
+function readFileHeadUtf8(
+  filePath: string,
+  maxBytes: number
+): { text: string; truncated: boolean } {
+  const stat = fs.statSync(filePath);
+  const toRead = Math.min(stat.size, maxBytes);
+  const buf = Buffer.allocUnsafe(toRead);
+  const fd = fs.openSync(filePath, 'r');
+  try {
+    if (toRead > 0) {
+      fs.readSync(fd, buf, 0, toRead, 0);
+    }
+  } finally {
+    fs.closeSync(fd);
+  }
+  return {
+    text: buf.toString('utf-8'),
+    truncated: stat.size > maxBytes,
+  };
+}
 
 export function createApp() {
   const app = express();
@@ -127,6 +148,14 @@ export function createApp() {
       res.status(404).json({ error: 'Statement PDF not found' });
       return;
     }
+    const stat = fs.statSync(pdfPath);
+    const etag = `W/"${stat.size}-${Math.trunc(stat.mtimeMs)}"`;
+    res.setHeader('ETag', etag);
+    res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
+    if (req.headers['if-none-match'] === etag) {
+      res.status(304).end();
+      return;
+    }
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="${entry.code}_statement.pdf"`);
     fs.createReadStream(pdfPath).pipe(res);
@@ -141,6 +170,14 @@ export function createApp() {
     const zipPath = path.join(entry.problemDir, 'attachment.zip');
     if (!fs.existsSync(zipPath)) {
       res.status(404).json({ error: 'Attachment archive not available for this problem' });
+      return;
+    }
+    const stat = fs.statSync(zipPath);
+    const etag = `W/"${stat.size}-${Math.trunc(stat.mtimeMs)}"`;
+    res.setHeader('ETag', etag);
+    res.setHeader('Cache-Control', 'public, max-age=3600, must-revalidate');
+    if (req.headers['if-none-match'] === etag) {
+      res.status(304).end();
       return;
     }
     res.setHeader('Content-Type', 'application/zip');
@@ -257,6 +294,13 @@ export function createApp() {
     res.setHeader('Connection', 'keep-alive');
     res.flushHeaders?.();
 
+    const abortController = new AbortController();
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        abortController.abort();
+      }
+    });
+
     const sendEvent = (payload: unknown) => {
       if (!res.writableEnded) {
         res.write(`data: ${JSON.stringify(payload)}\n\n`);
@@ -269,12 +313,17 @@ export function createApp() {
         code,
         filename,
         onEvent: sendEvent,
+        signal: abortController.signal,
       });
     } catch (err) {
-      sendEvent({
-        type: 'error',
-        message: err instanceof Error ? err.message : 'Grading failed unexpectedly',
-      });
+      if (err instanceof GradeAbortedError || abortController.signal.aborted) {
+        // Client canceled or disconnected; runner already killed cleanly
+      } else {
+        sendEvent({
+          type: 'error',
+          message: err instanceof Error ? err.message : 'Grading failed unexpectedly',
+        });
+      }
     } finally {
       if (!res.writableEnded) {
         res.end();
@@ -300,9 +349,10 @@ export function createApp() {
     const inPath = path.join(tcDir, `${caseNum}.in`);
     const solPath = path.join(tcDir, `${caseNum}.sol`);
 
-    const inBuf = fs.readFileSync(inPath);
-    const inputTruncated = inBuf.byteLength > MAX_INPUT_PREVIEW_BYTES;
-    const input = inBuf.subarray(0, MAX_INPUT_PREVIEW_BYTES).toString('utf-8');
+    const { text: input, truncated: inputTruncated } = readFileHeadUtf8(
+      inPath,
+      MAX_INPUT_PREVIEW_BYTES
+    );
 
     const expected = fs.readFileSync(solPath, 'utf-8');
     const actual = store.readCaseOutput(entry.id, caseNum) ?? '';
@@ -336,10 +386,6 @@ export function createApp() {
       caseNum,
       input,
       inputTruncated,
-      expected,
-      actual,
-      expectedNormalized: diff.expectedNormalized,
-      actualNormalized: diff.actualNormalized,
       lines: diff.lines,
       totalLines: diff.totalLines,
       truncated: diff.truncated,
