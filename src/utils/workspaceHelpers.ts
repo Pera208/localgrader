@@ -1,5 +1,28 @@
 import type { ProblemDifficulty, ProblemSummary, TestcaseResult } from '../types/grader';
 
+export type TrackId = 'ds' | 'algo';
+export type TopicScope = 'all' | 'track:ds' | 'track:algo' | `group:${string}`;
+
+export interface TopicGroupStat {
+  name: string;
+  label: string;
+  track: TrackId;
+  total: number;
+  solved: number;
+}
+
+export interface TopicScopeCatalog {
+  total: number;
+  solved: number;
+  dsTotal: number;
+  dsSolved: number;
+  dsGroupCount: number;
+  algoTotal: number;
+  algoSolved: number;
+  algoGroupCount: number;
+  groups: TopicGroupStat[];
+}
+
 export function getDifficultyLabel(difficulty: ProblemDifficulty): string {
   switch (difficulty) {
     case 1:
@@ -15,14 +38,111 @@ export function getDifficultyLabel(difficulty: ProblemDifficulty): string {
   }
 }
 
+export function getProblemTrack(
+  problem: Pick<ProblemSummary, 'group' | 'groupIndex'>
+): TrackId {
+  if (problem.groupIndex >= 6 && problem.group !== 'Other') return 'algo';
+  if (/^\d+\.\s/.test(problem.group)) return 'algo';
+  return 'ds';
+}
+
+export function formatGroupLabel(groupName: string): string {
+  // Strip redundant trailing item count (e.g. "14. Extra — Algorithms (23)") while preserving date suffixes
+  return groupName.replace(/\s*\(\d+\)$/, '');
+}
+
+export function matchesTopicScope(
+  problem: Pick<ProblemSummary, 'group' | 'groupIndex'>,
+  topicScope: TopicScope = 'all'
+): boolean {
+  if (topicScope === 'all') return true;
+  if (topicScope === 'track:ds') return getProblemTrack(problem) === 'ds';
+  if (topicScope === 'track:algo') return getProblemTrack(problem) === 'algo';
+  if (topicScope.startsWith('group:')) {
+    return problem.group === topicScope.slice('group:'.length);
+  }
+  return true;
+}
+
+export function buildTopicScopeCatalog(problems: ProblemSummary[]): TopicScopeCatalog {
+  const groupMap = new Map<string, TopicGroupStat>();
+  let total = 0;
+  let solved = 0;
+  let dsTotal = 0;
+  let dsSolved = 0;
+  let algoTotal = 0;
+  let algoSolved = 0;
+
+  for (const p of problems) {
+    const track = getProblemTrack(p);
+    const isSolved = p.status === 'solved';
+    total += 1;
+    if (isSolved) solved += 1;
+
+    if (track === 'ds') {
+      dsTotal += 1;
+      if (isSolved) dsSolved += 1;
+    } else {
+      algoTotal += 1;
+      if (isSolved) algoSolved += 1;
+    }
+
+    let entry = groupMap.get(p.group);
+    if (!entry) {
+      entry = {
+        name: p.group,
+        label: formatGroupLabel(p.group),
+        track,
+        total: 0,
+        solved: 0,
+      };
+      groupMap.set(p.group, entry);
+    }
+    entry.total += 1;
+    if (isSolved) entry.solved += 1;
+  }
+
+  const groups = [...groupMap.values()];
+  const dsGroupCount = groups.filter((g) => g.track === 'ds').length;
+  const algoGroupCount = groups.filter((g) => g.track === 'algo').length;
+
+  return {
+    total,
+    solved,
+    dsTotal,
+    dsSolved,
+    dsGroupCount,
+    algoTotal,
+    algoSolved,
+    algoGroupCount,
+    groups,
+  };
+}
+
+export function buildDefaultCollapsedGroups(
+  groupNames: string[],
+  activeGroupName?: string | null
+): Record<string, boolean> {
+  const next: Record<string, boolean> = {};
+  const fallbackOpen = activeGroupName && groupNames.includes(activeGroupName)
+    ? activeGroupName
+    : groupNames[0];
+  for (const name of groupNames) {
+    next[name] = name !== fallbackOpen;
+  }
+  return next;
+}
+
 export function filterProblems(
   problems: ProblemSummary[],
   query: string,
   filter: 'all' | 'unsolved' = 'all',
-  difficultyFilter: 'all' | ProblemDifficulty = 'all'
+  difficultyFilter: 'all' | ProblemDifficulty = 'all',
+  topicScope: TopicScope = 'all'
 ): ProblemSummary[] {
   const q = query.trim().toLowerCase();
   return problems.filter((p) => {
+    if (!matchesTopicScope(p, topicScope)) return false;
     if (filter === 'unsolved' && p.status === 'solved') return false;
     if (difficultyFilter !== 'all' && p.difficulty !== difficultyFilter) return false;
     if (!q) return true;

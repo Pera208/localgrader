@@ -2,12 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   areAllGroupsCollapsed,
+  buildDefaultCollapsedGroups,
+  buildTopicScopeCatalog,
   computeRuntimeBarHeightPct,
   filterProblems,
   findFirstFailedCase,
+  formatGroupLabel,
   getAdjacentProblemIds,
   getCursorLineCol,
   getDifficultyLabel,
+  getProblemTrack,
+  matchesTopicScope,
   setAllGroupsCollapsed,
 } from './workspaceHelpers';
 import type { ProblemSummary, TestcaseResult } from '../types/grader';
@@ -113,4 +118,61 @@ test('areAllGroupsCollapsed and setAllGroupsCollapsed toggle all group states cl
 
   const expanded = setAllGroupsCollapsed(groups, false);
   assert.equal(areAllGroupsCollapsed(groups, expanded), false);
+});
+
+test('topic scope helpers classify tracks, strip redundant counts, and filter accurately', () => {
+  const algoProblem: ProblemSummary = {
+    ...sampleProblems[1],
+    id: 'ex00e4',
+    code: 'ex00e4',
+    title: 'Gen Barcode',
+    group: '6. Brute Force & Sort (16–17 Nov)',
+    groupIndex: 6,
+    status: 'solved',
+  };
+  const extraAlgoProblem: ProblemSummary = {
+    ...sampleProblems[1],
+    id: 'ex07e1_nqueen',
+    code: 'ex07e1_nqueen',
+    title: 'N-Queen',
+    group: '14. Extra — Algorithms (23)',
+    groupIndex: 12,
+    status: 'unsolved',
+  };
+  const all = [...sampleProblems, algoProblem, extraAlgoProblem];
+
+  assert.equal(getProblemTrack(sampleProblems[0]), 'ds');
+  assert.equal(getProblemTrack(algoProblem), 'algo');
+  assert.equal(formatGroupLabel('14. Extra — Algorithms (23)'), '14. Extra — Algorithms');
+  assert.equal(formatGroupLabel('6. Brute Force & Sort (16–17 Nov)'), '6. Brute Force & Sort (16–17 Nov)');
+
+  assert.equal(matchesTopicScope(algoProblem, 'track:algo'), true);
+  assert.equal(matchesTopicScope(algoProblem, 'track:ds'), false);
+  assert.equal(matchesTopicScope(extraAlgoProblem, 'group:14. Extra — Algorithms (23)'), true);
+
+  assert.equal(filterProblems(all, '', 'all', 'all', 'track:ds').length, 2);
+  assert.equal(filterProblems(all, '', 'all', 'all', 'track:algo').length, 2);
+  assert.equal(filterProblems(all, '', 'unsolved', 'all', 'track:algo').length, 1);
+  assert.equal(filterProblems(all, '', 'all', 'all', 'group:12 Nov').length, 1);
+
+  const catalog = buildTopicScopeCatalog(all);
+  assert.equal(catalog.total, 4);
+  assert.equal(catalog.solved, 2);
+  assert.equal(catalog.dsTotal, 2);
+  assert.equal(catalog.dsSolved, 1);
+  assert.equal(catalog.dsGroupCount, 2);
+  assert.equal(catalog.algoTotal, 2);
+  assert.equal(catalog.algoSolved, 1);
+  assert.equal(catalog.algoGroupCount, 2);
+  assert.equal(catalog.groups[3].label, '14. Extra — Algorithms');
+
+  const initialCollapsed = buildDefaultCollapsedGroups(
+    ['11 Nov', '12 Nov', '6. Brute Force & Sort (16–17 Nov)'],
+    '12 Nov'
+  );
+  assert.deepEqual(initialCollapsed, {
+    '11 Nov': true,
+    '12 Nov': false,
+    '6. Brute Force & Sort (16–17 Nov)': true,
+  });
 });
