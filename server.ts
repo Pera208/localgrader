@@ -478,7 +478,9 @@ export function createApp() {
     res.flushHeaders?.();
 
     const abortController = new AbortController();
-    req.on('close', () => {
+    // Must listen on `res`, not `req`: in Node 16+, `req` emits 'close' as soon as
+    // express.json() finishes reading the POST body, while the SSE response is still open.
+    res.on('close', () => {
       if (!res.writableEnded) {
         abortController.abort();
       }

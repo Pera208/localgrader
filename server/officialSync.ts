@@ -943,7 +943,9 @@ export class OfficialGraderClient {
       results,
     };
 
-    onEvent?.({ type: 'done', summary });
+    if (!signal?.aborted) {
+      onEvent?.({ type: 'done', summary });
+    }
     return summary;
   }
 }

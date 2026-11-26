@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import http from 'node:http';
 import path from 'node:path';
 import fs from 'node:fs';
+import express from 'express';
 import {
   CookieJar,
   OfficialGraderClient,
@@ -394,4 +396,121 @@ test('OfficialGraderClient syncSolved handles empty local solved state gracefull
   assert.equal(res.syncedCount, 0);
 
   fs.rmSync(tmpDir, { recursive: true, force: true });
+});
+
+test('POST SSE sync stream with express.json() + res.on(close) submits all selected problems without premature abort', async () => {
+  const tmpDir = path.join(process.cwd(), '.build', 'test_sync_sse_tmp');
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+  fs.mkdirSync(path.join(tmpDir, 'solutions', 'd58_q3_list_replace'), { recursive: true });
+  fs.mkdirSync(path.join(tmpDir, 'solutions', 'a62_q1a_recur'), { recursive: true });
+  fs.writeFileSync(path.join(tmpDir, 'solutions', 'd58_q3_list_replace', 'replace.h'), '// replace');
+  fs.writeFileSync(path.join(tmpDir, 'solutions', 'a62_q1a_recur', 'main.cpp'), '// recur');
+
+  const submittedIds: string[] = [];
+  const mockFetch: typeof fetch = async (input, init) => {
+    const url = input.toString();
+    if (url.endsWith('/main/login')) {
+      return new Response('<input name="authenticity_token" value="csrf-1"/>');
+    }
+    if (url.endsWith('/login/login')) {
+      return new Response('Redirect', {
+        status: 302,
+        headers: { Location: 'https://cedt-grader.nattee.net/main/list' },
+      });
+    }
+    if (url.endsWith('/main/list')) {
+      // Simulate realistic network delay after POST body has already closed on `req`
+      await new Promise((r) => setTimeout(r, 25));
+      return new Response(SAMPLE_LIST_HTML);
+    }
+    if (url.endsWith('/main/submit')) {
+      const formData = init?.body as FormData;
+      const pid = formData.get('submission[problem_id]') as string;
+      submittedIds.push(pid);
+      return new Response('Submitted', {
+        status: 302,
+        headers: { Location: `https://cedt-grader.nattee.net/submissions/${9000 + submittedIds.length}` },
+      });
+    }
+    return new Response('Not found', { status: 404 });
+  };
+
+  const entries = [
+    makeEntry('d58_q3_unary', 'student.h', '1475'),
+    makeEntry('d58_q3_list_replace', 'replace.h', '1467'),
+    makeEntry('a62_q1a_recur', 'main.cpp', '1502'),
+  ];
+  const entryMap = new Map(entries.map((e) => [e.code, e]));
+  const mockRegistry = {
+    get: (code: string) => entryMap.get(code),
+    getAll: () => entries,
+  } as unknown as ProblemRegistry;
+  const mockStore = {
+    getAllStates: () => ({
+      d58_q3_unary: { status: 'solved', bestScore: 100 },
+      d58_q3_list_replace: { status: 'solved', bestScore: 100 },
+      a62_q1a_recur: { status: 'solved', bestScore: 100 },
+    }),
+  } as unknown as LocalStateStore;
+
+  const app = express();
+  app.use(express.json());
+  app.post('/api/official/sync/stream', async (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.flushHeaders?.();
+
+    const abortController = new AbortController();
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        abortController.abort();
+      }
+    });
+
+    const client = new OfficialGraderClient({
+      username: '6733000021',
+      password: 'secret-test-password',
+      fetchFn: mockFetch,
+      requestDelayMs: 0,
+    });
+    const problemIds = Array.isArray(req.body?.problemIds) ? (req.body.problemIds as string[]) : undefined;
+    await client.syncSolved(tmpDir, mockRegistry, mockStore, {
+      problemIds,
+      onEvent: (payload) => {
+        if (!res.writableEnded) {
+          res.write(`data: ${JSON.stringify(payload)}\n\n`);
+        }
+      },
+      signal: abortController.signal,
+    });
+    if (!res.writableEnded) res.end();
+  });
+
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const address = server.address();
+  assert.ok(address && typeof address === 'object');
+
+  try {
+    const response = await fetch(`http://127.0.0.1:${address.port}/api/official/sync/stream`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ problemIds: ['d58_q3_list_replace', 'a62_q1a_recur'] }),
+    });
+    assert.equal(response.status, 200);
+    const body = await response.text();
+    const events = body
+      .split('\n\n')
+      .map((chunk) => chunk.replace(/^data:\s*/, '').trim())
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as OfficialSyncStreamEvent);
+
+    const doneEvent = events.find((e) => e.type === 'done');
+    assert.ok(doneEvent && doneEvent.type === 'done');
+    assert.equal(doneEvent.summary.syncedCount, 2);
+    assert.deepEqual(submittedIds.sort(), ['1467', '1502']);
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

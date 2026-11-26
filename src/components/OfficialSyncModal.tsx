@@ -339,7 +339,9 @@ export const OfficialSyncModal: React.FC<OfficialSyncModalProps> = ({
           );
         } else if (summary.syncedCount === 0) {
           onSyncCompleteToast?.(
-            `Everything is already 100/100 on ${config?.host ?? 'official grader'} (${summary.alreadyPerfectCount} skipped).`,
+            summary.alreadyPerfectCount > 0
+              ? `Everything is already 100/100 on ${config?.host ?? 'official grader'} (${summary.alreadyPerfectCount} skipped).`
+              : `No problems were submitted to ${config?.host ?? 'official grader'}.`,
             'info'
           );
         } else {
